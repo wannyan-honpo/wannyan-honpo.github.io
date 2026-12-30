@@ -168,8 +168,9 @@ section{ padding:clamp(56px,9vw,112px) clamp(18px,5vw,56px); position:relative; 
 .mihon .e-waku .koma{ width:92%; margin-bottom:8%; }
 .mihon .e-na{ left:6px; top:6px; font-size:clamp(.68rem,1.9vw,.86rem); padding:4px 8px; border-width:2px; }
 .mihon .ya-e{ position:absolute; z-index:3; left:35%; top:-5%; width:clamp(44px,9vw,70px); translate:-50% 0; }
-.mihon .inu-mo{ display:grid; justify-items:center; gap:8px; text-align:center; font:400 clamp(.95rem,2.6vw,1.2rem)/1.4 var(--ji-tegaki); color:var(--usuzumi); }
-.mihon .hanko{ width:clamp(64px,15vw,88px); height:clamp(64px,15vw,88px); font-size:clamp(.82rem,2.2vw,1.1rem); }
+.mihon .shashin--inu{ rotate:3deg; }
+.mihon .shashin--inu img{ aspect-ratio:1/1; }
+.mihon .hanko{ position:absolute; z-index:3; right:-12px; top:-16px; width:clamp(46px,10vw,64px); height:clamp(46px,10vw,64px); font-size:clamp(.62rem,1.6vw,.82rem); }
 @media (min-width:940px){ .mihon{ margin-bottom:30px; } }
 @media (max-width:939px){ .mihon{ margin-bottom:48px; } }
 
@@ -291,7 +292,16 @@ section{ padding:clamp(56px,9vw,112px) clamp(18px,5vw,56px); position:relative; 
 .panda-e{ position:relative; border:var(--sen) solid var(--sumi); border-radius:var(--maru); box-shadow:var(--kage); background:var(--kami); }
 .panda-e img{ border-radius:16px; }
 .panda-e .hanko{ position:absolute; right:-10px; top:-26px; width:104px; height:104px; font-size:1.08rem; }
-.panda-yotei{ margin-top:18px; padding:14px 16px; background:var(--kami); border:3px dashed var(--danboru-koi); border-radius:14px; line-height:1.8; }
+.kasutamu{ margin-top:clamp(36px,6vw,60px); padding:clamp(26px,4vw,44px) clamp(16px,3vw,36px); background:var(--kami); border:var(--sen) solid var(--sumi); border-radius:var(--maru); box-shadow:var(--kage); text-align:center; }
+.kasu-fuda{ display:inline-block; padding:6px 20px; background:var(--shu-koi); color:#fff; border:3px solid var(--sumi); border-radius:99px; font-weight:700; font-size:clamp(1.05rem,2.6vw,1.35rem); rotate:-2deg; }
+.kasutamu h3{ margin:16px 0 10px; font:400 clamp(1.8rem,5.6vw,3.2rem)/1.35 var(--ji-midashi); }
+.kasu-bun{ max-width:36em; margin-inline:auto; font-size:clamp(1rem,2vw,1.15rem); line-height:1.9; }
+.kasu-narabi{ display:grid; grid-template-columns:1fr 1fr; gap:22px 16px; align-items:center; margin-top:28px; }
+.kasu-narabi .shashin{ grid-column:1/-1; justify-self:center; width:min(64%,250px); rotate:-3deg; } .kasu-narabi .shashin img{ aspect-ratio:1/1; } .kasu-narabi .rei-ya{ grid-column:1/-1; }
+.kasu-e{ display:grid; justify-items:center; align-content:end; gap:10px; height:100%; padding:18px 10px 14px; background:#E2EEF6; border:4px solid var(--sumi); border-radius:18px; }
+.kasu-e img{ width:auto; height:clamp(120px,32vw,190px); object-fit:contain; } .kasu-e span{ font:400 1.05rem/1.4 var(--ji-tegaki); }
+.kasu-oo{ grid-column:1/-1; background:#E3F0D8; } .kasu-oo img{ height:clamp(220px,58vw,300px); } .kasu-oo span{ font-size:1.3rem; }
+@media (min-width:820px){ .kasu-narabi{ grid-template-columns:1.05fr auto 1.25fr .9fr; grid-template-rows:1fr 1fr; } .kasu-narabi .shashin,.kasu-narabi .rei-ya{ grid-column:auto; grid-row:1/3; width:auto; } .kasu-narabi .rei-ya{ width:58px; } .kasu-oo{ grid-column:3; grid-row:1/3; } .kasu-e:not(.kasu-oo){ grid-column:4; } .kasu-e:not(.kasu-oo) img{ height:130px; } }
 .panda-bun .ten{ margin-top:16px; display:grid; gap:8px; }
 .panda-bun .ten li{ padding-left:1.4em; text-indent:-1.4em; } .panda-bun .ten li::before{ content:"● "; color:var(--shu-koi); }
 
@@ -621,7 +631,7 @@ tbody th small{ display:block; font-weight:500; font-size:.8rem; color:var(--usu
         <p class="hito">スマホの画面にすむ、ぬいぐるみのパンダです。</p>
         <ul class="ten">
           <li>笹をあげる・なでる・ねむる・お話</li>
-          <li>犬や猫のぬいぐるみふうも考えています</li>
+          <li><b>あなたのペットにカスタムできます</b>（準備中）</li>
           <li>Android のスマホ向け</li>
         </ul>
         <div class="shita">
@@ -659,9 +669,13 @@ tbody th small{ display:block; font-weight:500; font-size:.8rem; color:var(--usu
       <svg class="ya-e" viewBox="0 0 96 60" aria-hidden="true"><path d="M6 44 Q40 4 78 26" fill="none" stroke="#2A1B14" stroke-width="13" stroke-linecap="round"/><path d="M6 44 Q40 4 78 26" fill="none" stroke="#D8432A" stroke-width="6" stroke-linecap="round"/><path d="M62 8 L88 30 L56 42 Z" fill="#D8432A" stroke="#2A1B14" stroke-width="5" stroke-linejoin="round"/></svg>
       <div class="e-waku"><span class="e-na">歩く猫</span><div class="koma" style="aspect-ratio:257/202;background-image:url(e/aruku_uchi1.webp)" role="img" aria-label="絵になった三毛猫が、とことこ歩いています"></div></div>
       <div class="e-waku"><span class="e-na">箱の猫</span><div class="koma" style="aspect-ratio:252/216;background-image:url(e/aruku_uchi2.webp)" role="img" aria-label="箱に入った三毛猫が歩いています"></div></div>
-      <div class="inu-mo"><div class="hanko" aria-label="一点もの">一点<br>もの</div><p>犬も、<br>描きます。</p></div>
-      <div class="e-waku"><span class="e-na">箱の犬</span><div class="koma" style="aspect-ratio:245/209;background-image:url(e/aruku_uinu2.webp)" role="img" aria-label="箱に入った犬が歩いています"></div></div>
-      <div class="e-waku"><span class="e-na">歩く犬</span><div class="koma" style="aspect-ratio:252/196;background-image:url(e/aruku_uinu1.webp)" role="img" aria-label="青い首輪の犬が、とことこ歩いています"></div></div>
+      <figure class="shashin shashin--inu">
+        <img src="e/shashin_inu.webp" alt="茶色い首輪をした、白黒の犬の写真" width="900" height="900" loading="lazy">
+        <figcaption>もとの写真</figcaption>
+        <div class="hanko" aria-label="一点もの">一点<br>もの</div>
+      </figure>
+      <div class="e-waku"><span class="e-na">箱の犬</span><div class="koma" style="aspect-ratio:258/228;background-image:url(e/aruku_uinu4.webp)" role="img" aria-label="箱に入った白黒の犬が歩いています"></div></div>
+      <div class="e-waku"><span class="e-na">歩く犬</span><div class="koma" style="aspect-ratio:262/214;background-image:url(e/aruku_uinu3.webp)" role="img" aria-label="茶色い首輪の白黒の犬が、とことこ歩いています"></div></div>
     </div>
     </div>
 
@@ -711,16 +725,19 @@ tbody th small{ display:block; font-weight:500; font-size:.8rem; color:var(--usu
           <p class="rei-hito">マフラーも、トナカイのかざりも、そのまま。</p>
         </div>
       </div>
-      <div class="rei-kumi rei-inu">
-        <p class="rei-memo">犬も、同じように描きます。<br>首輪の色も、その子に合わせます。</p>
+      <div class="rei-kumi">
+        <div class="rei-shashin hitotsu">
+          <figure class="shashin"><img src="e/shashin_inu.webp" alt="茶色い首輪をした、白黒の犬の写真" width="900" height="900" loading="lazy"><figcaption>白黒の犬</figcaption></figure>
+        </div>
+        <svg class="rei-ya" viewBox="0 0 58 58" aria-hidden="true"><path d="M8 29 H34" stroke="#2A1B14" stroke-width="16" stroke-linecap="round"/><path d="M30 9 L52 29 L30 49 Z" fill="#D8432A" stroke="#2A1B14" stroke-width="5" stroke-linejoin="round"/><path d="M8 29 H32" stroke="#D8432A" stroke-width="7" stroke-linecap="round"/></svg>
         <div class="rei-e">
-          <div class="e-waku"><span class="e-na">歩く姿</span><img src="e/e_uinu1.webp" alt="青い首輪をして歩く犬の絵" width="854" height="686" loading="lazy"></div>
-          <div class="e-waku"><span class="e-na">箱の姿</span><img src="e/e_uinu2.webp" alt="箱に入った犬の絵" width="856" height="733" loading="lazy"></div>
-          <p class="rei-hito">この犬は、写真からではなく、見本用に描いた絵です。</p>
+          <div class="e-waku"><span class="e-na">歩く姿</span><img src="e/e_uinu3.webp" alt="茶色い首輪をして歩く、白黒の犬の絵" width="875" height="723" loading="lazy"></div>
+          <div class="e-waku"><span class="e-na">箱の姿</span><img src="e/e_uinu4.webp" alt="箱に入った白黒の犬の絵" width="862" height="768" loading="lazy"></div>
+          <p class="rei-hito">クリーム色のまゆも、ひたいの白いすじも、茶色い首輪も。</p>
         </div>
       </div>
     </div>
-    <p class="chui">見本の写真は、だれでも自由に使える写真です。お客さまからお預かりした写真ではありません。写真そっくりの絵ではなく、線のはっきりした、かわいい絵になります。</p>
+    <p class="chui">猫の写真は、だれでも自由に使える写真です。犬の写真は、作り手が持っている写真です。どちらも、お客さまからお預かりした写真ではありません。写真そっくりの絵ではなく、線のはっきりした、かわいい絵になります。</p>
 
     <div class="tochu"><a class="oshi" data-mise="libecity" data-aru="うちの子を たのむ" href="#uriba">うちの子を たのむ</a></div>
 
@@ -835,9 +852,21 @@ tbody th small{ display:block; font-weight:500; font-size:.8rem; color:var(--usu
           <li>ねむる</li>
           <li>話しかけると、返事をします（用意した言葉で答えます）</li>
         </ul>
-        <p class="panda-yotei"><b>犬や猫も、ぬいぐるみふうに。</b><br>うちの犬・うちの猫の絵をもとに、ぬいぐるみふうの子を作って、同じように飼える形も考えています。「飼える犬」「飼える猫」です。</p>
         <p class="chui">Android のスマホ向けです。まだ じゅんび中です。</p>
       </div>
+    </div>
+    <div class="kasutamu">
+      <p class="kasu-fuda">カスタムできます</p>
+      <h3><span class="kumi">あなたのペットも、</span><span class="kumi">ぬいぐるみに。</span></h3>
+      <p class="kasu-bun">犬も、猫も。飼っている子の写真から、<span class="kumi">ぬいぐるみふうの「うちの子」を</span><span class="kumi">お作りします。</span></p>
+      <div class="kasu-narabi">
+        <figure class="shashin"><img src="e/shashin_inu.webp" alt="茶色い首輪をした、白黒の犬の写真" width="900" height="900" loading="lazy"><figcaption>もとの写真</figcaption></figure>
+        <svg class="rei-ya" viewBox="0 0 58 58" aria-hidden="true"><path d="M8 29 H34" stroke="#2A1B14" stroke-width="16" stroke-linecap="round"/><path d="M30 9 L52 29 L30 49 Z" fill="#D8432A" stroke="#2A1B14" stroke-width="5" stroke-linejoin="round"/><path d="M8 29 H32" stroke="#D8432A" stroke-width="7" stroke-linecap="round"/></svg>
+        <div class="kasu-e kasu-oo"><img src="e/nui_inu_tatsu.webp" alt="写真の犬を、ぬいぐるみふうにした絵" width="323" height="405" loading="lazy"><span>犬だと、こんな感じ</span></div>
+        <div class="kasu-e"><img src="e/nui_inu_taberu.webp" alt="ぬいぐるみふうの犬が、骨のおやつを食べている絵" width="332" height="394" loading="lazy"><span>おやつを食べる</span></div>
+        <div class="kasu-e"><img src="e/nui_inu_nemuru.webp" alt="ぬいぐるみふうの犬が、ねむっている絵" width="396" height="403" loading="lazy"><span>ねむる</span></div>
+      </div>
+      <p class="chui">いま準備中です。ご注文の受付は、まだ始まっていません。</p>
     </div>
   </div>
 </section>
@@ -968,7 +997,7 @@ function mawari(layer, opt) {
       e.style.backgroundImage = 'url(e/aruku_' + id + '.webp)';
       el.appendChild(e); layer.appendChild(el);
       el.addEventListener('click', () => naku(el, k));
-      return { k, el, e };
+      return { id, k, el, e };
     });
     narabu();
   }
@@ -995,7 +1024,7 @@ function mawari(layer, opt) {
     const P = yoko ? (R.x1 - R.x0) + T * 5 : 2 * ((R.x1 - R.x0) + (R.y1 - R.y0) - 4 * r) + 2 * Math.PI * r;
     const kazu = yoko ? Math.min(ko.length, opt.yokoKazu || 3) : ko.length;
     ko.forEach((o, i) => {
-      const s = T / (opt.moto || 155), k = o.k;
+      const s = T / (opt.moto || 155) * ((opt.bai || {})[o.id] || 1), k = o.k;
       o.el.hidden = i >= kazu; if (o.el.hidden) return;
       o.el.dataset.takasa = Math.round(k.h * s);
       o.e.style.width = k.w * s + 'px'; o.e.style.height = k.h * s + 'px'; o.e.style.left = -k.ox * s + 'px'; o.e.style.top = -k.oy * s + 'px';
@@ -1022,13 +1051,14 @@ const fuchi = n => parseFloat(getComputedStyle(root).getPropertyValue(n)) || 0;
 const fuchiMawari = mawari(document.getElementById('fuchi-ko'), {
   shikaku: () => ({ x0: 4, y0: 4, x1: root.clientWidth - 4, y1: window.innerHeight - 4 }),
   takasa: () => Math.max(fuchi('--fuchi-shita') * 1.08, 52),
-  yoko: () => root.clientWidth < 700, yokoKazu: 3, kado: 34, hajime: 260
+  yoko: () => root.clientWidth < 700, yokoKazu: 4, kado: 34, hajime: 260,
+  bai: { uinu3: 155 / 202, uinu4: 155 / 202 }      // うちの子の絵は大きめに描いてあるので、ほかの子にそろえる
 });
-fuchiMawari.oku(['atora', 'ashiba', 'hako1', 'akuroshiba', 'amike', 'apoodle', 'hakoinu1']);
+fuchiMawari.oku(['atora', 'uinu3', 'hako1', 'uinu4', 'ashiba', 'akuroshiba', 'amike', 'apoodle', 'hakoinu1']);
 
 /* うちの子の舞台 */
 const gamen = document.getElementById('gamen');
-const SUGATA = { aruku: ['uchi1', 'uinu1', 'uchi3'], hako: ['uchi2', 'uinu2', 'uchi4'], suberu: ['uchi2_s', 'uinu2_s', 'uchi4_s'] };
+const SUGATA = { aruku: ['uchi1', 'uinu3', 'uchi3'], hako: ['uchi2', 'uinu4', 'uchi4'], suberu: ['uchi2_s', 'uinu4_s', 'uchi4_s'] };
 let ima = 'aruku';
 const butai = mawari(document.getElementById('butai-ko'), {
   shikaku: () => ({ x0: 0, y0: 0, x1: gamen.clientWidth, y1: gamen.clientHeight }),

@@ -108,6 +108,21 @@ section{ padding:clamp(56px,9vw,112px) clamp(18px,5vw,56px); position:relative; 
 .oshi[aria-disabled="true"]{ color:var(--usuzumi); background:repeating-linear-gradient(-45deg,#F4E8CB 0 10px,var(--kami) 10px 20px); border-style:dashed; box-shadow:none; cursor:default; translate:none; }
 .oshi .ya{ font-family:var(--ji-midashi); }
 
+/* 「動画で見る」のボタンと、その場で大きく開く画面 */
+.douga-oshi{ display:flex; flex-wrap:wrap; gap:14px; margin-top:20px; }
+.douga-oshi .oshi{ cursor:pointer; }
+.douga-oshi .oshi::before{ content:""; flex:none; width:32px; height:32px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14.5' fill='%23B5341E' stroke='%232A1B14' stroke-width='3'/%3E%3Cpath d='M12.5 9.5 L23.5 16 L12.5 22.5 Z' fill='%23FFFAEC'/%3E%3C/svg%3E") center/contain no-repeat; }
+.douga-mado{ width:min(560px,calc(100vw - 28px)); max-height:calc(100dvh - 20px); margin:auto; padding:14px; color:var(--sumi); background:var(--kami); border:var(--sen) solid var(--sumi); border-radius:22px; box-shadow:10px 10px 0 rgba(42,27,20,.55); overflow:auto; }
+.douga-mado::backdrop{ background:rgba(42,27,20,.72); }
+.douga-ue{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px; }
+.douga-ue h2{ font:700 1.25rem/1.4 var(--ji-midashi); }
+.douga-mado video{ display:block; margin-inline:auto; width:100%; height:auto; max-height:calc(100dvh - 210px); object-fit:contain; border:var(--sen-hoso) solid var(--sumi); border-radius:14px; background:var(--kinari); }
+.douga-toji,.douga-erabu button{ min-height:44px; padding:6px 16px; font:700 1rem/1.2 var(--ji-honbun); color:var(--sumi); background:#fff; border:var(--sen-hoso) solid var(--sumi); border-radius:99px; cursor:pointer; }
+.douga-toji{ color:var(--kami); background:var(--sumi); white-space:nowrap; }
+.douga-erabu{ display:flex; justify-content:center; gap:10px; margin-top:12px; }
+.douga-erabu button[aria-pressed="true"]{ background:var(--yamabuki); }
+.douga-setsu{ margin-top:10px; font-size:.92rem; line-height:1.7; text-align:center; }
+
 .jotai{ display:inline-flex; align-items:center; gap:.4em; font-weight:700; font-size:.88rem; line-height:1; padding:7px 12px; border-radius:99px; border:var(--sen-hoso) solid var(--sumi); background:var(--kami); color:var(--sumi); }
 .jotai::before{ content:""; width:.7em; height:.7em; border-radius:50%; background:var(--usuzumi); }
 .jotai--uru{ background:var(--wakaba); } .jotai--uru::before{ background:var(--sumi); }
@@ -659,6 +674,10 @@ tbody th small{ display:block; font-weight:500; font-size:.8rem; color:var(--usu
           <span class="nefuda"><b>3,500</b>円<small>1匹</small></span>
           <a class="oshi" data-mise="libecity" data-aru="注文のページを見る" href="#uriba">注文のページを見る</a>
         </div>
+        <div class="douga-oshi">
+          <button class="oshi oshi--shiro" type="button" data-douga="uchi_inu">犬の動画を見る</button>
+          <button class="oshi oshi--shiro" type="button" data-douga="uchi_neko">猫の動画を見る</button>
+        </div>
         <p class="chotto">歩くアプリは Windows 10・11 用です。ご注文できるのは、リベシティの会員の方です。会員でない方は、<a href="#nekomawari">「ねこまわり」</a>をどうぞ。</p>
       </div>
     <div class="mihon">
@@ -852,6 +871,9 @@ tbody th small{ display:block; font-weight:500; font-size:.8rem; color:var(--usu
           <li>ねむる</li>
           <li>話しかけると、返事をします（用意した言葉で答えます）</li>
         </ul>
+        <div class="douga-oshi">
+          <button class="oshi oshi--shiro" type="button" data-douga="panda">動いているところを見る</button>
+        </div>
         <p class="chui">Android のスマホ向けです。まだ じゅんび中です。</p>
       </div>
     </div>
@@ -947,6 +969,14 @@ tbody th small{ display:block; font-weight:500; font-size:.8rem; color:var(--usu
   </div>
 </section>
 </main>
+
+<!-- ===== 動画をその場で大きく見せる画面（ボタンを押すまで、動画は読みこまない） ===== -->
+<dialog class="douga-mado" id="douga-mado" aria-labelledby="douga-na">
+  <div class="douga-ue"><h2 id="douga-na"></h2><button class="douga-toji" type="button" id="douga-toji">とじる</button></div>
+  <video id="douga" controls muted playsinline preload="none"></video>
+  <div class="douga-erabu" id="douga-erabu"><button type="button" data-douga="uchi_inu">犬</button><button type="button" data-douga="uchi_neko">猫</button></div>
+  <p class="douga-setsu" id="douga-setsu"></p>
+</dialog>
 
 <footer class="ashimoto">
   <img class="mon" src="e/shirushi.svg" alt="" width="76" height="63" loading="lazy">
@@ -1100,6 +1130,32 @@ if ('IntersectionObserver' in window) {
   const as = document.getElementById('asobi');
   if (!shizuka.matches) { as.classList.add('pop'); new IntersectionObserver((e, me) => { if (e[0].isIntersecting) { as.classList.add('mieta'); me.disconnect(); } }, { threshold: .35 }).observe(as.querySelector('.sodatsu')); }
 }
+</script>
+<script>
+/* 「動画で見る」: 押すと開いて流れる。とじる・外を押す・Esc で閉じて止まる */
+(function(){
+  var D = {
+    uchi_inu:  ['犬の写真が、歩きだす', 720, 720, '見本は、店主の犬です。14秒・音は出ません。', '犬の写真が絵になって、パソコンの画面のふちを歩く動画'],
+    uchi_neko: ['猫の写真が、歩きだす', 720, 720, '14秒・音は出ません。', '三毛猫の写真が絵になって、パソコンの画面のふちを歩く動画'],
+    panda:     ['動いているパンダ', 720, 810, 'じゅんび中のアプリの画面を録りました。20秒・音は出ません。', 'パンダをおすと大きくなり、なでたり、笹をあげたり、話しかけたりする動画']
+  };
+  var mado = document.getElementById('douga-mado'), v = document.getElementById('douga'), era = document.getElementById('douga-erabu');
+  function dasu(k){
+    var d = D[k];
+    document.getElementById('douga-na').textContent = d[0];
+    document.getElementById('douga-setsu').textContent = d[3];
+    v.width = d[1]; v.height = d[2]; v.setAttribute('aria-label', d[4]);
+    v.poster = 'e/douga_' + k + '.webp'; v.src = 'e/douga_' + k + '.mp4'; v.muted = true;
+    era.hidden = k === 'panda'; era.style.display = era.hidden ? 'none' : '';
+    era.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.douga === k); });
+    if (!mado.open) mado.showModal();
+    var p = v.play(); if (p) p.catch(function(){});
+  }
+  document.querySelectorAll('[data-douga]').forEach(function(b){ b.addEventListener('click', function(){ dasu(b.dataset.douga); }); });
+  document.getElementById('douga-toji').addEventListener('click', function(){ v.pause(); mado.close(); });
+  mado.addEventListener('click', function(e){ if (e.target !== mado) return; var r = mado.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) mado.close(); });
+  mado.addEventListener('close', function(){ v.pause(); });
+})();
 </script>
 <script src="e/qr.js"></script>
 <script>

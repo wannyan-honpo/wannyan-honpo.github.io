@@ -115,7 +115,7 @@ section{ padding:clamp(56px,9vw,112px) clamp(18px,5vw,56px); position:relative; 
 .douga-mado{ width:min(560px,calc(100vw - 28px)); max-height:calc(100dvh - 20px); margin:auto; padding:14px; color:var(--sumi); background:var(--kami); border:var(--sen) solid var(--sumi); border-radius:22px; box-shadow:10px 10px 0 rgba(42,27,20,.55); overflow:auto; }
 .douga-mado::backdrop{ background:rgba(42,27,20,.72); }
 .douga-ue{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px; }
-.douga-ue h2{ font:700 1.25rem/1.4 var(--ji-midashi); }
+.douga-ue h2{ font:700 clamp(.95rem,4.55vw,1.25rem)/1.4 var(--ji-midashi); text-wrap:balance; } .douga-toji{ flex:none; }
 .douga-mado video{ display:block; margin-inline:auto; width:100%; height:auto; max-height:calc(100dvh - 210px); object-fit:contain; border:var(--sen-hoso) solid var(--sumi); border-radius:14px; background:var(--kinari); }
 .douga-toji,.douga-erabu button{ min-height:44px; padding:6px 16px; font:700 1rem/1.2 var(--ji-honbun); color:var(--sumi); background:#fff; border:var(--sen-hoso) solid var(--sumi); border-radius:99px; cursor:pointer; }
 .douga-toji{ color:var(--kami); background:var(--sumi); white-space:nowrap; }
@@ -500,7 +500,7 @@ tbody th small{ display:block; font-weight:500; font-size:.8rem; color:var(--usu
 .kuji-ya .kotoba{ align-self:center; display:grid; gap:8px; justify-items:start; }
 .kuji-ya .kotoba b{ font:700 1.3rem/1.3 var(--ji-midashi); }
 .kuji-ya .kotoba i{ font:700 .84rem/1.4 var(--ji-honbun); }
-.kuji-ya .kotoba .hiku{ font:900 1rem/1.1 var(--ji-honbun); color:var(--kami); background:var(--shu-koi); border:3px solid var(--sumi); border-radius:12px; padding:11px 16px; box-shadow:3px 3px 0 var(--sumi); }
+.kuji-ya .kotoba .hiku{ white-space:nowrap; font:900 1rem/1.1 var(--ji-honbun); color:var(--kami); background:var(--shu-koi); border:3px solid var(--sumi); border-radius:12px; padding:11px 16px; box-shadow:3px 3px 0 var(--sumi); }
 .kuji-kikai{ display:block; height:auto; overflow:visible; }
 
 .kuji-mado{ width:min(900px,calc(100vw - 20px)); height:min(740px,calc(100dvh - 16px)); max-width:none; max-height:none; margin:auto; padding:0; color:var(--sumi); border:var(--sen,5px) solid var(--sumi); border-radius:24px; overflow:hidden; background:linear-gradient(#BFE2F3 0 58%,#FFF3D6 58%); }
@@ -556,7 +556,8 @@ tbody th small{ display:block; font-weight:500; font-size:.8rem; color:var(--usu
 @media (max-width:699px){
   .kuji-mado .miko{ left:-4%; height:min(40%,76vw); bottom:2%; } .kuji-dai{ right:2%; height:min(74%,calc(58vw*2.1875)); }
   .kuji-fuki{ left:3%; top:66px; max-width:48%; font-size:.98rem; padding:10px 13px; }
-  .kami{ --m:min(16px,2.14dvh,calc((100vw - 60px)/21.5)); }
+  .kami{ --m:min(16px,calc((100dvh - 96px)/38.4),calc((100vw - 56px)/21.5)); }
+  .kami-ba{ padding-bottom:62px; } .kuji-mado.hiraku .kuji-ue{ visibility:hidden; } /* 紙が開いている間は「紙を しまう」だけ＝紙に重ねない */
 }
 @media (prefers-reduced-motion:reduce){ .kuji-mado *,.kuji-mado.hiraku .kami{ animation-duration:.01s !important; animation-iteration-count:1 !important; } }
 
@@ -570,6 +571,7 @@ tbody th small{ display:block; font-weight:500; font-size:.8rem; color:var(--usu
   .yobi .kuji-ya .kotoba{ grid-column:1/-1; justify-self:center; justify-items:center; text-align:center; gap:4px; } .yobi .kuji-ya .kotoba br{ display:none; } .yobi .kuji-ya .hiku{ margin-top:4px; font-size:1.12rem; }
   .yobi:has(.kuji-ya) .yobi-bun{ grid-column:2; } .yobi:has(.kuji-ya) .asobu-narabi{ grid-column:2; } .yobi:has(.kuji-ya) .denwa{ grid-column:3; }
 }
+@media (max-width:389px){ .kuji-ya{ column-gap:9px; } .kuji-ya .miko{ width:102px; } .kuji-ya .kuji-kikai{ width:70px; } .kuji-ya .kotoba .hiku{ padding:11px 11px; } }
 </style>
 </head>
 <body>

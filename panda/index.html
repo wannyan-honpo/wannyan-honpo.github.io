@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>パンダとくらす｜スマホの画面に、小さな子がすむアプリ（無料・Android）</title>
+<meta name="description" content="スマホの画面のすみに、ぬいぐるみみたいなパンダやわんこがすみます。なでたり、おやつをあげたり、話しかけたり。無料・広告なし・Android用。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="パンダとくらす｜スマホの画面に、小さな子がすむアプリ">
+<meta property="og:description" content="なでたり、おやつをあげたり、話しかけたり。無料・広告なし・Android用。">
+<meta property="og:site_name" content="ワンニャン本舗">
+<meta property="og:url" content="https://wannyan-honpo.github.io/panda/">
+<meta property="og:image" content="https://wannyan-honpo.github.io/panda/e/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://wannyan-honpo.github.io/panda/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#3D7A3A">
+<link rel="icon" href="e/icon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* 受け取るページ。ホームページ（ワンニャン本舗）と同じ紙の色・同じ字。ボタンだけ、アプリと同じ緑 */
+:root{ --kinari:#FFF3D6; --kami:#FFFAEC; --sumi:#2A1B14; --usu:#6B5A50; --midori:#3D7A3A; --midori-koi:#2C5C2A; --wakaba:#DDEFCB; --shu:#D8432A;
+  --mi:"Kaisei Decol","BIZ UDMincho","Yu Mincho",serif; --ho:"Zen Maru Gothic","BIZ UDPGothic","Yu Gothic",sans-serif; }
+*,*::before,*::after{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+body{ margin:0; background:var(--kinari); color:var(--sumi); font:500 1rem/1.9 var(--ho); font-feature-settings:"palt"; overflow-wrap:anywhere; line-break:strict; }
+h1,h2,h3,p,ol,ul,figure,dl,dd{ margin:0; padding:0; } ol,ul{ list-style:none; } img{ display:block; max-width:100%; height:auto; } a{ color:inherit; }
+:focus-visible{ outline:4px solid var(--shu); outline-offset:3px; border-radius:8px; }
+.kumi{ display:inline-block; }
+.naka{ width:min(1040px,100% - 40px); margin-left:auto; margin-right:auto; }
+section{ padding:clamp(48px,8vw,88px) 0; }
+h2{ font:700 clamp(1.7rem,5vw,2.5rem)/1.35 var(--mi); letter-spacing:.03em; margin-bottom:.7em; }
+.modoru{ display:inline-flex; align-items:center; min-height:48px; font-weight:700; }
+/* いちばん上 */
+.ue{ background:var(--wakaba); padding:14px 0 clamp(40px,6vw,72px); border-bottom:5px solid var(--sumi); }
+.ue-narabi{ display:grid; gap:28px 48px; align-items:center; }
+h1{ font:700 clamp(2.5rem,9vw,4.6rem)/1.15 var(--mi); letter-spacing:.02em; }
+.ue-bun{ font-size:clamp(1.05rem,2.6vw,1.25rem); margin:.8em 0 1.2em; max-width:24em; }
+.botan{ display:inline-flex; align-items:center; justify-content:center; min-height:64px; padding:10px 34px; border-radius:36px; background:var(--midori); color:#fff; font-weight:900; font-size:1.2rem; text-decoration:none; border:4px solid var(--sumi); box-shadow:0 6px 0 var(--sumi); transition:transform .12s,box-shadow .12s; }
+.botan:hover{ background:var(--midori-koi); } .botan:active{ transform:translateY(5px); box-shadow:0 1px 0 var(--sumi); }
+.jouken{ margin-top:16px; font-size:.95rem; color:#4c4038; }
+.shirase{ display:none; margin-bottom:16px; padding:14px 18px; background:var(--kami); border:3px solid var(--sumi); border-radius:16px; font-weight:700; }
+.pc .shirase.pc-you,.iphone .shirase.iphone-you{ display:block; } .iphone .botan,.pc .botan{ display:none; }
+.pc-you{ max-width:26em; } .pc-you .qr{ width:148px; margin-top:10px; background:#fff; padding:10px; border-radius:10px; }
+.sumaho{ width:min(300px,74vw); margin-left:auto; margin-right:auto; border:9px solid var(--sumi); border-radius:38px; overflow:hidden; background:#fff; }
+/* 子のえらび */
+.kora{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px 14px; text-align:center; font-weight:700; }
+.kora img{ height:clamp(110px,24vw,190px); width:auto; margin:0 auto 6px; }
+.dekiru{ display:grid; gap:8px 32px; margin-top:36px; } .dekiru li{ padding:12px 0; border-top:2px solid #e4d3a8; } .dekiru b{ font-weight:900; }
+/* 入れ方 */
+.irekata{ background:var(--kami); border-top:5px solid var(--sumi); border-bottom:5px solid var(--sumi); }
+.dan{ display:grid; gap:44px 28px; counter-reset:n; }
+.dan li{ counter-increment:n; } .dan h3{ font-weight:900; font-size:1.15rem; line-height:1.6; display:grid; grid-template-columns:auto 1fr; gap:12px; align-items:start; }
+.dan h3::before{ content:counter(n); width:38px; height:38px; border-radius:50%; background:var(--midori); color:#fff; display:grid; place-items:center; line-height:1; }
+.dan p{ margin:6px 0 14px 50px; color:#4c4038; } .dan img{ width:min(250px,68vw); margin-left:auto; margin-right:auto; border:3px solid var(--sumi); border-radius:18px; }
+.maegaki{ margin-bottom:36px; max-width:38em; }
+/* こまった時 */
+.k1{ width:min(250px,68vw); margin:14px 0; border:3px solid var(--sumi); border-radius:18px; }
+details{ border-top:2px solid #d9c691; } details:last-child{ border-bottom:2px solid #d9c691; }
+summary{ min-height:60px; padding:14px 4px; font-weight:900; cursor:pointer; font-size:1.05rem; } details>div{ padding:0 4px 20px; max-width:42em; } details ol{ list-style:decimal; padding-left:1.5em; }
+.yakusoku{ background:var(--wakaba); border-top:5px solid var(--sumi); } .yakusoku li{ padding-left:1.4em; text-indent:-1.4em; } .yakusoku li::before{ content:"●"; color:var(--midori); display:inline-block; width:1.4em; text-indent:0; }
+.owari{ margin-top:40px; text-align:center; }
+@media (min-width:760px){ .ue-narabi{ grid-template-columns:1.15fr .85fr; } .dekiru{ grid-template-columns:1fr 1fr; } .dan{ grid-template-columns:repeat(3,1fr); } .dan img{ width:100%; max-width:260px; } }
+@media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } .botan{ transition:none; } }
+</style>
+</head>
+<body>
+<script>/* 見ている機械で、出す案内を変える（Android＝ボタン／iPhone＝使えない知らせ／パソコン＝QR）。外へは何も送らない */
+(function(){ var u=navigator.userAgent, d=document.documentElement; if(/Android/i.test(u)) return; d.className=/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iphone':'pc'; })();</script>
+<header class="ue">
+  <div class="naka">
+    <a class="modoru" href="../">← ワンニャン本舗</a>
+    <div class="ue-narabi">
+      <div>
+        <h1><span class="kumi">パンダと</span><span class="kumi">くらす</span></h1>
+        <p class="ue-bun">スマホの画面のすみに、<span class="kumi">小さな子がすみます。</span><br>なでたり、おやつをあげたり、<span class="kumi">芸を教えたり。</span></p>
+        <div class="shirase iphone-you">ごめんなさい。iPhone では使えません。Android のスマホ用です。</div>
+        <div class="shirase pc-you">Android のスマホで、この四角をうつしてください。<img class="qr" src="e/qr.svg" alt="このページのQRコード" width="148" height="148"></div>
+        <a class="botan" href="panda-1.2.apk" download>無料で うけとる</a>
+        <p class="jouken"><span class="kumi">Android 9 以上のスマホ用・</span><span class="kumi">約1.4MB・広告なし</span></p>
+      </div>
+      <figure class="sumaho"><img src="e/gamen_heya.webp" alt="スマホの画面の下に、わんこのへやがひらいている" width="540" height="1170"></figure>
+    </div>
+  </div>
+</header>
+<main>
+<section>
+  <div class="naka">
+    <h2>どの子と、くらす？</h2>
+    <ul class="kora">
+      <li><img src="e/ko_maru.webp" alt="" width="240" height="290">まるい目</li><li><img src="e/ko_button.webp" alt="" width="240" height="290">ボタンの目</li><li><img src="e/ko_tsugi.webp" alt="" width="240" height="290">つぎはぎ</li>
+      <li><img src="e/ko_inu_sumi.webp" alt="" width="240" height="290">わんこ<br>白黒</li><li><img src="e/ko_inu_cha.webp" alt="" width="240" height="290">わんこ<br>茶色</li><li><img src="e/ko_inu_kon.webp" alt="" width="240" height="290">わんこ<br>はい色</li>
+    </ul>
+    <ul class="dekiru">
+      <li><b>いつもは小さく。</b>ほかのアプリを使っていても、すみっこにいます。指で好きな場所へ運べます。</li>
+      <li><b>おすと大きく。</b>なでる、おやつをあげる、ねかせる、話しかける、ができます。</li>
+      <li><b>性格をえらべます。</b>あまえんぼう、ツンデレ、元気いっぱい、のんびり。動きも返事も変わります。</li>
+      <li><b>芸をおぼえます。</b>「お手」「じゃんけん」「しりとり」など。はじめはできなくて、教えるとできるようになります。</li>
+      <li><b>名前をつけられます。</b>話す時に名前を呼ぶと、よろこびます。あなたの呼び名や、好きな物もおぼえます。</li>
+      <li><b>じゃまな時は、どかせます。</b>つまんで運ぶだけ。しぶしぶの日も、よろこぶ日もあります。</li>
+      <li><b>しまうのもかんたん。</b>画面の下へ運ぶと「しまう」が出ます。</li>
+    </ul>
+  </div>
+</section>
+<section class="irekata" id="irekata">
+  <div class="naka">
+    <h2>入れ方</h2>
+    <p class="maegaki">はじめの1回だけ、スマホが「だいじょうぶ？」と聞いてきます。順番に進めれば、2〜3分で終わります。スマホによって、画面や言葉が少しちがったり、もう1回たしかめる画面が出たりします。</p>
+    <ol class="dan">
+      <li><h3><span>ボタンをおして、受け取る</span></h3><p>「有害な可能性があります」のような注意が出ることがあります。Google Play の外から受け取るファイルに出るものです。このページから受け取った物なら、「OK」や「ダウンロードを続行」をおすと進みます。</p><p>終わったら、受け取ったファイル（panda-1.2.apk）をおして開きます。</p><img src="e/d1.webp" alt="ダウンロードの中にある、受け取ったファイル" width="540" height="540" loading="lazy"></li>
+      <li><h3><span>「この提供元のアプリを許可」を、オンに</span></h3><p>はじめてファイルから入れる時だけ出ます。「設定」をおすと、この画面になります。</p><img src="e/d2.webp" alt="この提供元のアプリを許可、のスイッチをオンにした画面" width="540" height="540" loading="lazy"></li>
+      <li><h3><span>「インストール」をおす</span></h3><p>入ったら「開く」をおします。</p><img src="e/d3.webp" alt="このアプリをインストールしますか、と出た画面" width="540" height="540" loading="lazy"></li>
+      <li><h3><span>好きな子をえらんで、「スタート」</span></h3><p>名前や性格を4つ聞かれます。どれも、あとから変えられます。</p><img src="e/d4.webp" alt="子をえらぶ画面と、スタートのボタン" width="540" height="540" loading="lazy"></li>
+      <li><h3><span>「重ねて表示」を、オンに</span></h3><p>ほかのアプリの上にも、いられるようにするためです。<a href="#switch">オンにできない時は、こちら</a></p><img src="e/d5.webp" alt="他のアプリの上に重ねて表示できるようにする、をオンにした画面" width="540" height="540" loading="lazy"></li>
+      <li><h3><span>もどると、もういます</span></h3><p>これでおわりです。おして、なでて、あそんでください。</p><img src="e/d6.webp" alt="画面のすみに、小さなパンダがいる" width="540" height="540" loading="lazy"></li>
+    </ol>
+  </div>
+</section>
+<section>
+  <div class="naka">
+    <h2>こまった時は</h2>
+    <details id="switch"><summary>スイッチが、オンにできない</summary><div><p>新しいスマホ（Android 15 から）は、「アプリはアクセスを拒否されました」と出て、はじめだけ止められます。「閉じる」をおして、アプリにもどってください。</p><ol><li>アプリの中の「アプリ情報を ひらく」をおす</li><li>右上の「︙」をおす</li><li>「制限付き設定を許可」をおす</li><li>もどって「スイッチの 画面へ すすむ」をおし、オンにする</li></ol><img class="k1" src="e/k1.webp" alt="アプリ情報の右上の点3つをおすと、制限付き設定を許可、が出る" width="540" height="540" loading="lazy"><p>「︙」が見あたらない時は、先にスイッチを1回おしてから、もう一度ひらいてください。</p></div></details>
+    <details><summary>いつのまにか、いなくなった</summary><div><p>アプリを開いて「スタート」をおすと、もどってきます。電池を長もちさせる設定で、スマホが止めることがあります。</p></div></details>
+    <details><summary>やめたい時は</summary><div><p>「しまう」をおすか、アプリを消してください。アプリを消すと、名前や日数もいっしょに消えます。</p></div></details>
+    <details><summary>新しい版が出たら</summary><div><p>このページから受け取って、そのまま上から入れてください。名前や日数は残ります。</p></div></details>
+  </div>
+</section>
+<section class="yakusoku">
+  <div class="naka">
+    <h2>やくそく</h2>
+    <ul>
+      <li>インターネットを使わないアプリです。書いた言葉や名前を、外へ送りません。</li>
+      <li>広告も、お金がかかるところもありません。</li>
+      <li>返事は、用意した言葉です。人やAIが答えているのではありません。</li>
+      <li>絵とプログラムは、AIに手伝ってもらって作りました。</li>
+    </ul>
+    <p class="owari"><a class="botan" href="panda-1.2.apk" download>無料で うけとる</a></p>
+    <p class="owari"><a class="modoru" href="../">← ワンニャン本舗にもどる</a></p>
+  </div>
+</section>
+</main>
+<script>/* 「オンにできない時」へ飛んだら、開いておく */
+addEventListener('hashchange',aku);aku();function aku(){var e=location.hash&&document.getElementById(location.hash.slice(1));if(e&&e.tagName==='DETAILS')e.open=true}</script>
+</body>
+</html>

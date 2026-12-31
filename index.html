@@ -210,7 +210,7 @@ section{ padding:clamp(56px,9vw,112px) clamp(18px,5vw,56px); position:relative; 
 .fuda--kanban::after{ content:"看板"; position:absolute; right:14px; top:-16px; font:700 .95rem/1 var(--ji-midashi); letter-spacing:.2em; padding:8px 8px 8px 12px; color:var(--kami); background:var(--shu-koi); border:4px solid var(--sumi); border-radius:8px; rotate:5deg; }
 .nefuda{ position:relative; display:inline-flex; align-items:baseline; gap:2px; padding:6px 14px 6px 30px; rotate:-2deg; font-weight:900; background:var(--kami); border:4px solid var(--sumi); border-radius:8px 14px 14px 8px; }
 .nefuda::before{ content:""; position:absolute; left:9px; top:50%; width:11px; height:11px; translate:0 -50%; border:3px solid var(--sumi); border-radius:50%; background:var(--kinari); }
-.nefuda b{ font:700 1.9rem/1.1 var(--ji-midashi); color:var(--shu-koi); }
+.nefuda b{ white-space:nowrap; font:700 1.9rem/1.1 var(--ji-midashi); color:var(--shu-koi); }
 .nefuda small{ font-weight:700; font-size:.78rem; margin-left:6px; color:var(--usuzumi); }
 
 /* ---------- うちの子 ---------- */
@@ -833,7 +833,7 @@ body.tomatta .sumikko img{ animation:none; }
         <p class="hito">スマホにすむ、話せるペット。<b class="uri">写真1枚で、あなたの子にできます。</b></p>
         <ol class="dan3">
           <li><span class="dan-na">お試し</span><span class="dan-bun">パンダと わんこを 飼えます</span><span class="dan-ne"><b>0</b>円</span></li>
-          <li><span class="dan-na">話せる版</span><span class="dan-bun">AI と話せて、天気や調べものも<small>（じゅんび中）</small></span><span class="dan-ne"><b>1,000</b>円</span></li>
+          <li><span class="dan-na">話せる版</span><span class="dan-bun">AI と話せて、天気や調べものも<small>（スマホと Windows）</small></span><span class="dan-ne"><b>1,000</b>円</span></li>
           <li class="dan-uri"><span class="dan-na">うちの子とくらす</span><span class="dan-bun"><b>写真1枚で、あなたのワンちゃん・猫ちゃんが話します</b><small>（じゅんび中・壱と同じご注文で、歩く絵と動画も付きます）</small></span><span class="dan-ne"><b>3,500</b>円</span></li>
         </ol>
         <a class="oshi" href="#uchinoko-kurasu">うちの子にする</a>
@@ -1077,7 +1077,7 @@ body.tomatta .sumikko img{ animation:none; }
         <p>はじめは、「お手」も分かりません。何度か教えると、できるようになります。ほめると、大よろこび。</p>
       </article>
       <article class="pd-kao pd-kao--ha">
-        <p class="pd-fuda">話せる版（じゅんび中）</p>
+        <p class="pd-fuda">話せる版 1,000円</p>
         <h3><span class="kumi">話せる版にすると、</span><span class="kumi">話して、調べてくれます。</span></h3>
         <figure class="pd-ha"><img src="e/panda_hakase.webp" alt="博士の帽子とめがねのパンダが、明日の天気を答えている画面" width="640" height="480" loading="lazy"></figure>
         <p>「博士になって」と言うと、帽子とめがねの博士に。「明日の天気は？」と聞くと、調べて答えます。</p>
@@ -1088,21 +1088,22 @@ body.tomatta .sumikko img{ animation:none; }
         </ul>
         <div class="douga-oshi">
           <button class="oshi oshi--shiro" type="button" data-douga="inu_hanasu">話す所を 動画で見る</button>
+          <a class="oshi panda-uke" data-mise="hanaseru" data-aru="note で見る・買う" href="#uriba">note で見る・買う</a>
         </div>
-        <p class="chui">話せる版は 1,000円の予定で、いま準備中です。無料のお試し版には入っていません。AI と話す時は、話した言葉がグーグルに送られます。18歳以上の方がお使いいただけます。</p>
+        <p class="chui">無料のお試し版には入っていません。AI と話す時は、話した言葉がグーグルに送られます。18歳以上の方がお使いいただけます。</p>
       </article>
     </div>
 
     <div class="pd-basho">
       <div class="pd-e"><img src="e/panda_futatsu.webp" alt="スマホの画面にいるパンダと、パソコンの画面にいる犬" width="720" height="654" loading="lazy"></div>
       <div>
-        <p class="pd-fuda">パソコン用は準備中</p>
-        <h3><span class="kumi">つぎは、</span><span class="kumi">パソコンにも。</span></h3>
+        <p class="pd-fuda">話せる版に付いています</p>
+        <h3><span class="kumi">パソコンにも、</span><span class="kumi">すみます。</span></h3>
         <p>スマホでは、使っている画面のすみにいます。パソコンでは、お仕事中の画面に。メールが届くと、くわえて持ってきてくれます。</p>
         <div class="douga-oshi">
           <button class="oshi oshi--shiro" type="button" data-douga="inu_pc">パソコンの動画を見る</button>
         </div>
-        <p class="chui">Windows のパソコン用を作っています。見本は、店主の犬です。Mac では使えません。</p>
+        <p class="chui">Windows 10・11 のパソコン用です。見本は、店主の犬です。Mac では使えません。</p>
       </div>
     </div>
     <div class="kasutamu" id="uchinoko-kurasu">
@@ -1150,7 +1151,9 @@ body.tomatta .sumikko img{ animation:none; }
           <tr><th scope="row">うちの子の絵と動画</th><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">使えます</span></span></td><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">使えます</span></span></td><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">使えます</span></span></td></tr>
           <tr><th scope="row">うちの子が歩く ねこまわり</th><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">使えます</span></span></td><td><span class="nashi">なし</span></td><td><span class="nashi">なし</span></td></tr>
           <tr><th scope="row">ねこまわり<small>87種類の姿</small></th><td><span class="maru">販売中</span></td><td><span class="mada">準備中</span></td><td><span class="nashi">なし</span></td></tr>
-          <tr><th scope="row">パンダとくらす<small>わんこも選べます</small></th><td><span class="mada">準備中</span></td><td><span class="maru">無料</span></td><td><span class="nashi">なし</span></td></tr>
+          <tr><th scope="row">パンダとくらす<small>話せる版</small></th><td><span class="maru">販売中</span></td><td><span class="maru">販売中</span></td><td><span class="nashi">なし</span></td></tr>
+          <tr><th scope="row">うちの子とくらす</th><td><span class="mada">準備中</span></td><td><span class="mada">準備中</span></td><td><span class="nashi">なし</span></td></tr>
+          <tr><th scope="row">パンダとくらす<small>お試し版・わんこも選べます</small></th><td><span class="nashi">なし</span></td><td><span class="maru">無料</span></td><td><span class="nashi">なし</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -1168,7 +1171,7 @@ body.tomatta .sumikko img{ animation:none; }
     <div class="mise-narabi">
       <article class="mise">
         <h3 class="namae">note</h3>
-        <p class="uru">ねこまわり（500円）</p>
+        <p class="uru">ねこまわり（500円）・話せる版のパンダ（1,000円）</p>
         <p class="setsu">できあいのソフトは、こちらで。無料のお試し版も、同じページにあります。</p>
         <span class="jotai" data-jotai="note"></span>
         <a class="oshi" data-mise="note" data-aru="note を開く" href="https://note.com/ushiwaka_maru123/n/nf12a3b33a6bd" target="_blank" rel="noopener">note を開く</a>
@@ -1198,7 +1201,7 @@ body.tomatta .sumikko img{ animation:none; }
       <details><summary>ゲームは、本当に無料ですか？</summary><div class="kotae"><p>はい。お金はかかりません。アプリを入れる作業も、会員登録もありません。遊び終わった時に、「うちの子」のお知らせが1日に1回だけ出ます。3秒たつと閉じられます。</p></div></details>
       <details><summary>どんな写真を送ればいいですか？</summary><div class="kotae"><p>顔の正面、横から見た体、しっぽ。この3枚くらいがあると、よく似ます。明るい所で撮った写真だと、色やもようがよく分かります。</p></div></details>
       <details><summary>犬でも、猫でも、お願いできますか？</summary><div class="kotae"><p>はい。犬も猫も描きます。首輪やマフラーも、写真に合わせて描きます。</p></div></details>
-      <details><summary>Mac や iPhone でも使えますか？</summary><div class="kotae"><p>絵の画像と、歩く動画は使えます。画面のふちを歩くソフトは、Windows 10・11 だけで動きます。パンダとくらすは、Android のスマホ用です。</p></div></details>
+      <details><summary>Mac や iPhone でも使えますか？</summary><div class="kotae"><p>絵の画像と、歩く動画は使えます。画面のふちを歩くソフトは、Windows 10・11 だけで動きます。パンダとくらすは、Android のスマホ用です。話せる版には、Windows 用も付いています。</p></div></details>
       <details><summary>パンダとくらすは、アプリのお店（Google Play）にありますか？</summary><div class="kotae"><p>ありません。このホームページから、じかにお渡ししています。はじめて入れる時は、スマホが確かめの画面を出します。順番は、<a href="panda/#irekata">絵つきの入れ方</a>をごらんください。</p></div></details>
       <details><summary>写真そっくりの絵になりますか？</summary><div class="kotae"><p>写真そっくりではありません。このページの見本のような、線のはっきりした、かわいい絵になります。</p></div></details>
       <details><summary>できた絵を、直してもらえますか？</summary><div class="kotae"><p>はい。絵ができたら一度お見せします。直しは2回までお受けします。</p></div></details>
@@ -1237,6 +1240,7 @@ body.tomatta .sumikko img{ animation:none; }
    ============================================================ */
 const MISE = {
   note: 'https://note.com/ushiwaka_maru123/n/nf12a3b33a6bd',
+  hanaseru: 'https://note.com/ushiwaka_maru123/n/nad63e65e1743',
   libecity: 'https://skill.libecity.com/services/40069'
 };
 document.querySelectorAll('[data-mise]').forEach(a => {
@@ -1377,12 +1381,12 @@ if ('IntersectionObserver' in window) {
 /* 「動画で見る」: 押すと開いて流れる。とじる・外を押す・Esc で閉じて止まる */
 (function(){
   var D = {
-    uchi_inu:  ['犬の写真が、歩きだす', 720, 720, '見本は、店主の犬です。歩くアプリは Windows 用で、Android 版はじゅんび中です。18秒・音は出ません。', '犬の写真が絵になって、スマホとパソコンの画面のふちを歩く動画'],
-    uchi_neko: ['猫の写真が、歩きだす', 720, 720, '歩くアプリは Windows 用で、Android 版はじゅんび中です。18秒・音は出ません。', '三毛猫の写真が絵になって、スマホとパソコンの画面のふちを歩く動画'],
-    panda:     ['パンダとくらす', 720, 810, '天気を聞く場面は、準備中の機能です。いまお渡ししている版には入っていません。29秒・音は出ません。', 'パンダをなでたり、笹をあげたり、お手を教えたり、天気を聞いたりする動画'],
-    inu_hanasu:['話しかけると、答えます', 720, 810, '話せる版は、じゅんび中です。無料のお試し版には入っていません。見本は、店主の犬です。36秒・音は出ません。', '犬に「明日の天気は？」と話しかけると、帽子とめがねの博士になって、調べて答える動画'],
+    uchi_inu:  ['犬の写真が、歩きだす', 720, 720, '見本は、店主の犬です。ふちを歩くソフトは Windows 用です。18秒・音は出ません。', '犬の写真が絵になって、スマホとパソコンの画面のふちを歩く動画'],
+    uchi_neko: ['猫の写真が、歩きだす', 720, 720, 'ふちを歩くソフトは Windows 用です。18秒・音は出ません。', '三毛猫の写真が絵になって、スマホとパソコンの画面のふちを歩く動画'],
+    panda:     ['パンダとくらす', 720, 810, '天気を聞く場面は、話せる版（1,000円）の機能です。無料のお試し版には入っていません。29秒・音は出ません。', 'パンダをなでたり、笹をあげたり、お手を教えたり、天気を聞いたりする動画'],
+    inu_hanasu:['話しかけると、答えます', 720, 810, '話せる版の機能です。無料のお試し版には入っていません。見本は、店主の犬です。36秒・音は出ません。', '犬に「明日の天気は？」と話しかけると、帽子とめがねの博士になって、調べて答える動画'],
     nekomawari:['ねこまわり', 540, 960, 'Windows 10・11 のソフトです。25秒・音は出ません。', 'パソコンの画面のふちを、猫や犬がぐるぐる回る動画'],
-    inu_pc:    ['パソコンにも、すみます', 720, 810, 'じゅんび中のソフトの動きです。見本は、店主の犬です。24秒・音は出ません。', '犬がパソコンの画面を歩き、穴をほり、ふんばり、メールをくわえて来て、天気を答える動画']
+    inu_pc:    ['パソコンにも、すみます', 720, 810, 'Windows 用のソフトの動きです。見本は、店主の犬です。24秒・音は出ません。', '犬がパソコンの画面を歩き、穴をほり、ふんばり、メールをくわえて来て、天気を答える動画']
   };
   var mado = document.getElementById('douga-mado'), v = document.getElementById('douga'), era = document.getElementById('douga-erabu');
   function kumi(k){ return /^uchi/.test(k) ? 'u' : k === 'nekomawari' ? 'n' : 'p'; }

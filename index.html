@@ -317,6 +317,17 @@ section{ padding:clamp(56px,9vw,112px) clamp(18px,5vw,56px); position:relative; 
 .kasu-e img{ width:auto; height:clamp(120px,32vw,190px); object-fit:contain; } .kasu-e span{ font:400 1.05rem/1.4 var(--ji-tegaki); }
 .kasu-oo{ grid-column:1/-1; background:#E3F0D8; } .kasu-oo img{ height:clamp(220px,58vw,300px); } .kasu-oo span{ font-size:1.3rem; }
 @media (min-width:820px){ .kasu-narabi{ grid-template-columns:1.05fr auto 1.25fr .9fr; grid-template-rows:1fr 1fr; } .kasu-narabi .shashin,.kasu-narabi .rei-ya{ grid-column:auto; grid-row:1/3; width:auto; } .kasu-narabi .rei-ya{ width:58px; } .kasu-oo{ grid-column:3; grid-row:1/3; } .kasu-e:not(.kasu-oo){ grid-column:4; } .kasu-e:not(.kasu-oo) img{ height:130px; } }
+.pd-futa{ display:grid; gap:clamp(22px,3vw,30px); margin-top:clamp(32px,5vw,52px); }
+.pd-kao{ padding:clamp(18px,2.6vw,28px); background:var(--kami); border:var(--sen) solid var(--sumi); border-radius:var(--maru); box-shadow:var(--kage); }
+.pd-fuda{ display:inline-block; padding:4px 16px; background:var(--matsu,#2F6B3A); color:#fff; border:3px solid var(--sumi); border-radius:99px; font-weight:700; } .pd-kao--ha .pd-fuda{ background:var(--ai); }
+.pd-kao h3,.pd-basho h3{ margin:12px 0 14px; font:400 clamp(1.5rem,4.4vw,2.1rem)/1.35 var(--ji-midashi); }
+.pd-dan{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:14px; list-style:none; } .pd-dan li{ text-align:center; } .pd-dan b{ display:block; margin-top:4px; font-size:.95rem; }
+.pd-dan img,.pd-ha img,.pd-e img{ display:block; width:100%; height:auto; border:3px solid var(--sumi); border-radius:12px; } .pd-dan li:last-child b{ color:var(--shu-koi); }
+.pd-ha{ margin:0 0 14px; }
+.pd-basho{ display:grid; gap:20px; align-items:center; margin-top:clamp(32px,5vw,52px); padding:clamp(18px,3vw,32px); background:#F2C55C; border:var(--sen) solid var(--sumi); border-radius:var(--maru); box-shadow:var(--kage); }
+.pd-e img{ border:0; } .pd-basho .chui{ color:var(--sumi); }
+@media (min-width:880px){ .pd-futa{ grid-template-columns:1fr 1fr; } .pd-basho{ grid-template-columns:1.1fr 1fr; } .pd-dan{ grid-template-columns:1fr 1.62fr; } .pd-dan li:last-child{ grid-area:1/2/3/3; } .pd-dan li:last-child b{ font-size:1.2rem; } .pd-dan li:not(:last-child) img{ aspect-ratio:1/.86; object-fit:cover; object-position:50% 0; } }
+.douga-erabu button[hidden]{ display:none; }
 .panda-bun .ten{ margin-top:16px; display:grid; gap:8px; }
 .panda-bun .ten li{ padding-left:1.4em; text-indent:-1.4em; } .panda-bun .ten li::before{ content:"● "; color:var(--shu-koi); }
 
@@ -727,11 +738,12 @@ tbody th small{ display:block; font-weight:500; font-size:.8rem; color:var(--usu
         <span class="ban" aria-hidden="true">参</span>
         <div class="e-waku yoko"><img src="e/panda_fuda.webp" alt="ぬいぐるみふうのパンダの絵" width="900" height="563" loading="lazy"></div>
         <h3>飼えるパンダ</h3>
-        <p class="hito">スマホの画面にすむ、ぬいぐるみのパンダです。</p>
+        <p class="hito">かわいがると賢くなる、スマホとパソコンにすむパンダです。</p>
         <ul class="ten">
-          <li>笹をあげる・なでる・ねむる・お話</li>
+          <li>ペットみたいに、なでて、笹をあげて</li>
+          <li>聞くと「博士」になって、調べて答えます</li>
           <li><b>あなたのペットにカスタムできます</b>（準備中）</li>
-          <li>Android のスマホ向け</li>
+          <li>スマホ（Android）にも、パソコン（Windows）にも</li>
         </ul>
         <div class="shita">
           <span class="jotai jotai--mada">じゅんび中</span>
@@ -940,7 +952,7 @@ tbody th small{ display:block; font-weight:500; font-size:.8rem; color:var(--usu
     <header class="midashi">
       <span class="in" aria-hidden="true">熊</span>
       <h2 id="panda-h">飼えるパンダ</h2>
-      <p>スマホの画面に、小さなパンダがすみます。いま、作っているところです。</p>
+      <p><span class="kumi">かわいがると、賢くなる。</span><span class="kumi">聞くと、調べて答えてくれる。</span><br><span class="kumi">スマホにも、パソコンにも すむ、</span><span class="kumi">小さなパンダです。</span></p>
     </header>
     <div class="panda-narabi">
       <figure class="panda-e">
@@ -950,15 +962,46 @@ tbody th small{ display:block; font-weight:500; font-size:.8rem; color:var(--usu
       <div class="panda-bun">
         <p>いつもは画面のすみに、小さくいます。おすと大きくなって、いっしょにあそべます。</p>
         <ul class="ten">
-          <li>笹をあげる</li>
-          <li>なでる</li>
-          <li>ねむる</li>
-          <li>話しかけると、返事をします（用意した言葉で答えます）</li>
+          <li>笹をあげる・なでる・ねむる</li>
+          <li>「お手」などの芸を教える</li>
+          <li>話しかけると、返事をする</li>
+          <li>天気や、知りたい事を聞く</li>
         </ul>
         <div class="douga-oshi">
-          <button class="oshi oshi--shiro" type="button" data-douga="panda">動いているところを見る</button>
+          <button class="oshi oshi--shiro" type="button" data-douga="panda">パンダの動画を見る</button>
         </div>
-        <p class="chui">Android のスマホ向けです。まだ じゅんび中です。</p>
+        <p class="chui">いま作っているところです。まだ お渡しできません。</p>
+      </div>
+    </div>
+
+    <div class="pd-futa">
+      <article class="pd-kao">
+        <p class="pd-fuda">ペットとして</p>
+        <h3>教えると、おぼえます</h3>
+        <ol class="pd-dan">
+          <li><img src="e/panda_ote1.webp" alt="お手がまだ分からず、きょとんとしたパンダ" width="540" height="617" loading="lazy"><b>1回め</b></li>
+          <li><img src="e/panda_ote2.webp" alt="手を出しかけているパンダ" width="540" height="617" loading="lazy"><b>2回め</b></li>
+          <li><img src="e/panda_ote3.webp" alt="お手ができて、目をかがやかせるパンダ" width="540" height="617" loading="lazy"><b>できた！</b></li>
+        </ol>
+        <p>はじめは、「お手」も分かりません。何度か教えると、できるようになります。ほめると、大よろこび。</p>
+      </article>
+      <article class="pd-kao pd-kao--ha">
+        <p class="pd-fuda">博士として</p>
+        <h3>聞くと、調べて答えます</h3>
+        <figure class="pd-ha"><img src="e/panda_hakase.webp" alt="博士の帽子とめがねのパンダが、明日の天気を答えている画面" width="640" height="480" loading="lazy"></figure>
+        <p>「明日の東京の天気は？」と聞くと、帽子とめがねの博士に。天気は気象庁の予報から答えます。AI とつないで話す機能も、作っています。</p>
+      </article>
+    </div>
+
+    <div class="pd-basho">
+      <div class="pd-e"><img src="e/panda_futatsu.webp" alt="スマホの画面にいるパンダと、パソコンの画面にいる犬" width="720" height="654" loading="lazy"></div>
+      <div>
+        <h3><span class="kumi">スマホにも、</span><span class="kumi">パソコンにも。</span></h3>
+        <p>スマホでは、使っている画面のすみに。パソコンでは、お仕事中の画面に。メールが届くと、くわえて持ってきてくれます（パソコンだけ）。</p>
+        <div class="douga-oshi">
+          <button class="oshi oshi--shiro" type="button" data-douga="inu_pc">パソコンの動画を見る</button>
+        </div>
+        <p class="chui">Android のスマホと、Windows のパソコン向けに作っています。パソコンの見本は、店主の犬です。iPhone と Mac では使えません。</p>
       </div>
     </div>
     <div class="kasutamu">
@@ -994,7 +1037,7 @@ tbody th small{ display:block; font-weight:500; font-size:.8rem; color:var(--usu
           <tr><th scope="row">うちの子の絵と動画</th><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">使えます</span></span></td><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">使えます</span></span></td><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">使えます</span></span></td></tr>
           <tr><th scope="row">うちの子が歩く ねこまわり</th><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">使えます</span></span></td><td><span class="nashi">なし</span></td><td><span class="nashi">なし</span></td></tr>
           <tr><th scope="row">ねこまわり<small>87種類の姿</small></th><td><span class="maru">販売中</span></td><td><span class="mada">準備中</span></td><td><span class="nashi">なし</span></td></tr>
-          <tr><th scope="row">飼えるパンダ</th><td><span class="nashi">なし</span></td><td><span class="mada">準備中</span></td><td><span class="nashi">なし</span></td></tr>
+          <tr><th scope="row">飼えるパンダ<small>パソコンは、わんこから</small></th><td><span class="mada">準備中</span></td><td><span class="mada">準備中</span></td><td><span class="nashi">なし</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -1058,7 +1101,7 @@ tbody th small{ display:block; font-weight:500; font-size:.8rem; color:var(--usu
 <dialog class="douga-mado" id="douga-mado" aria-labelledby="douga-na">
   <div class="douga-ue"><h2 id="douga-na"></h2><button class="douga-toji" type="button" id="douga-toji">とじる</button></div>
   <video id="douga" controls muted playsinline preload="none"></video>
-  <div class="douga-erabu" id="douga-erabu"><button type="button" data-douga="uchi_inu">犬</button><button type="button" data-douga="uchi_neko">猫</button></div>
+  <div class="douga-erabu" id="douga-erabu"><button type="button" data-douga="uchi_inu">犬</button><button type="button" data-douga="uchi_neko">猫</button><button type="button" data-douga="panda">スマホのパンダ</button><button type="button" data-douga="inu_pc">パソコンの犬</button></div>
   <p class="douga-setsu" id="douga-setsu"></p>
 </dialog>
 
@@ -1219,9 +1262,10 @@ if ('IntersectionObserver' in window) {
 /* 「動画で見る」: 押すと開いて流れる。とじる・外を押す・Esc で閉じて止まる */
 (function(){
   var D = {
-    uchi_inu:  ['犬の写真が、歩きだす', 720, 720, '見本は、店主の犬です。14秒・音は出ません。', '犬の写真が絵になって、パソコンの画面のふちを歩く動画'],
-    uchi_neko: ['猫の写真が、歩きだす', 720, 720, '14秒・音は出ません。', '三毛猫の写真が絵になって、パソコンの画面のふちを歩く動画'],
-    panda:     ['動いているパンダ', 720, 810, 'じゅんび中のアプリの画面を録りました。20秒・音は出ません。', 'パンダをおすと大きくなり、なでたり、笹をあげたり、話しかけたりする動画']
+    uchi_inu:  ['犬の写真が、歩きだす', 720, 720, '見本は、店主の犬です。歩くアプリは Windows 用で、Android 版はじゅんび中です。18秒・音は出ません。', '犬の写真が絵になって、スマホとパソコンの画面のふちを歩く動画'],
+    uchi_neko: ['猫の写真が、歩きだす', 720, 720, '歩くアプリは Windows 用で、Android 版はじゅんび中です。18秒・音は出ません。', '三毛猫の写真が絵になって、スマホとパソコンの画面のふちを歩く動画'],
+    panda:     ['飼えるパンダ', 720, 810, 'じゅんび中のアプリの画面を録りました。29秒・音は出ません。', 'パンダをなでたり、笹をあげたり、お手を教えたり、天気を聞いたりする動画'],
+    inu_pc:    ['パソコンにも、すみます', 720, 810, 'じゅんび中のソフトの動きです。見本は、店主の犬です。24秒・音は出ません。', '犬がパソコンの画面を歩き、穴をほり、ふんばり、メールをくわえて来て、天気を答える動画']
   };
   var mado = document.getElementById('douga-mado'), v = document.getElementById('douga'), era = document.getElementById('douga-erabu');
   function dasu(k){
@@ -1230,8 +1274,7 @@ if ('IntersectionObserver' in window) {
     document.getElementById('douga-setsu').textContent = d[3];
     v.width = d[1]; v.height = d[2]; v.setAttribute('aria-label', d[4]);
     v.poster = 'e/douga_' + k + '.webp'; v.src = 'e/douga_' + k + '.mp4'; v.muted = true;
-    era.hidden = k === 'panda'; era.style.display = era.hidden ? 'none' : '';
-    era.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.douga === k); });
+    era.querySelectorAll('button').forEach(function(b){ b.hidden = /^uchi/.test(b.dataset.douga) !== /^uchi/.test(k); b.setAttribute('aria-pressed', b.dataset.douga === k); });
     if (!mado.open) mado.showModal();
     var p = v.play(); if (p) p.catch(function(){});
   }

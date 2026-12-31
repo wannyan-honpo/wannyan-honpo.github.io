@@ -254,8 +254,9 @@ section{ padding:clamp(56px,9vw,112px) clamp(18px,5vw,56px); position:relative; 
 @media (min-width:820px){ .rei-kumi.rei-inu{ grid-template-columns:1fr 1.15fr; } }
 .chui{ margin-top:16px; font-size:.88rem; color:var(--usuzumi); line-height:1.7; }
 
-.morau{ display:grid; gap:22px; }
-@media (min-width:820px){ .morau{ grid-template-columns:repeat(3,1fr); } }
+.morau{ display:grid; gap:22px; margin-top:20px; }
+@media (min-width:640px){ .morau{ grid-template-columns:repeat(2,1fr); } }
+@media (min-width:1080px){ .morau{ grid-template-columns:repeat(4,1fr); } }
 .morau li{ position:relative; padding:22px 20px 20px; background:var(--kami); border:var(--sen) solid var(--sumi); border-radius:var(--maru); box-shadow:var(--kage); }
 .morau svg{ width:64px; height:64px; display:block; margin-bottom:10px; }
 .morau h4{ margin:0 0 6px; font:700 1.22rem/1.4 var(--ji-midashi); }
@@ -445,6 +446,7 @@ tbody th small{ display:block; font-weight:500; font-size:.8rem; color:var(--usu
   .asobu .na{ font-size:1.45rem; align-self:end; }
   .asobu .setsu{ display:block; grid-column:2; font-weight:500; font-size:.86rem; line-height:1.5; color:var(--usuzumi); align-self:start; }
   .asobu .go{ grid-column:3; grid-row:1/3; width:auto; margin:0; padding:14px 18px; white-space:nowrap; }
+  @media (min-width:1000px) and (max-width:1439px){ .asobu .na{ font-size:1.2rem; } .asobu{ grid-template-columns:54px minmax(0,1fr) auto; column-gap:10px; padding-inline:10px; } .asobu img{ width:54px; } .asobu .go{ padding:12px 11px; } }
   .yobi .qr-hako{ display:block; padding:5px; background:#fff; border:3px solid var(--sumi); border-radius:12px; }
   .yobi .qr-e{ width:100%; }
   .yobi .qr-hako small{ display:block; text-align:center; font-weight:700; font-size:.7rem; line-height:1.3; color:var(--sumi); }
@@ -500,6 +502,8 @@ tbody th small{ display:block; font-weight:500; font-size:.8rem; color:var(--usu
 .itsudemo.kakure{ translate:0 80px; opacity:0; visibility:hidden; }
 .mise .qr-hako{ display:none; }
 @media (min-width:700px){ .mise .qr-hako{ display:flex; align-items:center; gap:12px; font-size:.88rem; line-height:1.6; } .mise .qr-e{ width:104px; flex:none; } }
+@media (min-width:1160px) and (max-width:1279px){ .asobu .na{ font-size:1rem; } .asobu{ column-gap:8px; padding-inline:8px; } .asobu .go{ padding:12px 8px; } }
+@media (min-width:700px) and (max-width:779px){ .asobu .na{ font-size:.92rem; } }
 @media (prefers-reduced-motion:reduce){ .asobu,.itsudemo{ transition:none; } .asobu:hover img{ animation:none; } .pop .sodatsu li{ opacity:1; scale:1; } }
 .kasu-na{ margin:6px 0 10px; font:700 clamp(1.5rem,4.4vw,2.1rem)/1.4 var(--ji-midashi); } .kasu-na small{ display:block; font:700 clamp(.95rem,2.4vw,1.1rem)/1.6 var(--ji-honbun,inherit); color:var(--usuzumi); } .kasu-ne{ margin:18px 0 6px; } .fuda .ten small{ color:var(--usuzumi); font-weight:700; }
 .ai-ten{ margin:12px 0; padding:0; list-style:none; display:grid; gap:10px; } .ai-ten li{ padding:12px 16px; background:var(--kami); border:3px solid var(--sumi); border-radius:14px; }
@@ -666,7 +670,7 @@ body.tomatta .sumikko img{ animation:none; }
 @media (prefers-reduced-motion:reduce){ .sumikko img{ animation:none; } .sumikko-fuki{ transition:none; } }
 @media (min-width:700px){ .sumikko{ width:74px; left:calc(var(--fuchi-yoko) + 16px); bottom:3px; } .sumikko-fuda{ font-size:.8rem; bottom:12px; } .sumikko-fuki{ font-size:.92rem; } }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://wannyan-honpo.github.io/#site", "name": "ワンニャン本舗", "alternateName": ["わんにゃんほんぽ", "ワンニャンほんぽ"], "url": "https://wannyan-honpo.github.io/", "inLanguage": "ja", "publisher": {"@id": "https://wannyan-honpo.github.io/#mise"}}, {"@type": "Organization", "@id": "https://wannyan-honpo.github.io/#mise", "name": "ワンニャン本舗", "url": "https://wannyan-honpo.github.io/", "logo": "https://wannyan-honpo.github.io/e/shirushi.svg"}, {"@type": ["WebApplication", "VideoGame"], "name": "ねこだまり", "url": "https://wannyan-honpo.github.io/asobi/index.html?mode=dango", "description": "同じ猫を落としてくっつけると、大きくなる無料のゲーム。", "applicationCategory": "GameApplication", "operatingSystem": "ブラウザ", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY", "url": "https://wannyan-honpo.github.io/asobi/index.html?mode=dango"}}, {"@type": ["WebApplication", "VideoGame"], "name": "こたつまんいん", "url": "https://wannyan-honpo.github.io/asobi/index.html?mode=kotatsu", "description": "入りたい猫をこたつに入れてあげる、無料のゲーム。", "applicationCategory": "GameApplication", "operatingSystem": "ブラウザ", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY", "url": "https://wannyan-honpo.github.io/asobi/index.html?mode=kotatsu"}}, {"@type": "SoftwareApplication", "name": "ねこまわり", "description": "パソコンの画面のふちを、猫や犬がぐるぐる回るデスクトップペット。", "applicationCategory": "EntertainmentApplication", "operatingSystem": "Windows 10, Windows 11", "offers": {"@type": "Offer", "price": "500", "priceCurrency": "JPY", "url": "https://note.com/ushiwaka_maru123/n/nf12a3b33a6bd"}}, {"@type": "SoftwareApplication", "name": "パンダとくらす", "description": "スマホの画面に、小さなパンダや犬がすむ無料のアプリ。", "url": "https://wannyan-honpo.github.io/panda/", "applicationCategory": "EntertainmentApplication", "operatingSystem": "Android", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY", "url": "https://wannyan-honpo.github.io/panda/"}}, {"@type": "Service", "name": "うちの子デスクトップペットの制作", "description": "犬や猫の写真から、その子がパソコンの画面のふちを歩くアプリと、絵の画像、歩く動画をお作りします。", "url": "https://wannyan-honpo.github.io/#uchinoko", "provider": {"@id": "https://wannyan-honpo.github.io/#mise"}, "offers": {"@type": "Offer", "price": "3500", "priceCurrency": "JPY", "url": "https://wannyan-honpo.github.io/#uchinoko"}}, {"@type": "VideoObject", "name": "猫のゲーム「ねこだまり」「こたつまんいん」の紹介", "description": "同じ猫を落とすとくっついて大きくなり、まねきねこになるゲームの動画。", "thumbnailUrl": "https://wannyan-honpo.github.io/e/asobi_cm.webp", "contentUrl": "https://wannyan-honpo.github.io/e/asobi_cm.mp4", "uploadDate": "2026-12-31T12:00:00+09:00", "duration": "PT18S"}, {"@type": "VideoObject", "name": "犬の写真が、歩きだす", "description": "犬の写真が絵になって、スマホとパソコンの画面のふちを歩く動画。", "thumbnailUrl": "https://wannyan-honpo.github.io/e/douga_uchi_inu.webp", "contentUrl": "https://wannyan-honpo.github.io/e/douga_uchi_inu.mp4", "uploadDate": "2026-12-31T12:00:00+09:00", "duration": "PT18S"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ゲームは、本当に無料ですか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。お金はかかりません。アプリを入れる作業も、会員登録もありません。遊び終わった時に、「うちの子」のお知らせが1日に1回だけ出ます。3秒たつと閉じられます。"}}, {"@type": "Question", "name": "デスクトップペットって、何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "パソコンの画面の中を、犬や猫がとことこ歩く、小さなソフトです。ワンニャン本舗では、写真からうちの子のデスクトップペットをお作りします。できあいの子でよければ、「ねこまわり」があります。"}}, {"@type": "Question", "name": "どんな写真を送ればいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "顔の正面、横から見た体、しっぽ。この3枚くらいがあると、よく似ます。明るい所で撮った写真だと、色やもようがよく分かります。"}}, {"@type": "Question", "name": "犬でも、猫でも、お願いできますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。犬も猫も描きます。首輪やマフラーも、写真に合わせて描きます。"}}, {"@type": "Question", "name": "Mac や iPhone でも使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "絵の画像と、歩く動画は使えます。画面のふちを歩くソフトは、Windows 10・11 だけで動きます。パンダとくらすは、Android のスマホ用です。話せる版には、Windows 用も付いています。"}}, {"@type": "Question", "name": "パンダとくらすは、アプリのお店（Google Play）にありますか？", "acceptedAnswer": {"@type": "Answer", "text": "ありません。このホームページから、じかにお渡ししています。はじめて入れる時は、スマホが確かめの画面を出します。順番は、絵つきの入れ方をごらんください。"}}, {"@type": "Question", "name": "写真そっくりの絵になりますか？", "acceptedAnswer": {"@type": "Answer", "text": "写真そっくりではありません。このページの見本のような、線のはっきりした、かわいい絵になります。"}}, {"@type": "Question", "name": "できた絵を、直してもらえますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。絵ができたら一度お見せします。直しは2回までお受けします。"}}, {"@type": "Question", "name": "送った写真は、どうなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "この制作だけに使います。見本として公開したい時は、かならず先にお聞きします。"}}, {"@type": "Question", "name": "旅立った子の写真でも、いいですか？", "acceptedAnswer": {"@type": "Answer", "text": "はい、お受けします。手もとにある写真で、できるかぎり描きます。"}}, {"@type": "Question", "name": "ウイルス対策ソフトに止められませんか？", "acceptedAnswer": {"@type": "Answer", "text": "ソフトによっては「あやしい」と知らせが出る事があります。先に ねこまわり の無料のお試し版で、お使いのパソコンで動くかどうかをお確かめください。"}}, {"@type": "Question", "name": "AI を使っていますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。絵とプログラムは、AI に手伝ってもらいながら作っています。お預かりした写真も、絵を作るために AI に見せます。できた絵は、お渡しの前に一度見ていただきます。"}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://wannyan-honpo.github.io/#site", "name": "ワンニャン本舗", "alternateName": ["わんにゃんほんぽ", "ワンニャンほんぽ"], "url": "https://wannyan-honpo.github.io/", "inLanguage": "ja", "publisher": {"@id": "https://wannyan-honpo.github.io/#mise"}}, {"@type": "Organization", "@id": "https://wannyan-honpo.github.io/#mise", "name": "ワンニャン本舗", "url": "https://wannyan-honpo.github.io/", "logo": "https://wannyan-honpo.github.io/e/shirushi.svg"}, {"@type": ["WebApplication", "VideoGame"], "name": "ねこだまり", "url": "https://wannyan-honpo.github.io/asobi/index.html?mode=dango", "description": "同じ猫を落としてくっつけると、大きくなる無料のゲーム。", "applicationCategory": "GameApplication", "operatingSystem": "ブラウザ", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY", "url": "https://wannyan-honpo.github.io/asobi/index.html?mode=dango"}}, {"@type": ["WebApplication", "VideoGame"], "name": "こたつまんいん", "url": "https://wannyan-honpo.github.io/asobi/index.html?mode=kotatsu", "description": "入りたい猫をこたつに入れてあげる、無料のゲーム。", "applicationCategory": "GameApplication", "operatingSystem": "ブラウザ", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY", "url": "https://wannyan-honpo.github.io/asobi/index.html?mode=kotatsu"}}, {"@type": "SoftwareApplication", "name": "ねこまわり", "description": "パソコンの画面のふちを、猫や犬がぐるぐる回るデスクトップペット。", "applicationCategory": "EntertainmentApplication", "operatingSystem": "Windows 10, Windows 11", "offers": {"@type": "Offer", "price": "500", "priceCurrency": "JPY", "url": "https://note.com/ushiwaka_maru123/n/nf12a3b33a6bd"}}, {"@type": "SoftwareApplication", "name": "パンダとくらす", "description": "スマホの画面に、小さなパンダや犬がすむ無料のアプリ。", "url": "https://wannyan-honpo.github.io/panda/", "applicationCategory": "EntertainmentApplication", "operatingSystem": "Android", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY", "url": "https://wannyan-honpo.github.io/panda/"}}, {"@type": "Service", "name": "うちの子デスクトップペットの制作", "description": "犬や猫の写真から、その子の絵の画像と、歩く動画をお作りします。Android のスマホと Windows のパソコンでは、その子と話せるアプリも使えます。", "url": "https://wannyan-honpo.github.io/#uchinoko", "provider": {"@id": "https://wannyan-honpo.github.io/#mise"}, "offers": {"@type": "Offer", "price": "3500", "priceCurrency": "JPY", "url": "https://wannyan-honpo.github.io/#uchinoko"}}, {"@type": "VideoObject", "name": "猫のゲーム「ねこだまり」「こたつまんいん」の紹介", "description": "同じ猫を落とすとくっついて大きくなり、まねきねこになるゲームの動画。", "thumbnailUrl": "https://wannyan-honpo.github.io/e/asobi_cm.webp", "contentUrl": "https://wannyan-honpo.github.io/e/asobi_cm.mp4", "uploadDate": "2026-12-31T12:00:00+09:00", "duration": "PT18S"}, {"@type": "VideoObject", "name": "犬の写真が、歩きだす", "description": "犬の写真が絵になって、スマホとパソコンの画面のふちを歩く動画。", "thumbnailUrl": "https://wannyan-honpo.github.io/e/douga_uchi_inu.webp", "contentUrl": "https://wannyan-honpo.github.io/e/douga_uchi_inu.mp4", "uploadDate": "2026-12-31T12:00:00+09:00", "duration": "PT18S"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ゲームは、本当に無料ですか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。お金はかかりません。アプリを入れる作業も、会員登録もありません。遊び終わった時に、「うちの子」のお知らせが1日に1回だけ出ます。3秒たつと閉じられます。"}}, {"@type": "Question", "name": "デスクトップペットって、何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "パソコンの画面の中を、犬や猫がとことこ歩く、小さなソフトです。ワンニャン本舗では、写真からうちの子のデスクトップペットをお作りします。できあいの子でよければ、「ねこまわり」があります。"}}, {"@type": "Question", "name": "どんな写真を送ればいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "顔の正面、横から見た体、しっぽ。この3枚くらいがあると、よく似ます。明るい所で撮った写真だと、色やもようがよく分かります。"}}, {"@type": "Question", "name": "犬でも、猫でも、お願いできますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。犬も猫も描きます。首輪やマフラーも、写真に合わせて描きます。"}}, {"@type": "Question", "name": "Mac や iPhone でも使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "絵の画像と、歩く動画は使えます。画面のふちを歩くソフトは、Windows 10・11 だけで動きます。パンダとくらすは、Android のスマホ用です。話せる版には、Windows 用も付いています。"}}, {"@type": "Question", "name": "パンダとくらすは、アプリのお店（Google Play）にありますか？", "acceptedAnswer": {"@type": "Answer", "text": "ありません。このホームページから、じかにお渡ししています。はじめて入れる時は、スマホが確かめの画面を出します。順番は、絵つきの入れ方をごらんください。"}}, {"@type": "Question", "name": "写真そっくりの絵になりますか？", "acceptedAnswer": {"@type": "Answer", "text": "写真そっくりではありません。このページの見本のような、線のはっきりした、かわいい絵になります。"}}, {"@type": "Question", "name": "できた絵を、直してもらえますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。絵ができたら一度お見せします。直しは2回までお受けします。"}}, {"@type": "Question", "name": "送った写真は、どうなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "この制作だけに使います。見本として公開したい時は、かならず先にお聞きします。"}}, {"@type": "Question", "name": "旅立った子の写真でも、いいですか？", "acceptedAnswer": {"@type": "Answer", "text": "はい、お受けします。手もとにある写真で、できるかぎり描きます。"}}, {"@type": "Question", "name": "ウイルス対策ソフトに止められませんか？", "acceptedAnswer": {"@type": "Answer", "text": "ソフトによっては「あやしい」と知らせが出る事があります。先に ねこまわり の無料のお試し版で、お使いのパソコンで動くかどうかをお確かめください。"}}, {"@type": "Question", "name": "AI を使っていますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。絵とプログラムは、AI に手伝ってもらいながら作っています。お預かりした写真も、絵を作るために AI に見せます。できた絵は、お渡しの前に一度見ていただきます。"}}]}]}</script>
 </head>
 <body>
 <div class="waku" aria-hidden="true"></div>
@@ -700,7 +704,7 @@ body.tomatta .sumikko img{ animation:none; }
 
   <div class="uchi-obi">
     <img src="e/pet_fuda.webp" alt="犬の写真1枚から、ぬいぐるみふうの犬になって「おかえり！」と話している絵" width="900" height="563">
-    <p class="uchi-obi-na"><span class="kumi">写真1枚で、</span><span class="kumi"><b>うちの子が スマホで話します。</b></span></p>
+    <p class="uchi-obi-na"><span class="kumi">写真を 送るだけ。</span><b><span class="kumi">うちの子が</span> <span class="kumi">スマホで話します。</span></b></p>
     <div class="uchi-obi-oshi"><button type="button" class="uchi-obi-b" data-douga="inu_hanasu">動画で見る</button><a class="uchi-obi-b uchi-obi-a" href="#uchinoko-kurasu">くわしく ↓</a></div>
   </div>
 
@@ -831,11 +835,11 @@ body.tomatta .sumikko img{ animation:none; }
         <div class="e-waku yoko"><img src="e/pet_fuda.webp" alt="犬の写真1枚から、ぬいぐるみふうの犬になって「おかえり！」と話している絵。となりにパンダもいます" width="900" height="563" loading="lazy"></div>
         <button class="oshi oshi--shiro fuda-douga" type="button" data-douga="inu_hanasu">話す所を 動画で見る</button>
         <h3>パンダとくらす</h3>
-        <p class="hito">スマホにすむ、話せるペット。<b class="uri">写真1枚で、あなたの子にできます。</b></p>
+        <p class="hito">スマホにすむ、話せるペット。<b class="uri">写真を送って、あなたの子にもできます。</b></p>
         <ol class="dan3">
           <li><span class="dan-na">お試し</span><span class="dan-bun">パンダと わんこを 飼えます</span><span class="dan-ne"><b>0</b>円</span></li>
           <li><span class="dan-na">話せる版</span><span class="dan-bun">AI と話せて、天気や調べものも<small>（スマホと Windows）</small></span><span class="dan-ne"><b>1,000</b>円</span></li>
-          <li class="dan-uri"><span class="dan-na">うちの子とくらす</span><span class="dan-bun"><b>写真1枚で、あなたのワンちゃん・猫ちゃんが話します</b><small>（壱と同じご注文で、歩く絵と動画も付きます）</small></span><span class="dan-ne"><b>3,500</b>円</span></li>
+          <li class="dan-uri"><span class="dan-na">うちの子とくらす</span><span class="dan-bun"><b>写真から、あなたのワンちゃん・猫ちゃんが話します</b><small>（壱と同じご注文で、歩く絵と動画も付きます）</small></span><span class="dan-ne"><b>3,500</b>円</span></li>
         </ol>
         <a class="oshi" href="#uchinoko-kurasu">うちの子にする</a>
         <a class="oshi oshi--shiro" href="panda/">お試しを 無料で うけとる</a>
@@ -850,7 +854,7 @@ body.tomatta .sumikko img{ animation:none; }
     <div class="uchi-iri">
       <div class="uchi-bun">
         <h2 id="uchinoko-h"><span class="kumi">うちの子が、</span><br><em><span class="kumi">とことこ</span></em><br><span class="kumi">歩きだす。</span></h2>
-        <p class="maegaki">犬と猫の写真から、その子が画面のふちを歩くアプリ（デスクトップペット）をお作りします。首輪も、マフラーも、もようも、その子のまま。</p>
+        <p class="maegaki">犬と猫の写真から、その子の絵と、とことこ歩く動画をお作りします。Android のスマホと Windows のパソコンの方には、その子がすみつくアプリ（デスクトップペット）も付きます。首輪も、マフラーも、もようも、その子のまま。</p>
         <ul class="dekiru">
           <li>写真を3枚くらい、送るだけ</li>
           <li>できた絵を先に見て、直しは2回まで</li>
@@ -864,7 +868,7 @@ body.tomatta .sumikko img{ animation:none; }
           <button class="oshi oshi--shiro" type="button" data-douga="uchi_inu">犬の動画を見る</button>
           <button class="oshi oshi--shiro" type="button" data-douga="uchi_neko">猫の動画を見る</button>
         </div>
-        <p class="chotto">歩くアプリは Windows 10・11 用です。ご注文できるのは、リベシティの会員の方です。会員でない方は、<a href="#nekomawari">「ねこまわり」</a>をどうぞ。</p>
+        <p class="chotto">画面のふちを歩くソフトは Windows 10・11 用、話せるアプリは Android 9 以上のスマホ用です。ご注文できるのは、リベシティの会員の方です。会員でない方は、<a href="#nekomawari">「ねこまわり」</a>をどうぞ。</p>
       </div>
     <div class="mihon">
       <figure class="shashin">
@@ -947,7 +951,7 @@ body.tomatta .sumikko img{ animation:none; }
     <div class="tochu"><a class="oshi" data-mise="libecity" data-aru="うちの子を たのむ" href="#uriba">うちの子を たのむ</a></div>
 
     <h3 class="komidashi">お渡しする物</h3>
-    <p class="chui">絵の画像と、歩く動画をお渡しします。Windows の方には、画面を歩くアプリも。</p>
+    <p class="chui">絵の画像と、歩く動画をお渡しします。Android のスマホと Windows の方には、アプリも付きます。</p>
     <ul class="morau">
       <li>
         <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="7" y="10" width="50" height="44" rx="8" fill="#A9D6EC" stroke="#2A1B14" stroke-width="5"/><circle cx="23" cy="26" r="6" fill="#F2B233" stroke="#2A1B14" stroke-width="4"/><path d="M10 48 L26 36 L36 44 L46 32 L56 44" fill="none" stroke="#2A1B14" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></svg>
@@ -962,6 +966,12 @@ body.tomatta .sumikko img{ animation:none; }
         <span class="dare">だれでも使えます</span>
       </li>
       <li>
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="17" y="5" width="30" height="54" rx="7" fill="#FFFAEC" stroke="#2A1B14" stroke-width="5"/><path d="M23 15 H41 V27 H33 L28 32 V27 H23 Z" fill="#F2B233" stroke="#2A1B14" stroke-width="3.5" stroke-linejoin="round"/><path d="M24 50 q8 -15 16 0" fill="#A9D6EC" stroke="#2A1B14" stroke-width="4" stroke-linecap="round"/></svg>
+        <h4>うちの子とくらす</h4>
+        <p>スマホの画面に、うちの子がすみます。なでて、おやつをあげて、話せるアプリです。Windows のパソコン用も付きます。</p>
+        <span class="dare dare--win">Android 9 以上・Windows の方</span>
+      </li>
+      <li>
         <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="9" width="52" height="36" rx="7" fill="#A9D6EC" stroke="#2A1B14" stroke-width="5"/><path d="M24 56 H40 M32 45 V56" stroke="#2A1B14" stroke-width="5" stroke-linecap="round"/><path d="M14 38 q4 -9 9 0 M41 38 q4 -9 9 0" fill="none" stroke="#2A1B14" stroke-width="4" stroke-linecap="round"/></svg>
         <h4>うちの子が歩く ねこまわり</h4>
         <p>パソコンの画面のふちを、うちの子が歩くソフトです。Mac と iPhone では動きません。</p>
@@ -972,9 +982,9 @@ body.tomatta .sumikko img{ animation:none; }
     <h3 class="komidashi">ご注文の流れ</h3>
     <ol class="nagare">
       <li><h4>写真を送る</h4><p>顔の正面、横から見た体、しっぽ。この3枚くらいがあると、よく似ます。</p></li>
-      <li><h4>絵ができる</h4><p>できた絵を、一度お見せします。</p></li>
+      <li><h4>絵ができる</h4><p>できた絵を、一度お見せします。お支払いは、絵を見て決めたあと。ちがうと思ったら、0円でやめられます。</p></li>
       <li><h4>直す</h4><p>「耳をもう少し黒く」など、直しは2回までお受けします。</p></li>
-      <li><h4>お届け</h4><p>絵の画像と、歩く動画をお渡しします。Windows の方には、ソフトも。</p></li>
+      <li><h4>お届け</h4><p>絵の画像と、歩く動画をお渡しします。Android のスマホと Windows の方には、アプリも。</p></li>
     </ol>
 
     <h3 class="komidashi">お約束</h3>

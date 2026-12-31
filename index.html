@@ -531,6 +531,17 @@ html{ scroll-padding-top:calc(var(--fuchi-ue) + var(--atama-nokori,64px) + 12px)
 .atama{ top:calc(var(--fuchi-ue) - var(--atama-ue,0px)); }
 @media (max-width:699px){ .michi{ display:grid; grid-template-columns:repeat(4,1fr); gap:5px 4px; overflow:visible; padding:2px 0 4px; } .michi a{ min-height:38px; padding:3px 2px; justify-content:center; font-size:.78rem; letter-spacing:0; white-space:nowrap; border-color:rgba(42,27,20,.28); background:var(--kami); } }
 @media (min-width:700px){ .michi{ gap:2px; } .michi a{ padding:8px 9px; letter-spacing:0; } } @media (min-width:700px) and (max-width:1240px){ .atama{ flex-wrap:wrap; row-gap:2px; padding-block:8px; } .michi{ order:3; width:100%; justify-content:center; overflow:visible; } }
+.sumikko{ position:fixed; z-index:66; left:calc(var(--fuchi-yoko) + 8px); bottom:1px; width:46px; padding:0; margin:0; border:0; background:none; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.sumikko img{ width:100%; height:auto; display:block; filter:drop-shadow(0 2px 0 rgba(42,27,20,.3)); transform-origin:50% 100%; animation:sumikko-yure 3.4s ease-in-out infinite; }
+.sumikko-fuda{ position:absolute; left:100%; bottom:8px; margin-left:5px; white-space:nowrap; text-align:left; font:900 .7rem/1.25 var(--ji-honbun); color:var(--sumi); background:var(--kami); border:2.5px solid var(--sumi); border-radius:10px; padding:3px 8px 4px; box-shadow:2px 2px 0 var(--sumi); }
+.sumikko-fuda small{ display:block; font-weight:700; font-size:.86em; color:var(--shu-koi); }
+.sumikko-fuki{ position:absolute; left:55%; bottom:96%; white-space:nowrap; font:900 .82rem/1.2 var(--ji-honbun); color:var(--sumi); background:#fff; border:2.5px solid var(--sumi); border-radius:12px; padding:5px 10px; opacity:0; translate:0 6px; transition:opacity .3s, translate .3s; pointer-events:none; }
+.sumikko.hanasu .sumikko-fuki{ opacity:1; translate:0 0; }
+.sumikko:hover img, .sumikko:focus-visible img{ animation-duration:.8s; }
+@keyframes sumikko-yure{ 0%,100%{ rotate:-2.5deg; } 50%{ rotate:2.5deg; translate:0 -2px; } }
+body.tomatta .sumikko img{ animation:none; }
+@media (prefers-reduced-motion:reduce){ .sumikko img{ animation:none; } .sumikko-fuki{ transition:none; } }
+@media (min-width:700px){ .sumikko{ width:74px; left:calc(var(--fuchi-yoko) + 16px); bottom:3px; } .sumikko-fuda{ font-size:.8rem; bottom:12px; } .sumikko-fuki{ font-size:.92rem; } }
 </style>
 <style>
 /* 無料おみくじ（キエルちゃんの出張おみくじ）。色と字は index.html の決まりを使う */
@@ -643,6 +654,17 @@ html{ scroll-padding-top:calc(var(--fuchi-ue) + var(--atama-nokori,64px) + 12px)
 .atama{ top:calc(var(--fuchi-ue) - var(--atama-ue,0px)); }
 @media (max-width:699px){ .michi{ display:grid; grid-template-columns:repeat(4,1fr); gap:5px 4px; overflow:visible; padding:2px 0 4px; } .michi a{ min-height:38px; padding:3px 2px; justify-content:center; font-size:.78rem; letter-spacing:0; white-space:nowrap; border-color:rgba(42,27,20,.28); background:var(--kami); } }
 @media (min-width:700px){ .michi{ gap:2px; } .michi a{ padding:8px 9px; letter-spacing:0; } } @media (min-width:700px) and (max-width:1240px){ .atama{ flex-wrap:wrap; row-gap:2px; padding-block:8px; } .michi{ order:3; width:100%; justify-content:center; overflow:visible; } }
+.sumikko{ position:fixed; z-index:66; left:calc(var(--fuchi-yoko) + 8px); bottom:1px; width:46px; padding:0; margin:0; border:0; background:none; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.sumikko img{ width:100%; height:auto; display:block; filter:drop-shadow(0 2px 0 rgba(42,27,20,.3)); transform-origin:50% 100%; animation:sumikko-yure 3.4s ease-in-out infinite; }
+.sumikko-fuda{ position:absolute; left:100%; bottom:8px; margin-left:5px; white-space:nowrap; text-align:left; font:900 .7rem/1.25 var(--ji-honbun); color:var(--sumi); background:var(--kami); border:2.5px solid var(--sumi); border-radius:10px; padding:3px 8px 4px; box-shadow:2px 2px 0 var(--sumi); }
+.sumikko-fuda small{ display:block; font-weight:700; font-size:.86em; color:var(--shu-koi); }
+.sumikko-fuki{ position:absolute; left:55%; bottom:96%; white-space:nowrap; font:900 .82rem/1.2 var(--ji-honbun); color:var(--sumi); background:#fff; border:2.5px solid var(--sumi); border-radius:12px; padding:5px 10px; opacity:0; translate:0 6px; transition:opacity .3s, translate .3s; pointer-events:none; }
+.sumikko.hanasu .sumikko-fuki{ opacity:1; translate:0 0; }
+.sumikko:hover img, .sumikko:focus-visible img{ animation-duration:.8s; }
+@keyframes sumikko-yure{ 0%,100%{ rotate:-2.5deg; } 50%{ rotate:2.5deg; translate:0 -2px; } }
+body.tomatta .sumikko img{ animation:none; }
+@media (prefers-reduced-motion:reduce){ .sumikko img{ animation:none; } .sumikko-fuki{ transition:none; } }
+@media (min-width:700px){ .sumikko{ width:74px; left:calc(var(--fuchi-yoko) + 16px); bottom:3px; } .sumikko-fuda{ font-size:.8rem; bottom:12px; } .sumikko-fuki{ font-size:.92rem; } }
 </style>
 </head>
 <body>
@@ -1205,6 +1227,7 @@ html{ scroll-padding-top:calc(var(--fuchi-ue) + var(--atama-nokori,64px) + 12px)
   <p class="komakai">見本の猫の写真：Juhele_CZ さん、Monica Vargas さん（どちらも、だれでも自由に使える写真です）。犬は、店主の犬です。<br>絵とプログラムは、AI に手伝ってもらいながら作っています。</p>
 </footer>
 
+<button class="sumikko" type="button" data-douga="inu_hanasu" aria-label="うちの子の 一例です。おすと、話す所の 動画が 見られます"><span class="sumikko-fuki" aria-hidden="true">おかえり！</span><img src="e/nui_inu_tatsu.webp" alt="" width="323" height="405"><span class="sumikko-fuda" aria-hidden="true">うちの子の 一例<small>おすと 動画</small></span></button>
 <a class="itsudemo kakure" id="itsudemo" href="asobi/index.html"><img src="e/neko9.webp" alt="" width="300" height="276">無料で遊ぶ</a>
 
 <script src="e/aruku.js"></script>
@@ -1386,6 +1409,11 @@ if ('IntersectionObserver' in window) {
   function hakaru(){ var d=Math.round(m.getBoundingClientRect().top-a.getBoundingClientRect().top), ue=d>30?Math.max(0,d-4):0, r=document.documentElement.style; r.setProperty('--atama-ue',ue+'px'); r.setProperty('--atama-nokori',(a.offsetHeight-ue)+'px'); }
   function miru(){ a.classList.toggle('tsuita', scrollY>30); }
   hakaru(); miru(); addEventListener('resize',hakaru); addEventListener('load',hakaru); addEventListener('scroll',miru,{passive:true}); })();
+</script>
+<script>
+(function(){ var s=document.querySelector('.sumikko'), f=s&&s.querySelector('.sumikko-fuki'); if(!s) return; var L=['おかえり！','ここに すんでるよ','なでて、話せるよ'], n=0;
+  function iu(){ if(document.body.classList.contains('tomatta')||document.hidden) return; f.textContent=L[n++%L.length]; s.classList.add('hanasu'); setTimeout(function(){ s.classList.remove('hanasu'); }, 3200); }
+  setTimeout(iu, 2500); setInterval(iu, 21000); })();
 </script>
 <script src="e/qr.js"></script>
 <script>

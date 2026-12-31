@@ -20,7 +20,7 @@
 <link rel="icon" href="e/shirushi.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@700&family=Yusei+Magic&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@700&family=Yuji+Syuku&family=Yusei+Magic&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
    ワンニャン本舗 の入口のページ
@@ -491,6 +491,86 @@ tbody th small{ display:block; font-weight:500; font-size:.8rem; color:var(--usu
 @media (min-width:700px){ .mise .qr-hako{ display:flex; align-items:center; gap:12px; font-size:.88rem; line-height:1.6; } .mise .qr-e{ width:104px; flex:none; } }
 @media (prefers-reduced-motion:reduce){ .asobu,.itsudemo{ transition:none; } .asobu:hover img{ animation:none; } .pop .sodatsu li{ opacity:1; scale:1; } }
 </style>
+<style>
+/* 無料おみくじ（キエルちゃんの出張おみくじ）。色と字は index.html の決まりを使う */
+.kuji-ya{ position:relative; display:grid; grid-template-columns:auto auto 1fr; align-items:end; gap:4px 12px; padding:0; font:inherit; text-align:left; color:var(--sumi); background:none; border:0; cursor:pointer; }
+.kuji-ya .miko{ width:112px; height:auto; display:block; transition:rotate .25s; transform-origin:50% 100%; }
+.kuji-ya .kuji-kikai{ width:74px; }
+.kuji-ya:hover .miko{ rotate:-3deg; }
+.kuji-ya .kotoba{ align-self:center; display:grid; gap:8px; justify-items:start; }
+.kuji-ya .kotoba b{ font:700 1.3rem/1.3 var(--ji-midashi); }
+.kuji-ya .kotoba i{ font:700 .84rem/1.4 var(--ji-honbun); }
+.kuji-ya .kotoba .hiku{ font:900 1rem/1.1 var(--ji-honbun); color:var(--kami); background:var(--shu-koi); border:3px solid var(--sumi); border-radius:12px; padding:11px 16px; box-shadow:3px 3px 0 var(--sumi); }
+.kuji-kikai{ display:block; height:auto; overflow:visible; }
+
+.kuji-mado{ width:min(900px,calc(100vw - 20px)); height:min(740px,calc(100dvh - 16px)); max-width:none; max-height:none; margin:auto; padding:0; color:var(--sumi); border:var(--sen,5px) solid var(--sumi); border-radius:24px; overflow:hidden; background:linear-gradient(#BFE2F3 0 58%,#FFF3D6 58%); }
+.kuji-mado::backdrop{ background:rgba(42,27,20,.74); }
+.kuji-ba{ position:absolute; inset:0; overflow:hidden; }
+.kuji-ba .hi{ position:absolute; left:50%; top:44%; width:1600px; height:1600px; translate:-50% -50%; background:repeating-conic-gradient(rgba(255,255,255,.42) 0 8deg,transparent 8deg 16deg); }
+.kuji-ba .yuka{ position:absolute; inset:74% 0 0; background:repeating-linear-gradient(90deg,#D9A867 0 118px,#8A5A34 118px 122px); border-top:5px solid var(--sumi); }
+.kuji-ba .torii{ position:absolute; left:50%; bottom:26%; width:min(760px,150%); translate:-50% 0; }
+.kuji-ba .nawa{ position:absolute; top:0; left:50%; translate:-50% 0; width:900px; }
+.kuji-mado .miko{ position:absolute; z-index:2; pointer-events:none; bottom:3%; left:6%; height:74%; width:auto; transform-origin:50% 100%; animation:kuji-yura 3.6s ease-in-out infinite; }
+@keyframes kuji-yura{ 50%{ rotate:1.4deg; translate:0 -3px; } }
+.kuji-mado.deta .miko{ animation:kuji-tobu .5s 2; }
+@keyframes kuji-tobu{ 45%{ translate:0 -20px; } }
+.kuji-dai{ position:absolute; bottom:3%; right:10%; height:86%; aspect-ratio:320/700; }
+.kuji-dai .kuji-kikai{ height:100%; width:auto; }
+.kuji-mado.gacha .kuji-dai{ animation:kuji-yureru .42s; }
+@keyframes kuji-yureru{ 15%{ translate:-6px 0; rotate:-1.2deg; } 35%{ translate:6px 2px; rotate:1.2deg; } 55%{ translate:-4px 0; } 75%{ translate:3px 0; } }
+.kuji-osu{ position:absolute; left:72.2%; top:60.2%; width:31%; aspect-ratio:1; translate:-50% -50%; padding:0; border-radius:50%; background:none; border:0; cursor:pointer; }
+.kuji-osu:focus-visible{ outline:4px solid #fff; outline-offset:4px; }
+.kuji-kikai .botan{ transition:transform .08s; } .kuji-kikai .botan-hikari{ animation:kuji-hikaru 1.3s ease-in-out infinite; }
+@keyframes kuji-hikaru{ 50%{ opacity:.15; } }
+.kuji-mado.gacha .botan{ transform:translateY(7px); } .kuji-mado.sumi .botan-hikari{ animation:none; opacity:0; }
+.kuji-kikai .deru{ transform:translateY(-120px); opacity:0; }
+.kuji-mado.ochi .deru{ opacity:1; transform:none; animation:kuji-ochiru .5s cubic-bezier(.5,0,.9,.6); }
+@keyframes kuji-ochiru{ 0%{ transform:translateY(-120px) rotate(-9deg); } 62%{ transform:none; } 78%{ transform:translateY(-13px) rotate(3deg); } 100%{ transform:none; } }
+.kuji-fuki{ position:absolute; left:5%; top:6.5%; max-width:46%; padding:12px 18px; font:700 1.12rem/1.55 var(--ji-honbun); background:#fff; border:4px solid var(--sumi); border-radius:20px; }
+.kuji-fuki::after{ content:""; position:absolute; left:46%; bottom:-19px; border:10px solid transparent; border-top:17px solid var(--sumi); border-bottom:0; }
+.kuji-ue{ position:absolute; z-index:6; right:12px; top:12px; display:flex; gap:8px; }
+.kuji-ue button,.kami-shita button{ min-height:44px; padding:6px 16px; font:700 1rem/1.2 var(--ji-honbun); color:var(--sumi); background:#fff; border:3px solid var(--sumi); border-radius:99px; cursor:pointer; }
+.kuji-ue .toji{ color:var(--kami); background:var(--sumi); }
+
+/* 出てきた紙。まず細長く折れたまま上がって、それから左右に ぱーっと開く */
+.kami-ba{ position:absolute; inset:0; z-index:5; display:none; place-items:center; background:rgba(42,27,20,.42); }
+.kuji-mado.hiraku .kami-ba{ display:grid; }
+.kami{ --m:min(16.5px,2.22dvh); position:relative; font:400 var(--m)/1.5 "Yuji Syuku","Kaisei Decol","Yu Mincho",serif; width:21.5em; height:38.4em; padding:1em 1.1em; color:#2A1B14; background:#FFFDF6 radial-gradient(circle at 20% 30%,rgba(180,140,80,.09) 0 2px,transparent 3px) 0 0/34px 41px; box-shadow:0 14px 30px rgba(0,0,0,.4); }
+.kami-waku{ height:100%; display:grid; grid-template-rows:auto auto 10.6em 1fr; border:.14em solid #B5341E; outline:.06em solid #B5341E; outline-offset:-.42em; padding:.7em .8em; }
+.kami .na{ display:flex; justify-content:space-between; font-size:.92em; color:#B5341E; padding:0 .3em .35em; border-bottom:.08em solid #B5341E; }
+.kami .un{ text-align:center; font-size:4.9em; line-height:1.22; letter-spacing:.12em; text-indent:.12em; }
+.kami .un.dai{ color:#B5341E; }
+.kami .bun{ writing-mode:vertical-rl; height:9.1em; margin-top:.25em; justify-self:center; font-size:1.06em; line-height:1.72; padding-top:.1em; }
+.kami .koto{ writing-mode:vertical-rl; border-top:.08em solid #B5341E; padding-top:.6em; margin:0; display:flex; flex-direction:column; justify-content:space-between; height:100%; }
+.kami .koto div{ flex:1; display:flex; line-height:1.35; align-items:flex-start; justify-content:flex-start; border-right:.06em solid rgba(181,52,30,.35); padding-right:.45em; }
+.kami .koto div:first-child{ border-right:0; }
+.kami .koto dt{ color:#B5341E; flex:none; height:5.3em; }
+.kami .koto dd{ margin:0; height:9.6em; }
+.kami::after{ content:""; position:absolute; inset:0; pointer-events:none; background:repeating-linear-gradient(90deg,rgba(42,27,20,.10) 0 1px,rgba(255,255,255,0) 1px 12%,rgba(42,27,20,.045) 20%); }
+.kuji-mado.hiraku .kami{ animation:kami-agaru .55s cubic-bezier(.2,.9,.3,1.1) both, kami-hiraku .65s .62s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes kami-agaru{ from{ translate:22% 46%; scale:.22; rotate:12deg; } }
+@keyframes kami-hiraku{ from{ clip-path:inset(0 43% 0 43%); } to{ clip-path:inset(-40px); } }
+.kami-shita{ position:absolute; bottom:12px; left:0; right:0; display:flex; justify-content:center; gap:10px; }
+.kami-shita button{ background:var(--yamabuki); }
+@media (min-width:700px){ .kami-ba{ place-items:center end; padding-right:4%; } .kami-shita{ left:auto; right:4%; width:min(355px,47.8dvh); } .kuji-mado.hiraku .miko,.kuji-mado.hiraku .kuji-fuki{ z-index:6; } .kuji-mado .miko{ left:4%; } }
+@media (max-width:699px){
+  .kuji-mado .miko{ left:-4%; height:min(40%,76vw); bottom:2%; } .kuji-dai{ right:2%; height:min(74%,calc(58vw*2.1875)); }
+  .kuji-fuki{ left:3%; top:66px; max-width:48%; font-size:.98rem; padding:10px 13px; }
+  .kami{ --m:min(16px,2.14dvh,calc((100vw - 60px)/21.5)); }
+}
+@media (prefers-reduced-motion:reduce){ .kuji-mado *,.kuji-mado.hiraku .kami{ animation-duration:.01s !important; animation-iteration-count:1 !important; } }
+
+/* いちばん上の置き場所: 広い画面は左はし、せまい画面は のれんのすぐ下 */
+@media (max-width:1159px){ .yobi .kuji-ya{ grid-column:1/-1; justify-self:center; } }
+@media (min-width:700px) and (max-width:1159px){ .yobi .kuji-ya{ grid-row:1; } .yobi:has(.kuji-ya) .yobi-bun{ grid-row:2; } .yobi:has(.kuji-ya) .asobu-narabi{ grid-row:3; } .yobi:has(.kuji-ya) .denwa{ grid-row:2/4; } }
+@media (min-width:1160px){
+  .yobi:has(.kuji-ya){ max-width:1240px; grid-template-columns:250px minmax(0,1.5fr) minmax(0,1fr); gap:20px clamp(20px,2.6vw,40px); }
+  .yobi .kuji-ya{ grid-column:1; grid-row:1/3; align-self:center; grid-template-columns:1fr 92px; gap:12px 0; }
+  .yobi .kuji-ya .miko{ width:168px; margin-right:-10px; } .yobi .kuji-ya .kuji-kikai{ width:104px; }
+  .yobi .kuji-ya .kotoba{ grid-column:1/-1; justify-self:center; justify-items:center; text-align:center; gap:4px; } .yobi .kuji-ya .kotoba br{ display:none; } .yobi .kuji-ya .hiku{ margin-top:4px; font-size:1.12rem; }
+  .yobi:has(.kuji-ya) .yobi-bun{ grid-column:2; } .yobi:has(.kuji-ya) .asobu-narabi{ grid-column:2; } .yobi:has(.kuji-ya) .denwa{ grid-column:3; }
+}
+</style>
 </head>
 <body>
 <div class="waku" aria-hidden="true"></div>
@@ -522,7 +602,9 @@ tbody th small{ display:block; font-weight:500; font-size:.8rem; color:var(--usu
     </div>
   </div>
 
+  <!-- 無料おみくじ（中身は e/omikuji.js が作る） -->
   <div class="yobi">
+    <button class="kuji-ya" type="button" aria-label="無料おみくじを引く。1日1回"></button>
     <div class="yobi-bun">
       <p class="yobi-fuda">無料の猫のゲーム</p>
       <h1 id="kanban-h"><b>猫を、ぽとん。</b><span class="kumi">くっつくと、</span><em class="kumi">大きくなる！</em></h1>
@@ -1157,6 +1239,8 @@ if ('IntersectionObserver' in window) {
   mado.addEventListener('close', function(){ v.pause(); });
 })();
 </script>
+<script src="e/kuji.js"></script>
+<script src="e/omikuji.js"></script>
 <script src="e/qr.js"></script>
 <script>
 /* QR コード: e/qr.js（qr_tsukuru.py が作る）に在る物だけ出す。無い物は「まだ」の札のまま */

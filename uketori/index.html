@@ -15,6 +15,7 @@ ol{margin:0;padding-left:1.4em}li{margin:6px 0}.chi{font-size:15.5px;margin:10px
 <section><form id="f"><label for="ai">合言葉を 入れてください</label><input id="ai" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="xxxx-xxxx-xxxx" aria-describedby="hint kekka"><button id="b">受け取る</button></form>
 <p class="chi" id="hint">合言葉は、お買い上げの ページか、お店からの お便りに 書いてあります。長く おして コピーすると、かんたんです。</p><p id="kekka" role="status" aria-live="polite"></p><a class="oshi" id="hozon" hidden>もう一度 保存する</a></section>
 <section id="app" hidden><h2>つぎに する事</h2><ol><li>「ダウンロード」に できた ファイルを おします。</li><li>絵の とおりに 進めます。</li></ol><p class="chi"><a id="setsu" href="../panda/setsumeisho/hajime.html">はじめての方へ（絵つき）を ひらく</a></p></section>
+<section id="fu" hidden><h2>つぎに する事</h2><ol><li>「ダウンロード」に できた「osanpo」を おして、アプリを 入れます。入れ方は、「とくらす」の アプリと 同じです。</li><li>アプリを ひらいて、「画面に 出す」を おします。</li><li>はじめの 1回だけ、設定を 1つ オンにします。画面の 1〜4の とおりに 進めます。</li><li>「もどる」で 帰ってくると、その子が 画面の ふちを 歩きはじめます。</li></ol><p class="chi">数が ふえると、電池の 減りが 早くなります。しまう時は、お知らせの「しまう」を おします。</p><p class="chi"><a href="../panda/setsumeisho/hajime.html">アプリの 入れ方（絵つき）を ひらく</a></p></section>
 <section id="ko" hidden><h2>つぎに する事</h2><ol><li>入れた アプリを ひらいて、いちばん下の「このアプリについて」を おします。</li><li>「ファイルを えらぶ」を おして、「uchinoko」を えらびます。</li></ol><p class="chi"><a href="../panda/setsumeisho/index.html#s5">絵つきの 説明を ひらく</a></p></section>
 <section id="pc" hidden><h2>つぎに する事</h2><ol><li>「ダウンロード」に できた「kurasu-windows」を 右クリックして、「すべて展開」を おします。</li><li>できた フォルダの中の、その子の 絵の「kurasu」を、2回 つづけて おします。</li><li><b>はじめに、青い 画面が 出ます。</b>おどろかなくて だいじょうぶです。左の <b>「詳細情報」</b>を おします。<img class="aoi" src="aoi1.webp" width="1064" height="996" loading="lazy" alt="青い画面。左がわの「詳細情報」に 赤い枠"></li><li>名前が「kurasu.exe」なのを 見て、<b>「実行」</b>を おします。画面の 右下に、その子が 出ます。<img class="aoi" src="aoi2.webp" width="1064" height="996" loading="lazy" alt="青い画面。下の「実行」に 赤い枠"></li></ol><p class="chi"><a href="../panda/setsumeisho/pc.html">パソコンの 使い方（絵つき）を ひらく</a></p></section>
 <section><h2>うまく いかない時</h2><ol><li>右上の「︙」に「Chromeで 開く」が あったら、それを おしてから、もう一度 ためします。</li><li>合言葉の 前と後ろに、ほかの字が 入っていないか 見ます。</li><li>それでも だめな時は、お買い上げの お店に、画面の写真を 送ってください。</li></ol><p class="chi">スマホは Android 9 以上、パソコンは Windows 10 と 11 で 動きます。iPhone と Mac では 動きません。</p></section>
@@ -23,7 +24,7 @@ const $=i=>document.getElementById(i),E=new TextEncoder();let url;
 const iu=(t,d)=>{$('kekka').textContent=t;$('kekka').className=d?'dame':''};
 $('f').addEventListener('submit',async e=>{e.preventDefault();
  const a=$('ai').value.normalize('NFKC').toLowerCase().replace(/[^a-z0-9]/g,'');if(a.length!==12)return iu('合言葉は、英字と数字が 12こです。もう一度 見てください。',1);
- $('b').disabled=true;$('hozon').hidden=$('app').hidden=$('ko').hidden=$('pc').hidden=true;iu('さがしています…');
+ $('b').disabled=true;$('hozon').hidden=$('app').hidden=$('ko').hidden=$('pc').hidden=$('fu').hidden=true;iu('さがしています…');
  try{const m=await crypto.subtle.importKey('raw',E.encode(a),'PBKDF2',false,['deriveBits']);
   const k=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:E.encode('wannyan-honpo-uketori-1'),iterations:400000},m,384));
   const r=await fetch('f/'+[...k.slice(32)].map(x=>x.toString(16).padStart(2,'0')).join('')+'.bin',{cache:'no-store'});
@@ -32,6 +33,6 @@ $('f').addEventListener('submit',async e=>{e.preventDefault();
   const g=await crypto.subtle.importKey('raw',k.slice(0,32),'AES-GCM',false,['decrypt']);const n=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},g,d.slice(12)));
   const i=n.indexOf(10),na=new TextDecoder().decode(n.slice(0,i)),apk=na.endsWith('.apk');if(url)URL.revokeObjectURL(url);
   url=URL.createObjectURL(new Blob([n.slice(i+1)],{type:apk?'application/vnd.android.package-archive':na.endsWith('.zip')?'application/zip':'application/octet-stream'}));
-  const h=$('hozon');h.href=url;h.download=na;h.hidden=false;h.click();iu('できました。「'+na+'」を 保存しました。');$(apk?'app':na.endsWith('.zip')?'pc':'ko').hidden=false;
+  const h=$('hozon');h.href=url;h.download=na;h.hidden=false;h.click();iu('できました。「'+na+'」を 保存しました。');$(na==='osanpo.apk'?'fu':apk?'app':na.endsWith('.zip')?'pc':'ko').hidden=false;
  }catch(x){iu('うまく つながりませんでした。電波の よい所で、もう一度 おしてください。',1)}finally{$('b').disabled=false}});
 </script></body></html>

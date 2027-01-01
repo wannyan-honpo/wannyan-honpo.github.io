@@ -767,7 +767,7 @@ body.tomatta .sumikko img{ animation:none; }
 .hj-dai{ font:700 clamp(1.95rem,7.4vw,4rem)/1.55 var(--ji-midashi); letter-spacing:.03em; text-align:center; }
 .hj-dai .kumi{ display:inline-block; } .hj-dai b{ display:block; margin-top:.35em; color:#FFD98A; font-weight:700; }
 .hj-dare{ margin-top:14px; text-align:center; font-weight:700; font-size:.95rem; color:#D9E2F5; }
-.hj-shashin{ margin:clamp(36px,6vw,60px) auto 0; width:min(88%,440px); padding:12px 12px 0; background:#FFFDF6; color:var(--sumi); transform:rotate(-4deg); box-shadow:0 14px 34px rgba(0,0,0,.45); } .hj-shashin img{ width:100%; aspect-ratio:1; object-fit:cover; } .hj-shashin figcaption{ white-space:nowrap; padding:8px 0 10px; text-align:center; font:700 1.25rem/1.5 var(--ji-midashi); }
+.hj-shashin{ margin:clamp(36px,6vw,60px) auto 0; width:min(88%,440px); padding:12px 12px 0; background:#FFFDF6; color:var(--sumi); transform:rotate(-4deg); box-shadow:0 14px 34px rgba(0,0,0,.45); } .hj-shashin img{ width:100%; aspect-ratio:1; object-fit:cover; } .hj-shashin figcaption{ white-space:nowrap; padding:8px 0 10px; text-align:center; font:700 1.5rem/1.5 var(--ji-midashi); letter-spacing:.12em; }
 .hj-ima{ position:relative; margin:clamp(40px,6vw,64px) auto 0; width:min(74%,320px); text-align:center; } .hj-ima img{ width:88%; margin-inline:auto; filter:drop-shadow(0 0 22px rgba(255,220,140,.55)); animation:hj-iki 3.6s ease-in-out infinite; transform-origin:50% 100%; }
 @keyframes hj-iki{ 50%{ transform:scale(1.02,.985) } }
 .hj-ima p{ position:relative; display:inline-block; margin-bottom:16px; padding:6px 20px; background:#FFFDF6; color:var(--sumi); border-radius:22px; font:700 clamp(1.1rem,3.8vw,1.5rem)/1.6 var(--ji-midashi); } .hj-ima p::after{ content:""; position:absolute; left:50%; bottom:-10px; margin-left:-9px; border:9px solid transparent; border-bottom:0; border-top:12px solid #FFFDF6; }
@@ -777,7 +777,7 @@ body.tomatta .sumikko img{ animation:none; }
 .hj-oo{ margin:clamp(22px,4vw,36px) 0 0; padding:clamp(34px,6vw,64px) clamp(18px,5vw,56px) clamp(26px,4vw,44px); text-align:center; background:var(--kami); border:var(--sen) solid var(--sumi); border-radius:var(--maru); box-shadow:var(--kage); }
 .hj-oo p{ font:700 clamp(1.45rem,5.6vw,2.7rem)/1.75 var(--ji-midashi); } .hj-oo .kumi,.hj-gyaru .kumi{ display:inline-block; } .hj-oo mark{ background:linear-gradient(transparent 64%,#FFD98A 64%); color:inherit; }
 .hj-koe{ display:grid; gap:16px; margin-top:18px; } .hj-koe figure{ display:grid; grid-template-columns:84px 1fr; gap:2px 16px; align-items:center; margin:0; padding:18px 20px; background:var(--kami); border:var(--sen-hoso) solid var(--sumi); border-radius:20px; } .hj-koe img{ grid-row:span 2; width:84px; height:84px; object-fit:contain; border-radius:14px; } .hj-koe p{ align-self:end; font:700 clamp(1.08rem,3.4vw,1.3rem)/1.7 var(--ji-midashi); }
-.hajimari figcaption{ font-size:.9rem; } .hj-oo figcaption,.hj-koe figcaption{ margin-top:8px; align-self:start; color:var(--usuzumi); font-weight:700; }
+.hj-asa figcaption{ font-size:.9rem; } .hj-oo figcaption,.hj-koe figcaption{ margin-top:8px; align-self:start; color:var(--usuzumi); font-weight:700; }
 .hj-gyaru{ margin-top:18px; padding:clamp(26px,4vw,40px) 18px 0; overflow:hidden; text-align:center; background:var(--yamabuki); border:var(--sen) solid var(--sumi); border-radius:var(--maru); } .hj-gyaru p{ font:700 clamp(1.3rem,5vw,2.2rem)/1.6 var(--ji-midashi); } .hj-gyaru div{ display:flex; justify-content:center; gap:clamp(4px,2vw,22px); margin-top:16px; } .hj-gyaru img{ width:clamp(58px,13vw,120px); height:auto; margin-bottom:-4px; }
 .hj-mada{ display:grid; grid-template-columns:auto 1fr; gap:10px 20px; align-items:center; margin-top:18px; padding:clamp(18px,3vw,28px); background:#FFE9B0; border:var(--sen) dashed var(--sumi); border-radius:var(--maru); } .hj-mada img{ width:clamp(84px,18vw,130px); height:auto; } .hj-mada p{ line-height:1.85; font-weight:700; } .hj-mada .oo{ font:700 clamp(1.1rem,3.6vw,1.45rem)/1.6 var(--ji-midashi); }
 .hj-bot{ display:flex; flex-wrap:wrap; justify-content:center; gap:14px 18px; margin-top:28px; }
@@ -792,10 +792,10 @@ body.tomatta .sumikko img{ animation:none; }
   <div class="hj-yoru"><div class="hj-naka">
     <h2 class="hj-dai" id="hajimari-h"><span class="kumi">My dog</span> <span class="kumi">is gone.</span> <b><span class="kumi">So I</span> <span class="kumi">made this.</span></b></h2>
     <p class="hj-dare">From the shopkeeper</p>
-    <figure class="hj-shashin"><img src="../e/shashin_inu.webp" alt="Photo of a black and white dog with a brown collar" width="900" height="900" loading="lazy"><figcaption>Ushi</figcaption></figure>
+    <figure class="hj-shashin"><img src="../e/shashin_inu.webp" alt="Photo of a black and white dog with a brown collar" width="900" height="900" loading="lazy"><figcaption>Ushiwakamaru</figcaption></figure>
     <div class="hj-bun">
       <p class="hj-omoi"><span class="kumi">A little fierce.</span> <span class="kumi">And so dear.</span></p>
-      <p><span class="kumi">Fifteen years</span> <span class="kumi">together.</span></p>
+      <p><span class="kumi">“Ushi,”</span> <span class="kumi">I used to say.</span><br><span class="kumi">Fifteen years</span> <span class="kumi">together.</span></p>
       <img class="hj-shiba" src="../e/e_uinu1.webp" alt="" loading="lazy">
       <p><span class="kumi">Just for fun,</span> <span class="kumi">I made a tiny Shiba.</span><br><span class="kumi">It trotted along</span> <span class="kumi">the edge of my screen.</span></p>
       <p><span class="kumi">Watching it,</span> <span class="kumi">I wondered:</span></p>
@@ -805,7 +805,7 @@ body.tomatta .sumikko img{ animation:none; }
     <div class="hj-bun">
       <p><span class="kumi">Ushi, so long</span> <span class="kumi">still in a photo,</span><br><span class="kumi">comes walking</span> <span class="kumi">toward me.</span></p>
       <p><span class="kumi">Call the name,</span> <span class="kumi">and Ushi comes.</span><br><span class="kumi">Don’t call,</span> <span class="kumi">and Ushi comes to bother you anyway.</span></p>
-      <p class="hj-omoi"><span class="kumi">Here,</span> <span class="kumi">Ushi will always be Ushi.</span></p>
+      <p class="hj-omoi"><span class="kumi">Here,</span> <span class="kumi">always Ushiwakamaru.</span></p>
       <p><span class="kumi">Thank you</span> <span class="kumi">for looking.</span><br><span class="kumi">It would make</span> <span class="kumi">Ushi happy.</span></p>
     </div>
   </div></div>
@@ -815,7 +815,7 @@ body.tomatta .sumikko img{ animation:none; }
     <div class="hj-gyaru"><p><span class="kumi">Nobody needs it.</span> <span class="kumi">We made it anyway.</span><br><span class="kumi">That’s the old</span> <span class="kumi">Japanese gyaru spirit.</span></p><div aria-hidden="true"><img src="../e/e_uchi3.webp" alt="" loading="lazy"><img src="../e/e_ahusky.webp" alt="" loading="lazy"><img src="../e/e_amike.webp" alt="" loading="lazy"><img src="../e/e_apoodle.webp" alt="" loading="lazy"><img src="../e/e_uinu3.webp" alt="" loading="lazy"></div></div>
     <div class="hj-bot"><a class="oshi" href="#uchinoko">See how your pet is made</a><a class="oshi oshi--ai" href="../panda/index.html">Try one for free</a></div>
     <h3 class="hj-sub hj-aida">What has happened so far</h3>
-    <ol class="hj-ayumi"><li><img src="../e/e_uinu1.webp" alt="" loading="lazy"><b>December 29, 2026</b><span>A tiny Shiba walks the desktop. By night, dogs and cats walk the edges of the screen too.</span></li><li><img src="../e/e_atora.webp" alt="" loading="lazy"><b>December 30</b><span>Nekomawari, the screen-edge walkers, goes on sale.</span></li><li><img src="../e/nui_inu_tatsu.webp" alt="" loading="lazy"><b>Morning of December 31</b><span>Ushi, from the photo, appears on the phone and the computer screen.</span></li><li><img src="../e/neko9.webp" alt="" loading="lazy"><b>December 31</b><span>The shop page opens, with free cat games, pets made from your photos, and Life with Panda.</span></li><li><img src="../e/e_uchi2.webp" alt="" loading="lazy"><b>January 1, 2027</b><span>They learn to walk the edges of phone screens. The English page opens. Cats join Life with Panda.</span></li></ol>
+    <ol class="hj-ayumi"><li><img src="../e/e_uinu1.webp" alt="" loading="lazy"><b>December 29, 2026</b><span>A tiny Shiba walks the desktop. By night, dogs and cats walk the edges of the screen too.</span></li><li><img src="../e/e_atora.webp" alt="" loading="lazy"><b>December 30</b><span>Nekomawari, the screen-edge walkers, goes on sale.</span></li><li><img src="../e/nui_inu_tatsu.webp" alt="" loading="lazy"><b>Morning of December 31</b><span>Ushiwakamaru, from the photo, appears on the phone and the computer screen.</span></li><li><img src="../e/neko9.webp" alt="" loading="lazy"><b>December 31</b><span>The shop page opens, with free cat games, pets made from your photos, and Life with Panda.</span></li><li><img src="../e/e_uchi2.webp" alt="" loading="lazy"><b>January 1, 2027</b><span>They learn to walk the edges of phone screens. The English page opens. Cats join Life with Panda.</span></li></ol>
     <p class="hj-chuu">Tell us what you think. <a href="https://note.com/ushiwaka_maru123/n/nf12a3b33a6bd" target="_blank" rel="noopener">Comment on Nekomawari</a>／<a href="https://note.com/ushiwaka_maru123/n/nad63e65e1743" target="_blank" rel="noopener">Comment on the talking panda</a><br>Comments are on note (an account is needed). We will always ask you before showing one here.</p>
   </div>
 </section>

@@ -655,6 +655,33 @@ body.tomatta .sumikko img{ animation:none; }
 @media (min-width:700px) and (max-width:759px){ .michi a{ padding-inline:3px !important; font-size:.8rem !important; } }
 @media (min-width:820px) and (max-width:900px), (min-width:1241px) and (max-width:1300px){ .michi{ gap:0 !important; } .michi a{ padding-inline:7px !important; letter-spacing:0 !important; font-size:.84rem !important; } }
 </style>
+<style id="narabi-css">
+/* 2027-01-02 並べかえ: 短いお話・たたむ所・1画面目の入口 */
+.tatamu{ margin-top:20px; background:var(--kami); color:var(--sumi); border:4px solid var(--sumi); border-radius:18px; } .tatamu > summary{ position:relative; cursor:pointer; list-style:none; min-height:56px; padding:14px 52px 14px 20px; font-weight:700; font-size:1.04rem; line-height:1.6; }
+.tatamu > summary::-webkit-details-marker{ display:none; } .tatamu > summary::after{ content:""; position:absolute; right:22px; top:50%; width:12px; height:12px; translate:0 -70%; rotate:45deg; border-right:4px solid var(--shu-koi); border-bottom:4px solid var(--shu-koi); transition:rotate .2s; }
+.tatamu[open] > summary::after{ rotate:225deg; translate:0 -20%; } .tatamu > summary:focus-visible{ outline:4px solid var(--ai); outline-offset:3px; border-radius:16px; }
+.tatamu-naka{ padding:6px clamp(12px,2.4vw,26px) 24px; } .tatamu-naka > *{ margin-top:0; } .tatamu .pd-kao,.tatamu .pd-basho{ box-shadow:none; } .asobi .tatamu{ margin:0 0 24px; } .kasutamu .tatamu{ text-align:left; max-width:46em; margin-inline:auto; }
+.modoru{ margin-top:30px; text-align:center; } .modoru a,.jibun a{ display:inline-flex; align-items:center; min-height:44px; font-weight:700; color:inherit; text-underline-offset:5px; } .jibun{ margin-top:24px; text-align:center; }
+/* 看板 */
+.uchi-obi-e{ position:relative; display:block; padding:0; border:0; background:none; cursor:pointer; } .uchi-obi-e img{ width:clamp(150px,24vw,300px); } .uchi-obi-ya{ position:absolute; left:50%; bottom:8px; translate:-50% 0; display:inline-flex; align-items:center; gap:7px; padding:5px 13px; white-space:nowrap; font:700 .82rem/1.3 var(--ji-honbun); color:var(--kami); background:var(--shu-koi); border:3px solid var(--sumi); border-radius:99px; } .uchi-obi-ya::before{ content:""; border:6px solid transparent; border-left:10px solid var(--kami); border-right:0; }
+.uchi-obi-e:focus-visible{ outline:4px solid var(--ai); outline-offset:3px; border-radius:12px; } .uchi-obi .uchi-obi-oshi{ flex-direction:column; } .uchi-obi .uchi-obi-b{ min-height:46px; justify-content:center; }
+@media (max-width:699px){ .michi a.hiroi,.michi a.hj-nav{ display:none; } .uchi-obi{ grid-template-columns:1fr; gap:18px; padding:10px 10px 14px; } .uchi-obi-e img{ width:100%; aspect-ratio:900/500; object-fit:cover; } .uchi-obi-na{ text-align:center; font-size:1.12rem; } .uchi-obi-na b{ display:block; font-size:1.3em; } .uchi-obi-na b .kumi{ display:inline-block; } .uchi-obi .uchi-obi-oshi{ grid-column:auto; display:grid; grid-template-columns:1fr 1fr; } .uchi-obi .uchi-obi-b{ padding:6px 4px; font-size:.9rem; } }
+/* 短いお話 */
+.hj-mini .hj-yoru{ padding:clamp(40px,5vw,64px) 0 clamp(44px,5vw,64px); background:linear-gradient(180deg,#101C38 0%,#172A52 60%,#2C4272 100%); } .hj-mini .hj-yoru::before,.hj-mini .hj-yoru::after{ inset:0; } .hj-mini .hj-dai{ font-size:clamp(1.7rem,6.6vw,2.9rem); line-height:1.45; }
+.hj-mini .hj-bun{ margin-top:18px; font-size:clamp(1rem,2.2vw,1.2rem); line-height:1.95; } .hj-mini .hj-bun p+p{ margin-top:.6em; } .hj-mini .hj-bun .hj-omoi{ margin-block:0 .5em; font-size:clamp(1.15rem,2.6vw,1.5rem); }
+.hj-futari{ display:flex; justify-content:center; align-items:flex-end; gap:clamp(18px,4vw,40px); margin-top:24px; } .hj-mini .hj-shashin{ width:min(46%,250px); margin:0; padding:8px 8px 0; } .hj-mini .hj-shashin figcaption{ padding:4px 0 6px; font-size:1.1rem; } .hj-mini .hj-ima{ width:min(38%,210px); margin:0; } .hj-mini .hj-ima p{ margin-bottom:14px; padding:4px 14px; font-size:1.02rem; } .hj-yomu{ margin-top:28px; text-align:center; } .hj-yomu .oshi{ display:inline-flex; width:auto; }
+@media (min-width:820px){ .hj-mini .hj-naka{ display:grid; grid-template-columns:1.1fr 1fr; gap:10px 40px; align-items:center; } .hj-mini .hj-futari{ grid-row:1/3; grid-column:2; margin-top:0; } .hj-mini .hj-yomu{ margin-top:14px; } }
+html[lang=en] .hj-mini .hj-shashin figcaption{ font-size:clamp(.78rem,3.3vw,1.1rem); letter-spacing:0; } .uchi-obi .uchi-obi-ya{ bottom:-11px; }
+/* うちの子 */
+.kasutamu h2.kasu-h{ margin:16px 0 10px; font:400 clamp(1.8rem,5.6vw,3.2rem)/1.35 var(--ji-midashi); } #uchinoko .kasutamu{ margin-top:0; } .uchi-bun h3.uchi-h{ margin-top:14px; font:700 clamp(1.9rem,10.5cqi,3.3rem)/1.24 var(--ji-midashi); } .uchi-bun h3.uchi-h em{ font-style:normal; color:var(--shu-koi); background:linear-gradient(transparent 68%, rgba(242,178,51,.55) 68% 92%, transparent 92%); } .uchi-bun .uchi-set{ font-size:1rem; } #uchinoko .uchi-iri{ margin-top:clamp(52px,7vw,84px); margin-bottom:clamp(30px,5vw,52px); }
+.ukezara{ margin-top:30px; padding:20px; text-align:center; border:4px dashed var(--danboru-koi); border-radius:var(--maru); } .ukezara h3{ font:700 1.16rem/1.6 var(--ji-honbun); } .ukezara .kumi{ display:inline-block; } .ukezara div{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:14px; } .ukezara a{ display:grid; align-content:center; gap:3px; min-height:72px; padding:8px 6px; color:var(--sumi); text-decoration:none; background:var(--kami); border:4px solid var(--sumi); border-radius:14px; line-height:1.4; } .ukezara a:hover{ background:var(--yamabuki); } .ukezara small{ font-size:.8rem; font-weight:700; color:var(--usuzumi); }
+#aruku-uchinoko{ scroll-margin-top:66px; }
+@media (max-width:639px){ .ukezara div{ grid-template-columns:1fr; } .ukezara a{ grid-template-columns:1fr auto; align-items:center; min-height:54px; padding:8px 16px; text-align:left; } .morau{ gap:12px; } .morau li{ display:grid; grid-template-columns:46px 1fr; gap:0 14px; padding:14px 14px 12px; box-shadow:none; border-width:4px; } .morau svg{ grid-row:1/4; width:46px; height:46px; margin:0; } .morau p{ font-size:.9rem; line-height:1.65; } }
+@media (max-width:819px){ .nagare{ gap:10px; } .nagare li{ padding:12px 14px 12px 66px; } .nagare li::before{ position:absolute; left:12px; top:14px; width:40px; height:40px; margin:0; } }
+.pd-futa.pd-hitotsu{ grid-template-columns:1fr; } @media (min-width:880px){ .pd-hitotsu .pd-kao--ha{ display:grid; grid-template-columns:1fr 1.1fr; gap:0 30px; align-items:start; } .pd-hitotsu .pd-kao--ha > *{ grid-column:2; } .pd-hitotsu .pd-kao--ha > .pd-ha{ grid-column:1; grid-row:1/9; margin:0; } .pd-hitotsu .pd-kao--ha > .pd-fuda{ justify-self:start; } }
+/* いちばん下 */
+.sue{ padding-top:clamp(40px,6vw,64px); } .sue .naka{ max-width:900px; } .sue .hj-chuu{ margin-top:10px; } .sue .hj-gyaru p{ font-size:clamp(1.1rem,3.4vw,1.6rem); } .sue .hj-gyaru{ padding-top:22px; }
+</style>
 <link rel="alternate" hreflang="ja" href="https://wannyan-honpo.github.io/"><link rel="alternate" hreflang="en" href="https://wannyan-honpo.github.io/en/"><link rel="alternate" hreflang="x-default" href="https://wannyan-honpo.github.io/en/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://wannyan-honpo.github.io/en/#page", "url": "https://wannyan-honpo.github.io/en/", "inLanguage": "en", "name": "Wannyan Honpo | Free cat games and desktop pets made from your photos", "description": "Free cat games you can play right in your browser. We also make desktop pets from photos of your dog or cat that talk and walk along the edge of your screen (Android and Windows). Plus a free app with a panda living on your phone.", "isPartOf": {"@type": "WebSite", "@id": "https://wannyan-honpo.github.io/#site", "name": "Wannyan Honpo", "url": "https://wannyan-honpo.github.io/"}}</script>
 <style id="kotoba-css">
@@ -695,15 +722,15 @@ body.tomatta .sumikko img{ animation:none; }
   <img class="mon" src="../e/shirushi.svg" alt="" width="46" height="38">
   <p class="hitokoto">A little shop of dog and cat fun</p>
   <nav class="michi" aria-label="On this page">
-    <a href="#asobi">Free games</a>
     <a href="#shinagaki">Menu</a>
     <a href="#uchinoko">My pet</a>
-    <a href="#panda">Panda</a>
-    <a href="#nekomawari">Nekomawari</a>
-    <a href="#kikai">Devices</a>
-    <a href="#uriba">Shops</a>
-    <a class="hj-nav" href="#hajimari">Our story</a>
+    <a class="hiroi" href="#panda">Panda</a>
+    <a class="hiroi" href="#nekomawari">Nekomawari</a>
+    <a href="#asobi">Free games</a>
+    <a class="hiroi" href="#kikai">Devices</a>
+    <a class="hiroi" href="#uriba">Shops</a>
     <a href="#toi">FAQ</a>
+    <a class="hj-nav" href="#hajimari">Our story</a>
   </nav>
   <div class="kotoba-kae" role="group" aria-label="Language / 言葉"><a href="../" lang="ja" hreflang="ja">日本語</a><b aria-current="true">English</b></div>
 <button class="tome" type="button" data-tome>Stop the walkers</button>
@@ -721,9 +748,9 @@ body.tomatta .sumikko img{ animation:none; }
   </div>
 
   <div class="uchi-obi">
-    <img src="pet_fuda.webp" alt="From one dog photo, a plush-style dog that says “Welcome home!”" width="900" height="563">
-    <p class="uchi-obi-na"><span class="kumi">Just send a photo.</span> <b><span class="kumi">Your own pet</span> <span class="kumi">talks to you on your phone.</span></b><small class="uchi-obi-jouken"><span class="kumi">3,500 yen per pet.</span> <span class="kumi">The apps run on Android and Windows.</span> <span class="kumi">Orders are for Libecity members only.</span></small></p>
-    <div class="uchi-obi-oshi"><button type="button" class="uchi-obi-b" data-douga="inu_hanasu">Watch video</button><a class="uchi-obi-b uchi-obi-a" href="#uchinoko-kurasu">Price, details ↓</a></div>
+    <button type="button" class="uchi-obi-e" data-douga="inu_hanasu"><img src="pet_fuda.webp" alt="From one dog photo, a plush-style dog that says “Welcome home!”" width="900" height="563"><span class="uchi-obi-ya">See it talk (video)</span></button>
+    <p class="uchi-obi-na"><span class="kumi">Just send a photo.</span> <b><span class="kumi">Your own pet</span> <span class="kumi">talks to you on your phone.</span></b><small class="uchi-obi-jouken"><span class="kumi">3,500 yen per pet.</span> <span class="kumi">The apps run on Android and Windows.</span> <span class="kumi">Orders are for Libecity members only.</span> <span class="kumi">On iPhone and Mac, only the free games, pictures and videos work.</span></small></p>
+    <div class="uchi-obi-oshi"><a class="uchi-obi-b" href="#uchinoko">See My Pet</a><a class="uchi-obi-b uchi-obi-a" href="../asobi/index.html">Play free games</a></div>
   </div>
 
   
@@ -791,81 +818,24 @@ body.tomatta .sumikko img{ animation:none; }
 @media (max-width:600px){ .hj-yoru::before,.hj-yoru::after{ -webkit-mask-image:linear-gradient(90deg,#000 0 2%,transparent 9% 91%,#000 98%); mask-image:linear-gradient(90deg,#000 0 2%,transparent 9% 91%,#000 98%); } .hj-bot .oshi{ width:100%; } }
 @media (prefers-reduced-motion:reduce){ .hj-yoru::after,.hj-ima img{ animation:none; } }
 </style>
-<section class="hajimari" id="hajimari" aria-labelledby="hajimari-h">
+<section class="hajimari hj-mini" id="hajimari" aria-labelledby="hajimari-h">
   <div class="hj-yoru"><div class="hj-naka">
-    <h2 class="hj-dai" id="hajimari-h"><span class="kumi">My dog</span> <span class="kumi">is gone.</span> <b><span class="kumi">So I</span> <span class="kumi">made this.</span></b></h2>
-    <p class="hj-dare">From the shopkeeper</p>
-    <figure class="hj-shashin"><img src="../e/shashin_inu.webp" alt="Photo of a black and white dog with a brown collar" width="900" height="900" loading="lazy"><figcaption>Ushiwakamaru</figcaption></figure>
-    <div class="hj-bun">
-      <p class="hj-omoi"><span class="kumi">A little fierce.</span> <span class="kumi">And so dear.</span></p>
-      <p><span class="kumi">“Ushi,”</span> <span class="kumi">I used to say.</span><br><span class="kumi">Fifteen years</span> <span class="kumi">together.</span></p>
-      <img class="hj-shiba" src="../e/e_uinu1.webp" alt="" loading="lazy">
-      <p><span class="kumi">Just for fun,</span> <span class="kumi">I made a tiny Shiba.</span><br><span class="kumi">It trotted along</span> <span class="kumi">the edge of my screen.</span></p>
-      <p><span class="kumi">Watching it,</span> <span class="kumi">I wondered:</span></p>
-      <p class="hj-omoi"><span class="kumi">“Could I</span> <span class="kumi">make Ushi, too?”</span></p>
+    <div class="hj-kotoba">
+      <h2 class="hj-dai" id="hajimari-h"><span class="kumi">My dog</span> <span class="kumi">is gone.</span> <b><span class="kumi">So I</span> <span class="kumi">made this.</span></b></h2>
+      <div class="hj-bun">
+        <p class="hj-omoi"><span class="kumi">A little fierce.</span> <span class="kumi">And so dear.</span></p>
+        <p><span class="kumi">“Ushi,”</span> <span class="kumi">I used to say.</span><br><span class="kumi">Fifteen years</span> <span class="kumi">together.</span></p>
+        <p><span class="kumi">Ushi, so long</span> <span class="kumi">still in a photo,</span><br><span class="kumi">comes walking</span> <span class="kumi">toward me.</span></p>
+      </div>
     </div>
-    <div class="hj-ima"><p>I’m home.</p><img src="../e/nui_inu_tatsu.webp" alt="The dog in the photo as a plush-style character" width="323" height="405" loading="lazy"></div>
-    <div class="hj-bun">
-      <p><span class="kumi">Ushi, so long</span> <span class="kumi">still in a photo,</span><br><span class="kumi">comes walking</span> <span class="kumi">toward me.</span></p>
-      <p><span class="kumi">Call the name,</span> <span class="kumi">and Ushi comes.</span><br><span class="kumi">Don’t call,</span> <span class="kumi">and Ushi comes to bother you anyway.</span></p>
-      <p class="hj-omoi"><span class="kumi">Here,</span> <span class="kumi">always Ushiwakamaru.</span></p>
-      <p><span class="kumi">Thank you</span> <span class="kumi">for looking.</span><br><span class="kumi">It would make</span> <span class="kumi">Ushi happy.</span></p>
+    <div class="hj-futari">
+      <figure class="hj-shashin"><img src="../e/shashin_inu.webp" alt="Photo of a black and white dog with a brown collar" width="900" height="900" loading="lazy"><figcaption>Ushiwakamaru</figcaption></figure>
+      <div class="hj-ima"><p>I’m home.</p><img src="../e/nui_inu_tatsu.webp" alt="The dog in the photo as a plush-style character" width="323" height="405" loading="lazy"></div>
     </div>
+    <p class="hj-yomu"><a class="oshi oshi--shiro" href="ushiwakamaru/">Read Ushiwakamaru’s story<span class="ya" aria-hidden="true">→</span></a></p>
   </div></div>
-  <div class="naka hj-asa">
-    <h3 class="hj-sub" id="koe">What people say</h3>
-    <div class="hj-mada"><img src="../e/neko_hako.webp" alt="" width="300" height="186"><div><p class="oo">We have only just opened, so there are no comments yet.</p><p>This box is open and waiting for the first one.</p></div></div>
-    <div class="hj-gyaru"><p><span class="kumi">Nobody needs it.</span> <span class="kumi">We made it anyway.</span><br><span class="kumi">That’s the old</span> <span class="kumi">Japanese gyaru spirit.</span></p><div aria-hidden="true"><img src="../e/e_uchi3.webp" alt="" loading="lazy"><img src="../e/e_ahusky.webp" alt="" loading="lazy"><img src="../e/e_amike.webp" alt="" loading="lazy"><img src="../e/e_apoodle.webp" alt="" loading="lazy"><img src="../e/e_uinu3.webp" alt="" loading="lazy"></div></div>
-    <div class="hj-bot"><a class="oshi" href="#uchinoko">See how your pet is made</a><a class="oshi oshi--ai" href="../panda/index.html">Try one for free</a></div>
-    <h3 class="hj-sub hj-aida">What has happened so far</h3>
-    <ol class="hj-ayumi"><li><img src="../e/e_uinu1.webp" alt="" loading="lazy"><b>December 29, 2026</b><span>A tiny Shiba walks the desktop. By night, dogs and cats walk the edges of the screen too.</span></li><li><img src="../e/e_atora.webp" alt="" loading="lazy"><b>December 30</b><span>Nekomawari, the screen-edge walkers, goes on sale.</span></li><li><img src="../e/nui_inu_tatsu.webp" alt="" loading="lazy"><b>Morning of December 31</b><span>Ushiwakamaru, from the photo, appears on the phone and the computer screen.</span></li><li><img src="../e/neko9.webp" alt="" loading="lazy"><b>December 31</b><span>The shop page opens, with free cat games, pets made from your photos, and Life with Panda.</span></li><li><img src="../e/e_uchi2.webp" alt="" loading="lazy"><b>January 1, 2027</b><span>They learn to walk the edges of phone screens. The English page opens. Cats join Life with Panda.</span></li></ol>
-    <p class="hj-chuu">Tell us what you think. <a href="https://note.com/ushiwaka_maru123/n/nf12a3b33a6bd" target="_blank" rel="noopener">Comment on Nekomawari</a>／<a href="https://note.com/ushiwaka_maru123/n/nad63e65e1743" target="_blank" rel="noopener">Comment on the talking panda</a><br>Comments are on note (an account is needed). We will always ask you before showing one here.</p>
-  </div>
 </section>
 
-
-
-<section class="asobi" id="asobi" aria-labelledby="asobi-h">
-  <div class="naka">
-    <header class="midashi">
-      <span class="in" aria-hidden="true">遊</span>
-      <h2 id="asobi-h"><span class="kumi">Can you make</span> <span class="kumi">the Lucky Cat?</span></h2>
-      <p>When two of the same cat touch, they become one bigger cat. Start with the tiny Mochi Cat and aim for Maneki-neko, the Lucky Cat.</p>
-    </header>
-    <ol class="sodatsu">
-      <li style="--w:44px;--j:0"><img src="../e/neko1.webp" alt="" width="300" height="314" loading="lazy"><span>Mochi Cat</span></li>
-      <li style="--w:50px;--j:1"><img src="../e/neko2.webp" alt="" width="300" height="314" loading="lazy"><span>Calico</span></li>
-      <li style="--w:58px;--j:2"><img src="../e/neko3.webp" alt="" width="300" height="314" loading="lazy"><span>Ginger</span></li>
-      <li style="--w:66px;--j:3"><img src="../e/neko4.webp" alt="" width="300" height="314" loading="lazy"><span>Black cat</span></li>
-      <li style="--w:76px;--j:4"><img src="../e/neko5.webp" alt="" width="300" height="314" loading="lazy"><span>Siamese</span></li>
-      <li style="--w:86px;--j:5"><img src="../e/neko6.webp" alt="" width="300" height="304" loading="lazy"><span>Tuxedo</span></li>
-      <li style="--w:98px;--j:6"><img src="../e/neko7.webp" alt="" width="300" height="304" loading="lazy"><span>Brown tabby</span></li>
-      <li style="--w:112px;--j:7"><img src="../e/neko8.webp" alt="" width="300" height="268" loading="lazy"><span>Persian</span></li>
-      <li style="--w:150px;--j:8"><img src="../e/neko9.webp" alt="" width="300" height="276" loading="lazy"><span>Lucky Cat</span></li>
-    </ol>
-
-    <div class="asobi-kumi">
-      <article class="asobi-fuda2">
-        <img src="../e/asobi_dango.webp" alt="Neko Damari screen. The Lucky Cat has appeared, with gold coins and confetti" width="540" height="960" loading="lazy">
-        <div>
-          <h3>Neko Damari</h3>
-          <p class="hito">Match them and watch them grow.</p>
-          <ol><li>Pick a spot and drop</li><li>Two of the same grow bigger</li><li>If the box overflows, it's over</li></ol>
-        </div>
-        <a class="oshi" href="../asobi/index.html?mode=dango">Play for free<span class="ya" aria-hidden="true">→</span></a>
-      </article>
-      <article class="asobi-fuda2">
-        <img src="../e/asobi_kotatsu.webp" alt="Kotatsu Full House screen. Three cats fill the kotatsu in the middle" width="540" height="960" loading="lazy">
-        <div>
-          <h3><span class="kumi">Kotatsu</span> <span class="kumi">Full House</span></h3>
-          <p class="hito">Let in the cats that want in.</p>
-          <ol><li>Three cats want to get into the kotatsu (a heated table)</li><li>Match cats to make the ones they ask for</li><li>Get all three for a full house!</li></ol>
-        </div>
-        <a class="oshi oshi--ai" href="../asobi/index.html?mode=kotatsu">Play for free<span class="ya" aria-hidden="true">→</span></a>
-      </article>
-    </div>
-  </div>
-</section>
 
 
 <section class="shinagaki" id="shinagaki" aria-labelledby="shinagaki-h">
@@ -873,7 +843,7 @@ body.tomatta .sumikko img{ animation:none; }
     <header class="midashi">
       <span class="in" aria-hidden="true">品</span>
       <h2 id="shinagaki-h">Menu</h2>
-      <p>Besides the games, here is what we make. Each one puts a little friend in the corner of your screen.</p>
+      <p>Here is what we make. Each one puts a little friend in the corner of your screen.</p>
     </header>
 
     <div class="fuda-narabi">
@@ -925,7 +895,7 @@ body.tomatta .sumikko img{ animation:none; }
           <span class="nefuda"><b>3,500</b><span class="en"> yen</span> <small>set with No. 1</small></span>
           <span class="jotai" data-jotai="libecity" data-aru="Orders open"></span>
         </div>
-        <a class="oshi" href="#uchinoko">See details</a>
+        <a class="oshi" href="#aruku-uchinoko">See details</a>
       </article>
 
       <article class="fuda">
@@ -950,27 +920,122 @@ body.tomatta .sumikko img{ animation:none; }
 </section>
 
 
+<section class="asobi" id="asobi" aria-labelledby="asobi-h">
+  <div class="naka">
+    <header class="midashi">
+      <span class="in" aria-hidden="true">遊</span>
+      <h2 id="asobi-h"><span class="kumi">Can you make</span> <span class="kumi">the Lucky Cat?</span></h2>
+      <p>When two of the same cat touch, they become one bigger cat. Start with the tiny Mochi Cat and aim for Maneki-neko, the Lucky Cat.</p>
+    </header>
+    
+
+    <details class="tatamu"><summary>See how the cats grow</summary><div class="tatamu-naka"><ol class="sodatsu">
+      <li style="--w:44px;--j:0"><img src="../e/neko1.webp" alt="" width="300" height="314" loading="lazy"><span>Mochi Cat</span></li>
+      <li style="--w:50px;--j:1"><img src="../e/neko2.webp" alt="" width="300" height="314" loading="lazy"><span>Calico</span></li>
+      <li style="--w:58px;--j:2"><img src="../e/neko3.webp" alt="" width="300" height="314" loading="lazy"><span>Ginger</span></li>
+      <li style="--w:66px;--j:3"><img src="../e/neko4.webp" alt="" width="300" height="314" loading="lazy"><span>Black cat</span></li>
+      <li style="--w:76px;--j:4"><img src="../e/neko5.webp" alt="" width="300" height="314" loading="lazy"><span>Siamese</span></li>
+      <li style="--w:86px;--j:5"><img src="../e/neko6.webp" alt="" width="300" height="304" loading="lazy"><span>Tuxedo</span></li>
+      <li style="--w:98px;--j:6"><img src="../e/neko7.webp" alt="" width="300" height="304" loading="lazy"><span>Brown tabby</span></li>
+      <li style="--w:112px;--j:7"><img src="../e/neko8.webp" alt="" width="300" height="268" loading="lazy"><span>Persian</span></li>
+      <li style="--w:150px;--j:8"><img src="../e/neko9.webp" alt="" width="300" height="276" loading="lazy"><span>Lucky Cat</span></li>
+    </ol></div></details>
+    <div class="asobi-kumi">
+      <article class="asobi-fuda2">
+        <img src="../e/asobi_dango.webp" alt="Neko Damari screen. The Lucky Cat has appeared, with gold coins and confetti" width="540" height="960" loading="lazy">
+        <div>
+          <h3>Neko Damari</h3>
+          <p class="hito">Match them and watch them grow.</p>
+          <ol><li>Pick a spot and drop</li><li>Two of the same grow bigger</li><li>If the box overflows, it's over</li></ol>
+        </div>
+        <a class="oshi" href="../asobi/index.html?mode=dango">Play for free<span class="ya" aria-hidden="true">→</span></a>
+      </article>
+      <article class="asobi-fuda2">
+        <img src="../e/asobi_kotatsu.webp" alt="Kotatsu Full House screen. Three cats fill the kotatsu in the middle" width="540" height="960" loading="lazy">
+        <div>
+          <h3><span class="kumi">Kotatsu</span> <span class="kumi">Full House</span></h3>
+          <p class="hito">Let in the cats that want in.</p>
+          <ol><li>Three cats want to get into the kotatsu (a heated table)</li><li>Match cats to make the ones they ask for</li><li>Get all three for a full house!</li></ol>
+        </div>
+        <a class="oshi oshi--ai" href="../asobi/index.html?mode=kotatsu">Play for free<span class="ya" aria-hidden="true">→</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+
 <section id="uchinoko" aria-labelledby="uchinoko-h">
   <div class="naka">
+    <div class="kasutamu" id="uchinoko-kurasu">
+      <p class="kasu-fuda">Can be your own pet</p>
+      <h2 class="kasu-h" id="uchinoko-h"><span class="kumi">“Welcome home!”</span> <span class="kumi">says someone special:</span> <span class="kumi">your own pet.</span></h2>
+      <p class="kasu-na">Life with My Pet <small>(Your dog or cat comes to live on your phone)</small></p>
+      <p class="kasu-bun">Just send a photo. <span class="kumi">Your friend, like a little plush toy,</span> <span class="kumi">is waiting inside your phone.</span> <span class="kumi">Pet it, talk with it, live together.</span> <span class="kumi">It can live on your Windows PC too.</span></p>
+      <div class="kasu-narabi">
+        <figure class="shashin"><img src="../e/shashin_inu.webp" alt="Photo of a black and white dog with a brown collar" width="900" height="900" loading="lazy"><figcaption>Original photo</figcaption></figure>
+        <svg class="rei-ya" viewBox="0 0 58 58" aria-hidden="true"><path d="M8 29 H34" stroke="#2A1B14" stroke-width="16" stroke-linecap="round"/><path d="M30 9 L52 29 L30 49 Z" fill="#D8432A" stroke="#2A1B14" stroke-width="5" stroke-linejoin="round"/><path d="M8 29 H32" stroke="#D8432A" stroke-width="7" stroke-linecap="round"/></svg>
+        <div class="kasu-e kasu-oo"><img src="../e/nui_inu_tatsu.webp" alt="The dog in the photo as a plush-style character" width="323" height="405" loading="lazy"><span>A dog looks like this</span></div>
+        <div class="kasu-e"><img src="../e/nui_inu_taberu.webp" alt="The plush-style dog eating a bone treat" width="332" height="394" loading="lazy"><span>Eating a treat</span></div>
+        <div class="kasu-e"><img src="../e/nui_inu_nemuru.webp" alt="The plush-style dog sleeping" width="396" height="403" loading="lazy"><span>Sleeping</span></div>
+      </div>
+      <div class="narabi">
+        <h4><span class="kumi">Dogs and cats.</span> <span class="kumi">Made to match your pet.</span></h4>
+        <figure><img src="../e/narabi.webp" alt="Plush-style samples: toy poodle, chihuahua, miniature dachshund, shiba, pug, tuxedo cat, ginger cat and calico" width="2040" height="290" loading="lazy"><figcaption>These are just a few samples</figcaption></figure>
+        <details class="tatamu"><summary>Breeds we can make</summary><div class="tatamu-naka"><p class="narabi-bun"><b>Dogs</b> Toy Poodle, Chihuahua, Dachshund, Pomeranian, Shiba, Yorkshire Terrier, Shih Tzu, Maltese, French Bulldog, Pug, Corgi, Beagle, Golden, Labrador and more<br><b>Cats</b> White, black, tuxedo, ginger, brown tabby, calico, tortoiseshell, gray and more</p></div></details>
+        <p class="narabi-tanoshimi">How your own pet will look is a small surprise. You see the artwork first, and if it is not right for you, you can stop and pay nothing.</p>
+      </div>
+      <div class="douga-oshi kasu-douga">
+        <button class="oshi oshi--shiro" type="button" data-douga="inu_hanasu">Watch a pet talk (video)</button>
+        <a class="oshi panda-uke" data-mise="libecity" data-aru="Order on Libecity" href="#uriba">Order on Libecity</a>
+        <button class="oshi oshi--shiro" type="button" data-douga="uchi_inu">See it walk (video)</button>
+      </div>
+      <p class="kasu-ne"><span class="nefuda"><b>3,500</b><span class="en"> yen</span> <small>1 pet. Phone and PC versions, pictures and video all included</small></span></p>
+      <p class="chui">It is not a realistic copy of the photo but a plush-style character. The sample is the shop owner's dog. We show your photos to an AI tool to make the artwork. For now, only Libecity members in Japan can order.</p>
+    </div>
+
+    <h3 class="komidashi">What you get</h3>
+
+    <ul class="morau">
+      <li>
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="7" y="10" width="50" height="44" rx="8" fill="#A9D6EC" stroke="#2A1B14" stroke-width="5"/><circle cx="23" cy="26" r="6" fill="#F2B233" stroke="#2A1B14" stroke-width="4"/><path d="M10 48 L26 36 L36 44 L46 32 L56 44" fill="none" stroke="#2A1B14" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        <h4>Pictures of your pet</h4>
+        <p>Images with a transparent background: walking, and in a box. Great as an icon or wallpaper.</p>
+        <span class="dare">For everyone</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="12" width="52" height="40" rx="9" fill="#FFFAEC" stroke="#2A1B14" stroke-width="5"/><path d="M27 23 L43 32 L27 41 Z" fill="#D8432A" stroke="#2A1B14" stroke-width="4.5" stroke-linejoin="round"/></svg>
+        <h4>Walking video</h4>
+        <p>A short video of your pet trotting along. Plays on phones and on Mac.</p>
+        <span class="dare">For everyone</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="17" y="5" width="30" height="54" rx="7" fill="#FFFAEC" stroke="#2A1B14" stroke-width="5"/><path d="M23 15 H41 V27 H33 L28 32 V27 H23 Z" fill="#F2B233" stroke="#2A1B14" stroke-width="3.5" stroke-linejoin="round"/><path d="M24 50 q8 -15 16 0" fill="#A9D6EC" stroke="#2A1B14" stroke-width="4" stroke-linecap="round"/></svg>
+        <h4>Life with My Pet</h4>
+        <p>Your pet lives on your phone screen. Pet it, give it treats, and talk with it. A Windows version is included. (In Japanese for now)</p>
+        <span class="dare dare--win">Android 9+ / Windows</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="9" width="52" height="36" rx="7" fill="#A9D6EC" stroke="#2A1B14" stroke-width="5"/><path d="M24 56 H40 M32 45 V56" stroke="#2A1B14" stroke-width="5" stroke-linecap="round"/><path d="M14 38 q4 -9 9 0 M41 38 q4 -9 9 0" fill="none" stroke="#2A1B14" stroke-width="4" stroke-linecap="round"/></svg>
+        <h4>My Pet, Walking</h4>
+        <p>Your pet walks around the edge of your phone and PC screen. Choose how many, from one up. On phones, more pets use more battery. It switches between Japanese and English.</p>
+        <span class="dare dare--win">Android 9+ / Windows</span>
+      </li>
+    </ul>
+
+    <p class="hitokumi"><b><span class="kumi">Phone and PC versions</span> <span class="kumi">come as a set.</span></b><span class="kumi">Use both. Still 3,500 yen per pet.</span> <span class="kumi">Phone: Android 9 or later. PC: Windows 10 and 11.</span></p>
+
     <div class="uchi-iri">
       <div class="uchi-bun">
-        <h2 id="uchinoko-h"><span class="kumi">Your own pet</span><br><em><span class="kumi">goes out</span></em><br><span class="kumi">for a walk.</span></h2>
+        <p class="kasu-fuda uchi-set">No. 3, “My Pet, Walking”, is included</p>
+        <h3 class="uchi-h" id="aruku-uchinoko"><span class="kumi">Your own pet</span><br><em><span class="kumi">goes out</span></em><br><span class="kumi">for a walk.</span></h3>
         <p class="maegaki">From photos of your dog or cat, we make pictures and a video of them trotting along. If you have an Android phone or a Windows PC, you also get apps where your pet lives on the screen (a desktop pet). The collar, the scarf and the markings stay just like your pet's.</p>
-        <ul class="dekiru">
-          <li>One photo is enough. About three makes it even more like them</li>
-          <li>See the art first. Up to 2 rounds of changes</li>
-          <li>Comes with a walking video for any phone</li>
-          <li>The apps work on both phone and PC</li>
-        </ul>
-        <div class="botan">
-          <span class="nefuda"><b>3,500</b><span class="en"> yen</span> <small>1 pet</small></span>
-          <a class="oshi" data-mise="libecity" data-aru="Order on Libecity" href="#uriba">Order on Libecity</a>
-        </div>
+        
+        
         <div class="douga-oshi">
           <button class="oshi oshi--shiro" type="button" data-douga="uchi_inu">Dog video</button>
           <button class="oshi oshi--shiro" type="button" data-douga="uchi_neko">Cat video</button>
         </div>
-        <p class="chotto">Both the talking app and the screen-edge app work on Android 9+ phones and Windows 10/11 PCs. For now, orders are open only to members of Libecity, a community in Japan. If you are not a member, please try <a href="#nekomawari">“Nekomawari”</a> instead.</p>
+        
       </div>
     <div class="mihon">
       <figure class="shashin">
@@ -1009,8 +1074,7 @@ body.tomatta .sumikko img{ animation:none; }
       <p class="butai-setsumei">They trot along the edge of your screen while you work. This sample shows three pets together. Each order is one app for one pet, moving in three styles. You get two pictures: walking and in a box.</p>
     </div>
 
-    <h3 class="komidashi">From photo to this</h3>
-    <div class="rei">
+    <details class="tatamu"><summary>See more photo and art samples</summary><div class="tatamu-naka"><div class="rei">
       <div class="rei-kumi">
         <div class="rei-shashin">
           <figure class="shashin"><img src="../e/shashin_mike_kao.webp" alt="Photo of the calico cat (face)" width="900" height="675" loading="lazy"><figcaption>Face</figcaption></figure>
@@ -1047,42 +1111,10 @@ body.tomatta .sumikko img{ animation:none; }
           <p class="rei-hito">Cream eyebrows, the white line on the forehead, and the brown collar.</p>
         </div>
       </div>
-    </div>
-    <p class="chui">The cat photos are free-to-use photos. The dog is the shop owner's dog. None of them are photos from customers. The result is not a realistic copy of the photo but a cute drawing with clear lines.</p>
-
-    <div class="tochu"><a class="oshi" data-mise="libecity" data-aru="Order on Libecity" href="#uriba">Order on Libecity</a></div>
-
-    <h3 class="komidashi">What you get</h3>
-    <p class="chui">Pictures and a walking video. Android and Windows users also get the apps.</p>
-    <ul class="morau">
-      <li>
-        <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="7" y="10" width="50" height="44" rx="8" fill="#A9D6EC" stroke="#2A1B14" stroke-width="5"/><circle cx="23" cy="26" r="6" fill="#F2B233" stroke="#2A1B14" stroke-width="4"/><path d="M10 48 L26 36 L36 44 L46 32 L56 44" fill="none" stroke="#2A1B14" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></svg>
-        <h4>Pictures of your pet</h4>
-        <p>Images with a transparent background: walking, and in a box. Great as an icon or wallpaper.</p>
-        <span class="dare">For everyone</span>
-      </li>
-      <li>
-        <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="12" width="52" height="40" rx="9" fill="#FFFAEC" stroke="#2A1B14" stroke-width="5"/><path d="M27 23 L43 32 L27 41 Z" fill="#D8432A" stroke="#2A1B14" stroke-width="4.5" stroke-linejoin="round"/></svg>
-        <h4>Walking video</h4>
-        <p>A short video of your pet trotting along. Plays on phones and on Mac.</p>
-        <span class="dare">For everyone</span>
-      </li>
-      <li>
-        <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="17" y="5" width="30" height="54" rx="7" fill="#FFFAEC" stroke="#2A1B14" stroke-width="5"/><path d="M23 15 H41 V27 H33 L28 32 V27 H23 Z" fill="#F2B233" stroke="#2A1B14" stroke-width="3.5" stroke-linejoin="round"/><path d="M24 50 q8 -15 16 0" fill="#A9D6EC" stroke="#2A1B14" stroke-width="4" stroke-linecap="round"/></svg>
-        <h4>Life with My Pet</h4>
-        <p>Your pet lives on your phone screen. Pet it, give it treats, and talk with it. A Windows version is included. (In Japanese for now)</p>
-        <span class="dare dare--win">Android 9+ / Windows</span>
-      </li>
-      <li>
-        <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="9" width="52" height="36" rx="7" fill="#A9D6EC" stroke="#2A1B14" stroke-width="5"/><path d="M24 56 H40 M32 45 V56" stroke="#2A1B14" stroke-width="5" stroke-linecap="round"/><path d="M14 38 q4 -9 9 0 M41 38 q4 -9 9 0" fill="none" stroke="#2A1B14" stroke-width="4" stroke-linecap="round"/></svg>
-        <h4>My Pet, Walking</h4>
-        <p>Your pet walks around the edge of your phone and PC screen. Choose how many, from one up. On phones, more pets use more battery. It switches between Japanese and English.</p>
-        <span class="dare dare--win">Android 9+ / Windows</span>
-      </li>
-    </ul>
-    <p class="hitokumi"><b><span class="kumi">Phone and PC versions</span> <span class="kumi">come as a set.</span></b><span class="kumi">Use both. Still 3,500 yen per pet.</span> <span class="kumi">Phone: Android 9 or later. PC: Windows 10 and 11.</span></p>
+    </div><p class="chui">The cat photos are free-to-use photos. The dog is the shop owner's dog. None of them are photos from customers. The result is not a realistic copy of the photo but a cute drawing with clear lines.</p></div></details>
 
     <h3 class="komidashi">How to order</h3>
+
     <ol class="nagare">
       <li><h4>Send photos</h4><p>One is enough. Three (face, side view, tail) make it even more like your pet.</p></li>
       <li><h4>We draw</h4><p>We show you the art first. You pay only after you have seen it and decided. If it does not feel right, you can stop for 0 yen.</p></li>
@@ -1090,13 +1122,12 @@ body.tomatta .sumikko img{ animation:none; }
       <li><h4>Delivery</h4><p>You receive the pictures and the walking video, plus the apps for Android and Windows.</p></li>
     </ol>
 
-    <h3 class="komidashi">Our promise</h3>
-    <ul class="yakusoku">
+    <details class="tatamu"><summary>How we handle your photos, and our promises</summary><div class="tatamu-naka"><ul class="yakusoku">
       <li>Your photos are used only for making your pet.</li>
       <li>If we ever want to show it as a sample, we will always ask you first.</li>
       <li>Photos of pets who have passed away are welcome too.</li>
       <li>The art and the programs are made with help from AI.</li>
-    </ul>
+    </ul></div></details>
 
     <div class="nedan">
       <div>
@@ -1109,6 +1140,89 @@ body.tomatta .sumikko img{ animation:none; }
       </div>
       <a class="oshi" data-mise="libecity" data-aru="Order on Libecity" href="#uriba">Order on Libecity</a>
     </div>
+
+    <div class="ukezara">
+      <h3><span class="kumi">Not a Libecity member?</span> <span class="kumi">Try one of these.</span></h3>
+      <div><a href="../panda/"><b>Panda free trial</b><small>Android, free</small></a><a href="#nekomawari"><b>Nekomawari</b><small>Windows, 500 yen</small></a><a href="../asobi/index.html"><b>Free games</b><small>Any device</small></a></div>
+    </div>
+
+    <p class="modoru"><a href="#shinagaki">Back to the menu ↑</a></p>
+  </div>
+</section>
+
+
+<section id="panda" aria-labelledby="panda-h">
+  <div class="naka">
+    <header class="midashi">
+      <span class="in" aria-hidden="true">熊</span>
+      <h2 id="panda-h">Life with Panda</h2>
+      <p><span class="kumi">Love it and it gets smarter.</span> <span class="kumi">Talk to it and it answers.</span><br><span class="kumi">A little panda that lives</span> <span class="kumi">on your phone screen.</span></p>
+    </header>
+    <div class="panda-narabi">
+      <figure class="panda-e">
+        <img src="../e/panda_sanbiki.webp" alt="Three plush-style pandas: round eyes, button eyes, and patchwork" width="1200" height="697" loading="lazy">
+        <div class="hanko muryou" aria-label="Free">Free</div>
+      </figure>
+      <div class="panda-bun">
+        <p>It sits small in the corner of your screen. Tap it and it grows, ready to play.</p>
+        <details class="tatamu"><summary>Everything it can do</summary><div class="tatamu-naka"><ul class="ten">
+          <li>Feed it bamboo, pet it, let it sleep</li>
+          <li>Give it meals and water, and watch it play by itself</li>
+          <li>Teach it tricks such as “shake hands”</li>
+          <li>Talk to it and it answers (with prepared lines)</li>
+          <li>Choose a name and one of 4 personalities</li>
+          <li>Pick your friend: 3 pandas or a puppy in 3 colors each, or a cat with 6 coats</li>
+        </ul></div></details>
+        <div class="douga-oshi">
+          <a class="oshi panda-uke" href="../panda/">Get it for free</a>
+          <button class="oshi oshi--shiro" type="button" data-douga="panda">Watch the panda video</button>
+        </div>
+        <p class="chui">For Android 9 or later. In Japanese. No ads. It does not use the internet, so nothing you say is sent anywhere. Not available on iPhone.</p>
+      </div>
+    </div>
+
+    <div class="pd-futa pd-hitotsu">
+      
+      <article class="pd-kao pd-kao--ha">
+        <p class="pd-fuda">Talking version 1,000 yen</p>
+        <h3><span class="kumi">With the talking version,</span> <span class="kumi">it chats and looks things up.</span></h3>
+        <figure class="pd-ha"><img src="../e/panda_hakase.webp" alt="A panda in a professor's cap and glasses answering tomorrow's weather" width="640" height="480" loading="lazy"></figure>
+        <p>Say “Be a professor” and it puts on a cap and glasses. Ask “What's the weather tomorrow?” and it checks and answers. (In Japanese)</p>
+        <p class="chui">Not included in the free trial. When you talk with the AI, your words are sent to Google. For ages 18 and over.</p>
+        <div class="douga-oshi">
+          <button class="oshi oshi--shiro" type="button" data-douga="inu_hanasu">See it talk (video)</button>
+          <a class="oshi panda-uke" data-mise="hanaseru" data-aru="Buy on note (1,000 yen)" href="#uriba">Buy on note (1,000 yen)</a>
+        </div>
+        <details class="tatamu"><summary>What the talking version can do</summary><div class="tatamu-naka"><ul class="ai-ten">
+          <li><b>Talk freely with AI.</b> Just add a free key from Google. An illustrated guide (in Japanese) shows you how to get one.</li>
+          <li><b>Let it look things up.</b> Weather, dollars and yen, words you want to know. For news, it tells you which page to read.</li>
+          <li><b>When LINE (a chat app) or mail arrives,</b> it brings you an envelope in its mouth. It never looks at who wrote or what it says.</li>
+        </ul></div></details>
+      </article>
+    </div>
+
+    <details class="tatamu"><summary>See how it learns tricks</summary><div class="tatamu-naka"><div class="pd-kao">
+        <p class="pd-fuda">As a pet</p>
+        <h3>Teach it and it learns</h3>
+        <ol class="pd-dan">
+          <li><img src="../e/panda_ote1.webp" alt="A puzzled panda that does not know “shake hands” yet" width="540" height="617" loading="lazy"><b>1st try</b></li>
+          <li><img src="../e/panda_ote2.webp" alt="A panda starting to hold out its paw" width="540" height="617" loading="lazy"><b>2nd try</b></li>
+          <li><img src="../e/panda_ote3.webp" alt="A panda with sparkling eyes after shaking hands" width="540" height="617" loading="lazy"><b>It did it!</b></li>
+        </ol>
+        <p>At first it does not even know “shake hands”. Teach it a few times and it learns. Praise it and it is overjoyed.</p>
+      </div></div></details><details class="tatamu"><summary>See it living on a PC</summary><div class="tatamu-naka"><div class="pd-basho">
+      <div class="pd-e"><img src="../e/panda_futatsu.webp" alt="A panda on a phone screen and a dog on a PC screen" width="720" height="654" loading="lazy"></div>
+      <div>
+        <p class="pd-fuda">Included in the talking version</p>
+        <h3><span class="kumi">It lives on</span> <span class="kumi">your PC too.</span></h3>
+        <p>On your phone, it sits in the corner of the screen you are using. On your PC, it is there while you work. When mail arrives, it carries it over to you.</p>
+        <div class="douga-oshi">
+          <button class="oshi oshi--shiro" type="button" data-douga="inu_pc">Watch the PC video</button>
+        </div>
+        <p class="chui">For Windows 10 and 11. The sample is the shop owner's dog. Not available on Mac.</p>
+      </div>
+    </div></div></details><p class="jibun"><a href="#uchinoko">Want your own dog or cat? See “Life with My Pet” →</a></p><p class="modoru"><a href="#shinagaki">Back to the menu ↑</a></p>
+    
   </div>
 </section>
 
@@ -1146,107 +1260,7 @@ body.tomatta .sumikko img{ animation:none; }
       <a href="../e/zukan_1.webp" target="_blank" rel="noopener"><img src="../e/zukan_1.webp" alt="Nekomawari picture guide (42 cats and dogs)" width="900" height="1317" loading="lazy"></a>
       <a href="../e/zukan_2.webp" target="_blank" rel="noopener"><img src="../e/zukan_2.webp" alt="Nekomawari picture guide (45 other animals)" width="900" height="1770" loading="lazy"></a>
     </div>
-  </div>
-</section>
-
-
-<section id="panda" aria-labelledby="panda-h">
-  <div class="naka">
-    <header class="midashi">
-      <span class="in" aria-hidden="true">熊</span>
-      <h2 id="panda-h">Life with Panda</h2>
-      <p><span class="kumi">Love it and it gets smarter.</span> <span class="kumi">Talk to it and it answers.</span><br><span class="kumi">A little panda that lives</span> <span class="kumi">on your phone screen.</span></p>
-    </header>
-    <div class="panda-narabi">
-      <figure class="panda-e">
-        <img src="../e/panda_sanbiki.webp" alt="Three plush-style pandas: round eyes, button eyes, and patchwork" width="1200" height="697" loading="lazy">
-        <div class="hanko muryou" aria-label="Free">Free</div>
-      </figure>
-      <div class="panda-bun">
-        <p>It sits small in the corner of your screen. Tap it and it grows, ready to play.</p>
-        <ul class="ten">
-          <li>Feed it bamboo, pet it, let it sleep</li>
-          <li>Give it meals and water, and watch it play by itself</li>
-          <li>Teach it tricks such as “shake hands”</li>
-          <li>Talk to it and it answers (with prepared lines)</li>
-          <li>Choose a name and one of 4 personalities</li>
-          <li>Pick your friend: 3 pandas or a puppy in 3 colors each, or a cat with 6 coats</li>
-        </ul>
-        <div class="douga-oshi">
-          <a class="oshi panda-uke" href="../panda/">Get it for free</a>
-          <button class="oshi oshi--shiro" type="button" data-douga="panda">Watch the panda video</button>
-        </div>
-        <p class="chui">For Android 9 or later. In Japanese. No ads. It does not use the internet, so nothing you say is sent anywhere. Not available on iPhone.</p>
-      </div>
-    </div>
-
-    <div class="pd-futa">
-      <article class="pd-kao">
-        <p class="pd-fuda">As a pet</p>
-        <h3>Teach it and it learns</h3>
-        <ol class="pd-dan">
-          <li><img src="../e/panda_ote1.webp" alt="A puzzled panda that does not know “shake hands” yet" width="540" height="617" loading="lazy"><b>1st try</b></li>
-          <li><img src="../e/panda_ote2.webp" alt="A panda starting to hold out its paw" width="540" height="617" loading="lazy"><b>2nd try</b></li>
-          <li><img src="../e/panda_ote3.webp" alt="A panda with sparkling eyes after shaking hands" width="540" height="617" loading="lazy"><b>It did it!</b></li>
-        </ol>
-        <p>At first it does not even know “shake hands”. Teach it a few times and it learns. Praise it and it is overjoyed.</p>
-      </article>
-      <article class="pd-kao pd-kao--ha">
-        <p class="pd-fuda">Talking version 1,000 yen</p>
-        <h3><span class="kumi">With the talking version,</span> <span class="kumi">it chats and looks things up.</span></h3>
-        <figure class="pd-ha"><img src="../e/panda_hakase.webp" alt="A panda in a professor's cap and glasses answering tomorrow's weather" width="640" height="480" loading="lazy"></figure>
-        <p>Say “Be a professor” and it puts on a cap and glasses. Ask “What's the weather tomorrow?” and it checks and answers. (In Japanese)</p>
-        <ul class="ai-ten">
-          <li><b>Talk freely with AI.</b> Just add a free key from Google. An illustrated guide (in Japanese) shows you how to get one.</li>
-          <li><b>Let it look things up.</b> Weather, dollars and yen, words you want to know. For news, it tells you which page to read.</li>
-          <li><b>When LINE (a chat app) or mail arrives,</b> it brings you an envelope in its mouth. It never looks at who wrote or what it says.</li>
-        </ul>
-        <div class="douga-oshi">
-          <button class="oshi oshi--shiro" type="button" data-douga="inu_hanasu">See it talk (video)</button>
-          <a class="oshi panda-uke" data-mise="hanaseru" data-aru="Buy on note (1,000 yen)" href="#uriba">Buy on note (1,000 yen)</a>
-        </div>
-        <p class="chui">Not included in the free trial. When you talk with the AI, your words are sent to Google. For ages 18 and over.</p>
-      </article>
-    </div>
-
-    <div class="pd-basho">
-      <div class="pd-e"><img src="../e/panda_futatsu.webp" alt="A panda on a phone screen and a dog on a PC screen" width="720" height="654" loading="lazy"></div>
-      <div>
-        <p class="pd-fuda">Included in the talking version</p>
-        <h3><span class="kumi">It lives on</span> <span class="kumi">your PC too.</span></h3>
-        <p>On your phone, it sits in the corner of the screen you are using. On your PC, it is there while you work. When mail arrives, it carries it over to you.</p>
-        <div class="douga-oshi">
-          <button class="oshi oshi--shiro" type="button" data-douga="inu_pc">Watch the PC video</button>
-        </div>
-        <p class="chui">For Windows 10 and 11. The sample is the shop owner's dog. Not available on Mac.</p>
-      </div>
-    </div>
-    <div class="kasutamu" id="uchinoko-kurasu">
-      <p class="kasu-fuda">Can be your own pet</p>
-      <h3><span class="kumi">“Welcome home!”</span> <span class="kumi">says someone special:</span> <span class="kumi">your own pet.</span></h3>
-      <p class="kasu-na">Life with My Pet <small>(Your dog or cat comes to live on your phone)</small></p>
-      <p class="kasu-bun">Just send a photo. <span class="kumi">Your friend, like a little plush toy,</span> <span class="kumi">is waiting inside your phone.</span> <span class="kumi">Pet it, talk with it, live together.</span> <span class="kumi">It can live on your Windows PC too.</span></p>
-      <div class="kasu-narabi">
-        <figure class="shashin"><img src="../e/shashin_inu.webp" alt="Photo of a black and white dog with a brown collar" width="900" height="900" loading="lazy"><figcaption>Original photo</figcaption></figure>
-        <svg class="rei-ya" viewBox="0 0 58 58" aria-hidden="true"><path d="M8 29 H34" stroke="#2A1B14" stroke-width="16" stroke-linecap="round"/><path d="M30 9 L52 29 L30 49 Z" fill="#D8432A" stroke="#2A1B14" stroke-width="5" stroke-linejoin="round"/><path d="M8 29 H32" stroke="#D8432A" stroke-width="7" stroke-linecap="round"/></svg>
-        <div class="kasu-e kasu-oo"><img src="../e/nui_inu_tatsu.webp" alt="The dog in the photo as a plush-style character" width="323" height="405" loading="lazy"><span>A dog looks like this</span></div>
-        <div class="kasu-e"><img src="../e/nui_inu_taberu.webp" alt="The plush-style dog eating a bone treat" width="332" height="394" loading="lazy"><span>Eating a treat</span></div>
-        <div class="kasu-e"><img src="../e/nui_inu_nemuru.webp" alt="The plush-style dog sleeping" width="396" height="403" loading="lazy"><span>Sleeping</span></div>
-      </div>
-      <div class="narabi">
-        <h4><span class="kumi">Dogs and cats.</span> <span class="kumi">Made to match your pet.</span></h4>
-        <figure><img src="../e/narabi.webp" alt="Plush-style samples: toy poodle, chihuahua, miniature dachshund, shiba, pug, tuxedo cat, ginger cat and calico" width="2040" height="290" loading="lazy"><figcaption>These are just a few samples</figcaption></figure>
-        <p class="narabi-bun"><b>Dogs</b> Toy Poodle, Chihuahua, Dachshund, Pomeranian, Shiba, Yorkshire Terrier, Shih Tzu, Maltese, French Bulldog, Pug, Corgi, Beagle, Golden, Labrador and more<br><b>Cats</b> White, black, tuxedo, ginger, brown tabby, calico, tortoiseshell, gray and more</p>
-        <p class="narabi-tanoshimi">How your own pet will look is a small surprise. You see the artwork first, and if it is not right for you, you can stop and pay nothing.</p>
-      </div>
-      <div class="douga-oshi kasu-douga">
-        <button class="oshi oshi--shiro" type="button" data-douga="inu_hanasu">Watch a pet talk (video)</button>
-        <a class="oshi panda-uke" data-mise="libecity" data-aru="Order on Libecity" href="#uriba">Order on Libecity</a>
-        <button class="oshi oshi--shiro" type="button" data-douga="uchi_inu">See it walk (video)</button>
-      </div>
-      <p class="kasu-ne"><span class="nefuda"><b>3,500</b><span class="en"> yen</span> <small>1 pet. Phone and PC versions, pictures and video all included</small></span></p>
-      <p class="chui">It is not a realistic copy of the photo but a plush-style character. The sample is the shop owner's dog. We show your photos to an AI tool to make the artwork. For now, only Libecity members in Japan can order.</p>
-    </div>
+    <p class="modoru"><a href="#shinagaki">Back to the menu ↑</a></p>
   </div>
 </section>
 
@@ -1327,6 +1341,16 @@ body.tomatta .sumikko img{ animation:none; }
       <details><summary>Will antivirus software block it?</summary><div class="kotae"><p>Some software may show a warning. Please try the free Nekomawari trial first to check that it runs on your PC.</p></div></details>
       <details><summary>Do you use AI?</summary><div class="kotae"><p>Yes. The art and the programs are made with help from AI. Your photos are also shown to the AI to make the art. You will see the finished art before delivery.</p></div></details>
     </div>
+  </div>
+</section>
+
+
+<section class="sue" id="ayumi" aria-labelledby="koe">
+  <div class="naka">
+    <h2 class="hj-sub" id="koe"><span class="kumi">Tried one?</span> <span class="kumi">We’d love to hear from you.</span></h2>
+    <p class="hj-chuu">Tell us what you think. <a href="https://note.com/ushiwaka_maru123/n/nf12a3b33a6bd" target="_blank" rel="noopener">Comment on Nekomawari</a>／<a href="https://note.com/ushiwaka_maru123/n/nad63e65e1743" target="_blank" rel="noopener">Comment on the talking panda</a><br>Comments are on note (an account is needed). We will always ask you before showing one here.</p>
+    <div class="hj-gyaru"><p><span class="kumi">Nobody needs it.</span> <span class="kumi">We made it anyway.</span><br><span class="kumi">That’s the old</span> <span class="kumi">Japanese gyaru spirit.</span></p><div aria-hidden="true"><img src="../e/e_uchi3.webp" alt="" loading="lazy"><img src="../e/e_ahusky.webp" alt="" loading="lazy"><img src="../e/e_amike.webp" alt="" loading="lazy"><img src="../e/e_apoodle.webp" alt="" loading="lazy"><img src="../e/e_uinu3.webp" alt="" loading="lazy"></div></div>
+    <details class="tatamu"><summary>What has happened so far</summary><div class="tatamu-naka"><ol class="hj-ayumi"><li><img src="../e/e_uinu1.webp" alt="" loading="lazy"><b>December 29, 2026</b><span>A tiny Shiba walks the desktop. By night, dogs and cats walk the edges of the screen too.</span></li><li><img src="../e/e_atora.webp" alt="" loading="lazy"><b>December 30</b><span>Nekomawari, the screen-edge walkers, goes on sale.</span></li><li><img src="../e/nui_inu_tatsu.webp" alt="" loading="lazy"><b>Morning of December 31</b><span>Ushiwakamaru, from the photo, appears on the phone and the computer screen.</span></li><li><img src="../e/neko9.webp" alt="" loading="lazy"><b>December 31</b><span>The shop page opens, with free cat games, pets made from your photos, and Life with Panda.</span></li><li><img src="../e/e_uchi2.webp" alt="" loading="lazy"><b>January 1, 2027</b><span>They learn to walk the edges of phone screens. The English page opens. Cats join Life with Panda.</span></li></ol></div></details>
   </div>
 </section>
 </main>

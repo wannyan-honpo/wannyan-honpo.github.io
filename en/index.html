@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wannyan Honpo | Free cat games and desktop pets made from your photos</title>
-<meta name="description" content="Free cat games you can play right in your browser. We also make desktop pets from photos of your dog or cat, so your own pet walks on your screen. Plus a free Android app where a panda lives on your phone.">
+<meta name="description" content="Free cat games you can play right in your browser. We also make desktop pets from photos of your dog or cat that talk and walk along the edge of your screen (Android and Windows). Plus a free app with a panda living on your phone.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Wannyan Honpo | Free cat games and desktop pets made from your photos">
-<meta property="og:description" content="Free cat games you can play right in your browser. We also make desktop pets from photos of your dog or cat, so your own pet walks on your screen. Plus a free Android app where a panda lives on your phone.">
+<meta property="og:description" content="Free cat games you can play right in your browser. We also make desktop pets from photos of your dog or cat that talk and walk along the edge of your screen (Android and Windows). Plus a free app with a panda living on your phone.">
 <meta property="og:site_name" content="Wannyan Honpo">
 <meta property="og:url" content="https://wannyan-honpo.github.io/en/">
 <meta property="og:locale" content="en_US">
@@ -650,9 +650,11 @@ html{ scroll-padding-top:calc(var(--fuchi-ue) + var(--atama-nokori,64px) + 12px)
 body.tomatta .sumikko img{ animation:none; }
 @media (prefers-reduced-motion:reduce){ .sumikko img{ animation:none; } .sumikko-fuki{ transition:none; } }
 @media (min-width:700px){ .sumikko{ width:74px; left:calc(var(--fuchi-yoko) + 16px); bottom:3px; } .sumikko-fuda{ font-size:.8rem; bottom:12px; } .sumikko-fuki{ font-size:.92rem; } }
+@media (min-width:700px) and (max-width:759px){ .michi a{ padding-inline:3px !important; font-size:.8rem !important; } }
+@media (min-width:820px) and (max-width:900px), (min-width:1241px) and (max-width:1300px){ .michi{ gap:0 !important; } .michi a{ padding-inline:7px !important; letter-spacing:0 !important; font-size:.84rem !important; } }
 </style>
 <link rel="alternate" hreflang="ja" href="https://wannyan-honpo.github.io/"><link rel="alternate" hreflang="en" href="https://wannyan-honpo.github.io/en/"><link rel="alternate" hreflang="x-default" href="https://wannyan-honpo.github.io/en/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://wannyan-honpo.github.io/en/#page", "url": "https://wannyan-honpo.github.io/en/", "inLanguage": "en", "name": "Wannyan Honpo | Free cat games and desktop pets made from your photos", "description": "Free cat games you can play right in your browser. We also make desktop pets from photos of your dog or cat, so your own pet walks on your screen. Plus a free Android app where a panda lives on your phone.", "isPartOf": {"@type": "WebSite", "@id": "https://wannyan-honpo.github.io/#site", "name": "Wannyan Honpo", "url": "https://wannyan-honpo.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://wannyan-honpo.github.io/en/#page", "url": "https://wannyan-honpo.github.io/en/", "inLanguage": "en", "name": "Wannyan Honpo | Free cat games and desktop pets made from your photos", "description": "Free cat games you can play right in your browser. We also make desktop pets from photos of your dog or cat that talk and walk along the edge of your screen (Android and Windows). Plus a free app with a panda living on your phone.", "isPartOf": {"@type": "WebSite", "@id": "https://wannyan-honpo.github.io/#site", "name": "Wannyan Honpo", "url": "https://wannyan-honpo.github.io/"}}</script>
 <style id="kotoba-css">
 .kotoba-kae{ flex:none; display:inline-flex; align-items:stretch; border:3px solid var(--sumi); border-radius:99px; overflow:hidden; background:var(--kami); font:700 .86rem/1 var(--ji-honbun); }
 .kotoba-kae > *{ display:inline-flex; align-items:center; min-height:38px; padding:0 13px; color:var(--sumi); text-decoration:none; white-space:nowrap; }
@@ -694,6 +696,7 @@ body.tomatta .sumikko img{ animation:none; }
     <a href="#asobi">Free games</a>
     <a href="#shinagaki">Menu</a>
     <a href="#uchinoko">My pet</a>
+    <a href="#panda">Panda</a>
     <a href="#nekomawari">Nekomawari</a>
     <a href="#kikai">Devices</a>
     <a href="#uriba">Shops</a>
@@ -858,7 +861,7 @@ body.tomatta .sumikko img{ animation:none; }
 
       <article class="fuda">
         <span class="ban" aria-hidden="true">4</span>
-        <div class="e-waku"><img src="../e/e_hako1.webp" alt="A cat walking in a box" width="856" height="755" loading="lazy"></div>
+        <div class="e-waku yoko"><img src="../e/nekomawari_fuda.webp" alt="A dog, a dinosaur and a cat walking along the edge of a computer screen" width="900" height="563" loading="lazy"></div>
         <h3>Nekomawari</h3>
         <button class="oshi oshi--shiro fuda-douga" type="button" data-douga="nekomawari">See them go round (video)</button>
         <p class="hito">Animals walk round and round the edge of your screen.</p>
@@ -1003,7 +1006,7 @@ body.tomatta .sumikko img{ animation:none; }
       </li>
       <li>
         <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="9" width="52" height="36" rx="7" fill="#A9D6EC" stroke="#2A1B14" stroke-width="5"/><path d="M24 56 H40 M32 45 V56" stroke="#2A1B14" stroke-width="5" stroke-linecap="round"/><path d="M14 38 q4 -9 9 0 M41 38 q4 -9 9 0" fill="none" stroke="#2A1B14" stroke-width="4" stroke-linecap="round"/></svg>
-        <h4>Your pet's Nekomawari</h4>
+        <h4>My Pet, Walking</h4>
         <p>Your pet walks around the edge of your phone and PC screen. Choose how many, from one up. On phones, more pets use more battery. It switches between Japanese and English.</p>
         <span class="dare dare--win">Android 9+ / Windows</span>
       </li>
@@ -1191,12 +1194,12 @@ body.tomatta .sumikko img{ animation:none; }
         <thead><tr><th scope="col">Item</th><th scope="col">Windows</th><th scope="col">Android</th><th scope="col">Mac・<wbr>iPhone</th></tr></thead>
         <tbody>
           <tr><th scope="row">Free games <small>Neko Damari, Kotatsu Full House</small></th><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">Yes</span></span></td><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">Yes</span></span></td><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">Yes</span></span></td></tr>
-          <tr><th scope="row">Pictures and video of your pet</th><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">Yes</span></span></td><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">Yes</span></span></td><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">Yes</span></span></td></tr>
-          <tr><th scope="row">Your pet's Nekomawari</th><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">Yes</span></span></td><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">Yes</span></span></td><td><span class="nashi">None</span></td></tr>
-          <tr><th scope="row">Nekomawari <small>87 kinds</small></th><td><span class="maru">On sale</span></td><td><span class="mada">Coming soon</span></td><td><span class="nashi">None</span></td></tr>
-          <tr><th scope="row">Life with Panda <small>Talking version</small></th><td><span class="maru">On sale</span></td><td><span class="maru">On sale</span></td><td><span class="nashi">None</span></td></tr>
           <tr><th scope="row">Life with My Pet</th><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">Yes</span></span></td><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">Yes</span></span></td><td><span class="nashi">None</span></td></tr>
+          <tr><th scope="row">Life with Panda <small>Talking version</small></th><td><span class="maru">On sale</span></td><td><span class="maru">On sale</span></td><td><span class="nashi">None</span></td></tr>
           <tr><th scope="row">Life with Panda <small>Trial, puppy included</small></th><td><span class="nashi">None</span></td><td><span class="maru">Free</span></td><td><span class="nashi">None</span></td></tr>
+          <tr><th scope="row">My Pet, Walking</th><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">Yes</span></span></td><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">Yes</span></span></td><td><span class="nashi">None</span></td></tr>
+          <tr><th scope="row">Pictures and video of your pet</th><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">Yes</span></span></td><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">Yes</span></span></td><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">Yes</span></span></td></tr>
+          <tr><th scope="row">Nekomawari <small>87 kinds</small></th><td><span class="maru">On sale</span></td><td><span class="mada">Coming soon</span></td><td><span class="nashi">None</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -1214,7 +1217,7 @@ body.tomatta .sumikko img{ animation:none; }
     <div class="mise-narabi">
       <article class="mise">
         <h3 class="namae">note</h3>
-        <p class="uru">Nekomawari (500 yen) and the talking Panda (1,000 yen)</p>
+        <p class="uru">Life with Panda, talking version (1,000 yen) / Nekomawari (500 yen)</p>
         <p class="setsu">Ready-made software is here (pages in Japanese). The free trial is on the same page.</p>
         <span class="jotai" data-jotai="note"></span>
         <a class="oshi" data-mise="note" data-aru="Open note" href="https://note.com/ushiwaka_maru123/n/nf12a3b33a6bd" target="_blank" rel="noopener">Open note</a>
@@ -1222,8 +1225,8 @@ body.tomatta .sumikko img{ animation:none; }
       </article>
       <article class="mise">
         <h3 class="namae">Libecity</h3>
-        <p class="uru">Orders for pictures and video of your pet</p>
-        <p class="setsu">For now, only members of Libecity, a community in Japan, can order. Anyone can look. You receive the pictures and the walking video, plus the apps for Android and Windows.</p>
+        <p class="uru">Life with My Pet and My Pet, Walking (3,500 yen for the set)</p>
+        <p class="setsu">Orders are open to Libecity members. Anyone can take a look. The talking app, the walking app, the pictures and the video come as one set.</p>
         <span class="jotai" data-jotai="libecity" data-aru="Orders open"></span>
         <a class="oshi" data-mise="libecity" data-aru="Open the Skill Market" href="#uriba">Open the Skill Market</a>
       </article>

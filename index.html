@@ -192,7 +192,8 @@ section{ padding:clamp(56px,9vw,112px) clamp(18px,5vw,56px); position:relative; 
 /* ---------- お品書き ---------- */
 .shinagaki{ background:var(--kami); border-block:4px solid var(--sumi); }
 .fuda-narabi{ display:grid; gap:clamp(22px,3vw,30px); }
-@media (min-width:860px){ .fuda-narabi{ grid-template-columns:1.14fr 1fr 1fr; align-items:start; } }
+@media (min-width:700px){ .fuda-narabi{ grid-template-columns:1fr 1fr; align-items:start; } }
+@media (min-width:1180px){ .fuda-narabi{ grid-template-columns:minmax(0,1.12fr) repeat(3,minmax(0,1fr)); gap:20px; } }
 .fuda{ position:relative; display:grid; gap:12px; align-content:start; padding:16px 18px 22px; background:var(--kinari); border:var(--sen) solid var(--sumi); border-radius:var(--maru); box-shadow:var(--kage); }
 .fuda .e-waku{ box-shadow:none; aspect-ratio:16/10; display:grid; place-items:end center; border-width:4px; border-radius:14px; }
 .fuda .e-waku img{ position:absolute; left:8%; top:7%; width:84%; height:85%; object-fit:contain; object-position:50% 100%; }
@@ -207,7 +208,12 @@ section{ padding:clamp(56px,9vw,112px) clamp(18px,5vw,56px); position:relative; 
 .fuda .shita{ display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; margin-top:4px; }
 .fuda .oshi{ width:100%; margin-top:6px; }
 .fuda--kanban{ background:#FFE9B0; }
-.fuda--kanban::after{ content:"看板"; position:absolute; right:14px; top:-16px; font:700 .95rem/1 var(--ji-midashi); letter-spacing:.2em; padding:8px 8px 8px 12px; color:var(--kami); background:var(--shu-koi); border:4px solid var(--sumi); border-radius:8px; rotate:5deg; }
+.fuda.fuda--kanban{ padding-top:44px; } .fuda--kanban::after{ content:"いちおし"; position:absolute; z-index:4; right:-8px; top:-32px; font:700 2.1rem/1 var(--ji-midashi); letter-spacing:.08em; white-space:nowrap; padding:13px 14px 13px 18px; color:var(--kami); background:var(--shu-koi); border:var(--sen) solid var(--sumi); border-radius:14px; box-shadow:5px 5px 0 var(--sumi); rotate:3deg; }
+.shinagaki .naka{ max-width:1240px; } .fuda-narabi{ padding-top:16px; } html[lang=ja] .fuda .nefuda small{ white-space:nowrap; } .fuda{ container-type:inline-size; } .fuda h3{ font-size:min(11.9cqi,2.35rem); line-height:1.25; letter-spacing:.01em; white-space:nowrap; margin-top:4px; } .fuda .oshi{ word-break:keep-all; } html[lang=ja] .fuda :is(.hito,.ten,.dan-bun){ word-break:auto-phrase; }
+@media (min-width:1180px){ .fuda{ padding-inline:14px; } .fuda .fuda-douga{ padding-inline:10px; font-size:1rem; } .fuda .nefuda{ padding:6px 9px 6px 25px; } .fuda .nefuda b{ font-size:1.7rem; } .fuda.fuda--kanban{ margin-top:-28px; } }
+@media (min-width:1180px) and (max-width:1439px), (min-width:700px) and (max-width:819px){ .fuda--kanban::after{ font-size:1.72rem; top:-28px; padding:12px 11px 12px 14px; } }
+@media (min-width:1180px) and (max-width:1365px), (min-width:700px) and (max-width:819px){ .fuda .nefuda{ flex-wrap:wrap; } .fuda .nefuda small{ margin-left:0; } }
+@media (max-width:359px){ .fuda--kanban::after{ font-size:1.8rem; } }
 .nefuda{ position:relative; display:inline-flex; align-items:baseline; gap:2px; padding:6px 14px 6px 30px; rotate:-2deg; font-weight:900; background:var(--kami); border:4px solid var(--sumi); border-radius:8px 14px 14px 8px; }
 .nefuda::before{ content:""; position:absolute; left:9px; top:50%; width:11px; height:11px; translate:0 -50%; border:3px solid var(--sumi); border-radius:50%; background:var(--kinari); }
 .nefuda b{ white-space:nowrap; font:700 1.9rem/1.1 var(--ji-midashi); color:var(--shu-koi); }
@@ -811,29 +817,61 @@ body.tomatta .sumikko img{ animation:none; }
 
     <div class="fuda-narabi">
       <article class="fuda fuda--kanban">
-        <span class="ban" aria-hidden="true">壱</span>
-        <div class="e-waku"><img src="e/e_uchi4.webp" alt="箱に入った茶トラの絵。赤いマフラーをしています" width="853" height="724" loading="lazy"></div>
-        <button class="oshi oshi--shiro fuda-douga" type="button" data-douga="uchi_inu">歩く所を 動画で見る</button>
-        <h3>うちの子</h3>
-        <p class="hito">写真から、うちの子の絵をお作りします。</p>
+        <span class="ban" aria-hidden="true">1</span>
+        <div class="e-waku yoko"><img src="e/pet_fuda.webp" alt="犬の写真1枚から、ぬいぐるみふうの犬になって「おかえり！」と話している絵。となりにパンダもいます" width="900" height="563" loading="lazy"></div>
+        <h3>うちの子とくらす</h3>
+        <button class="oshi oshi--shiro fuda-douga" type="button" data-douga="inu_hanasu">話す所を 動画で見る</button>
+        <p class="hito">写真から、あなたのワンちゃん・猫ちゃんが、<b class="uri">話せるペットになります。</b></p>
         <ul class="ten">
-          <li>絵の画像と、歩く動画。スマホでも見られます</li>
-          <li>スマホ（Android）でも パソコン（Windows）でも くらせる<b>「うちの子とくらす」</b>付き</li>
-          <li>画面のふちを歩くアプリも、スマホとパソコンの両方に付きます</li>
+          <li>話しかけると、返事をします</li>
+          <li>スマホ（Android）でも パソコン（Windows）でも くらせます</li>
+          <li>画面のふちを歩くアプリと、絵と動画も付きます</li>
           <li>ご注文をいただいてから作ります</li>
         </ul>
         <div class="shita">
           <span class="nefuda"><b>3,500</b>円<small>1匹</small></span>
           <span class="jotai" data-jotai="libecity" data-aru="ご注文 受付中"></span>
         </div>
+        <a class="oshi" href="#uchinoko-kurasu">くわしく見る</a>
+      </article>
+
+      <article class="fuda">
+        <span class="ban" aria-hidden="true">2</span>
+        <div class="e-waku yoko"><img src="e/panda_fuda.webp" alt="こちらを見ている、ぬいぐるみふうのパンダ" width="528" height="330" loading="lazy"></div>
+        <h3>パンダとくらす</h3>
+        <button class="oshi oshi--shiro fuda-douga" type="button" data-douga="panda">パンダの動画を見る</button>
+        <p class="hito">スマホにすむ、小さなパンダです。</p>
+        <ol class="dan3">
+          <li><span class="dan-na">お試し</span><span class="dan-bun">パンダと わんこを 飼えます</span><span class="dan-ne"><b>0</b>円</span></li>
+          <li><span class="dan-na">話せる版</span><span class="dan-bun">AI と話せて、天気や調べものも<small>（スマホとパソコンの両方で使えます）</small></span><span class="dan-ne"><b>1,000</b>円</span></li>
+        </ol>
+        <a class="oshi oshi--ai" href="#panda">くわしく見る</a>
+        <a class="oshi oshi--shiro" href="panda/">お試しを 無料で うけとる</a>
+      </article>
+
+      <article class="fuda">
+        <span class="ban" aria-hidden="true">3</span>
+        <div class="e-waku"><img src="e/e_uchi4.webp" alt="箱に入った茶トラの絵。赤いマフラーをしています" width="853" height="724" loading="lazy"></div>
+        <h3>歩く うちの子</h3>
+        <button class="oshi oshi--shiro fuda-douga" type="button" data-douga="uchi_inu">歩く所を 動画で見る</button>
+        <p class="hito">写真から作った子が、画面のふちを とことこ歩きます。</p>
+        <ul class="ten">
+          <li>スマホ（Android）と パソコン（Windows）の両方で歩きます</li>
+          <li>絵の画像と、歩く動画。スマホでも見られます</li>
+          <li>1番と同じご注文です。両方で 3,500円です</li>
+        </ul>
+        <div class="shita">
+          <span class="nefuda"><b>3,500</b>円<small>1番とセット</small></span>
+          <span class="jotai" data-jotai="libecity" data-aru="ご注文 受付中"></span>
+        </div>
         <a class="oshi" href="#uchinoko">くわしく見る</a>
       </article>
 
       <article class="fuda">
-        <span class="ban" aria-hidden="true">弐</span>
+        <span class="ban" aria-hidden="true">4</span>
         <div class="e-waku"><img src="e/e_hako1.webp" alt="箱に入って歩く猫の絵" width="856" height="755" loading="lazy"></div>
-        <button class="oshi oshi--shiro fuda-douga" type="button" data-douga="nekomawari">回る所を 動画で見る</button>
         <h3>ねこまわり</h3>
+        <button class="oshi oshi--shiro fuda-douga" type="button" data-douga="nekomawari">回る所を 動画で見る</button>
         <p class="hito">画面のふちを、動物たちがぐるぐる回ります。</p>
         <ul class="ten">
           <li>猫・犬・恐竜など 87種類</li>
@@ -845,21 +883,6 @@ body.tomatta .sumikko img{ animation:none; }
           <span class="jotai jotai--uru">販売中</span>
         </div>
         <a class="oshi oshi--ai" href="#nekomawari">くわしく見る</a>
-      </article>
-
-      <article class="fuda">
-        <span class="ban" aria-hidden="true">参</span>
-        <div class="e-waku yoko"><img src="e/pet_fuda.webp" alt="犬の写真1枚から、ぬいぐるみふうの犬になって「おかえり！」と話している絵。となりにパンダもいます" width="900" height="563" loading="lazy"></div>
-        <button class="oshi oshi--shiro fuda-douga" type="button" data-douga="inu_hanasu">話す所を 動画で見る</button>
-        <h3>パンダとくらす</h3>
-        <p class="hito">スマホにすむ、話せるペット。<b class="uri">写真を送って、あなたの子にもできます。</b></p>
-        <ol class="dan3">
-          <li><span class="dan-na">お試し</span><span class="dan-bun">パンダと わんこを 飼えます</span><span class="dan-ne"><b>0</b>円</span></li>
-          <li><span class="dan-na">話せる版</span><span class="dan-bun">AI と話せて、天気や調べものも<small>（スマホとパソコンの両方で使えます）</small></span><span class="dan-ne"><b>1,000</b>円</span></li>
-          <li class="dan-uri"><span class="dan-na">うちの子とくらす</span><span class="dan-bun"><b>写真から、あなたのワンちゃん・猫ちゃんが話します</b><small>（スマホとパソコンの両方で使えます。壱と同じご注文で、歩く絵と動画も付きます）</small></span><span class="dan-ne"><b>3,500</b>円</span></li>
-        </ol>
-        <a class="oshi" href="#uchinoko-kurasu">うちの子にする</a>
-        <a class="oshi oshi--shiro" href="panda/">お試しを 無料で うけとる</a>
       </article>
     </div>
   </div>

@@ -433,6 +433,7 @@ tbody th small{ display:block; font-weight:500; font-size:.8rem; color:var(--usu
 .asobu.ko2 .go{ background:var(--ai); }
 .asobu:hover img{ animation:pyon .5s; }
 @keyframes pyon{ 40%{ translate:0 -12%; scale:1.06; } }
+.yobi-shirase{ margin:4px 0 0; font-size:.8rem; line-height:1.5; }
 .yobi .qr-hako{ display:none; }
 .asobu,.asobu-gyo,.asobu-narabi,.denwa{ min-width:0; }
 @media (max-width:359px){ .asobu .na{ font-size:.86rem; } }
@@ -658,6 +659,7 @@ body.tomatta .sumikko img{ animation:none; }
 .uchi-obi-oshi{ display:flex; flex-wrap:wrap; gap:8px; }
 @media (max-width:640px){ .uchi-obi{ grid-template-columns:auto 1fr; padding:8px; } .uchi-obi img{ grid-row:1 / span 2; } .uchi-obi-oshi{ grid-column:2; } }
 .uchi-obi-b{ display:inline-flex; align-items:center; min-height:40px; padding:6px 14px; font:700 .92rem/1.2 var(--ji-honbun); color:var(--kami); background:var(--shu-koi); border:3px solid var(--sumi); border-radius:99px; cursor:pointer; text-decoration:none; }
+.uchi-obi-jouken{ display:block; margin-top:4px; font-size:.82rem; line-height:1.55; color:var(--sumi); }
 .uchi-obi-a{ color:var(--sumi); background:var(--kami); }
 .uchi-obi-b:focus-visible{ outline:3px solid var(--ai); outline-offset:2px; }
 .narabi{ margin:26px 0 8px; } .narabi h4{ margin:0 0 12px; text-align:center; font:700 clamp(1.3rem,3.6vw,1.9rem)/1.4 var(--ji-midashi); }
@@ -731,8 +733,8 @@ body.tomatta .sumikko img{ animation:none; }
 
   <div class="uchi-obi">
     <img src="e/pet_fuda.webp" alt="犬の写真1枚から、ぬいぐるみふうの犬になって「おかえり！」と話している絵" width="900" height="563">
-    <p class="uchi-obi-na"><span class="kumi">写真を 送るだけ。</span><b><span class="kumi">うちの子が</span> <span class="kumi">スマホで話します。</span></b></p>
-    <div class="uchi-obi-oshi"><button type="button" class="uchi-obi-b" data-douga="inu_hanasu">動画で見る</button><a class="uchi-obi-b uchi-obi-a" href="#uchinoko-kurasu">くわしく ↓</a></div>
+    <p class="uchi-obi-na"><span class="kumi">写真を 送るだけ。</span><b><span class="kumi">うちの子が</span> <span class="kumi">スマホで話します。</span></b><small class="uchi-obi-jouken"><span class="kumi">1匹 3,500円。</span><span class="kumi">アプリは Android と Windows 用です。</span><span class="kumi">ご注文は リベシティの会員の方だけ。</span></small></p>
+    <div class="uchi-obi-oshi"><button type="button" class="uchi-obi-b" data-douga="inu_hanasu">動画で見る</button><a class="uchi-obi-b uchi-obi-a" href="#uchinoko-kurasu">値段と 中身 ↓</a></div>
   </div>
 
   <!-- 無料おみくじ（中身は e/omikuji.js が作る） -->
@@ -742,6 +744,7 @@ body.tomatta .sumikko img{ animation:none; }
       <p class="yobi-fuda">無料の猫のゲーム</p>
       <h1 id="kanban-h"><b>猫を、ぽとん。</b><span class="kumi">くっつくと、</span><em class="kumi">大きくなる！</em></h1>
       <p class="yobi-mae"><span class="kumi">アプリを入れなくても、</span><span class="kumi">開けばすぐ遊べます。</span></p>
+      <p class="yobi-shirase">遊び終わりに、1日1回だけ「うちの子」のお知らせが出ます。</p>
     </div>
     <div class="yobi-ko">
       <div class="denwa">
@@ -974,7 +977,7 @@ body.tomatta .sumikko img{ animation:none; }
         </ul>
         <div class="botan">
           <span class="nefuda"><b>3,500</b>円<small>1匹</small></span>
-          <a class="oshi" data-mise="libecity" data-aru="注文のページを見る" href="#uriba">注文のページを見る</a>
+          <a class="oshi" data-mise="libecity" data-aru="リベシティで 注文する" href="#uriba">リベシティで 注文する</a>
         </div>
         <div class="douga-oshi">
           <button class="oshi oshi--shiro" type="button" data-douga="uchi_inu">犬の動画を見る</button>
@@ -1060,7 +1063,7 @@ body.tomatta .sumikko img{ animation:none; }
     </div>
     <p class="chui">猫の写真は、だれでも自由に使える写真です。犬は、店主の犬です。どちらも、お客さまからお預かりした写真ではありません。写真そっくりの絵ではなく、線のはっきりした、かわいい絵になります。</p>
 
-    <div class="tochu"><a class="oshi" data-mise="libecity" data-aru="うちの子を たのむ" href="#uriba">うちの子を たのむ</a></div>
+    <div class="tochu"><a class="oshi" data-mise="libecity" data-aru="リベシティで 注文する" href="#uriba">リベシティで 注文する</a></div>
 
     <h3 class="komidashi">お渡しする物</h3>
     <p class="chui">絵の画像と、歩く動画をお渡しします。Android のスマホと Windows の方には、アプリも付きます。</p>
@@ -1115,9 +1118,9 @@ body.tomatta .sumikko img{ animation:none; }
           <span class="nefuda"><b>3,500</b>円<small>1匹</small></span>
           <span class="nefuda"><b>+2,000</b>円<small>もう1匹ふやす</small></span>
         </div>
-        <p>ご注文は、リベシティのスキルマーケットでお受けしています。ご注文できるのは、リベシティの会員の方です。</p>
+        <p>ご注文は、リベシティのスキルマーケットでお受けしています。ご注文できるのは、リベシティの会員の方です。お預かりした写真は、絵を作るために AI に見せます。会員でない方は、<a href="panda/">無料のお試し版</a>で、パンダ・わんこ・ねこと くらせます。</p>
       </div>
-      <a class="oshi" data-mise="libecity" data-aru="注文のページを見る" href="#uriba">注文のページを見る</a>
+      <a class="oshi" data-mise="libecity" data-aru="リベシティで 注文する" href="#uriba">リベシティで 注文する</a>
     </div>
   </div>
 </section>
@@ -1146,7 +1149,7 @@ body.tomatta .sumikko img{ animation:none; }
         <p class="nakama" aria-label="入っている仲間"><span>歩く猫</span><span>歩く犬</span><span>箱の猫</span><span>サファリ</span><span>海</span><span>恐竜</span><span>小鳥</span><span>いもむし</span></p>
         <div class="neko-botan">
           <span class="nefuda"><b>500</b>円<small>買い切り</small></span>
-          <a class="oshi" data-mise="note" data-aru="note で見る・買う" href="https://note.com/ushiwaka_maru123/n/nf12a3b33a6bd" target="_blank" rel="noopener">note で見る・買う</a>
+          <a class="oshi" data-mise="note" data-aru="note で買う（500円）" href="https://note.com/ushiwaka_maru123/n/nf12a3b33a6bd" target="_blank" rel="noopener">note で買う（500円）</a>
         </div>
         <p class="neko-chui">無料のお試し版（虎猫と柴犬・3匹まで）があります。ウイルス対策ソフトによっては「あやしい」と知らせが出る事があるので、先にお試し版で、動くかどうかをお確かめください。インターネットにはつなぎません。買ってから24時間以内なら、返金の申請ができます（note の審査があります）。</p>
       </div>
@@ -1213,7 +1216,7 @@ body.tomatta .sumikko img{ animation:none; }
         </ul>
         <div class="douga-oshi">
           <button class="oshi oshi--shiro" type="button" data-douga="inu_hanasu">話す所を 動画で見る</button>
-          <a class="oshi panda-uke" data-mise="hanaseru" data-aru="note で見る・買う" href="#uriba">note で見る・買う</a>
+          <a class="oshi panda-uke" data-mise="hanaseru" data-aru="note で買う（1,000円）" href="#uriba">note で買う（1,000円）</a>
         </div>
         <p class="chui">無料のお試し版には入っていません。AI と話す時は、話した言葉がグーグルに送られます。18歳以上の方がお使いいただけます。</p>
       </article>
@@ -1247,15 +1250,15 @@ body.tomatta .sumikko img{ animation:none; }
         <h4><span class="kumi">犬も、猫も。</span><span class="kumi">その子に合わせて 作ります。</span></h4>
         <figure><img src="e/narabi.webp" alt="ぬいぐるみふうの犬と猫の見本。トイプードル、チワワ、ミニチュアダックス、柴犬、パグ、ハチワレの猫、茶トラの猫、三毛猫" width="2040" height="290" loading="lazy"><figcaption>見本は、ほんの一部です</figcaption></figure>
         <p class="narabi-bun"><b>犬</b>　トイプードル・チワワ・ダックス・ポメラニアン・柴・ヨークシャーテリア・シーズー・マルチーズ・フレンチブルドッグ・パグ・コーギー・ビーグル・ゴールデン・ラブラドール など<br><b>猫</b>　白・黒・ハチワレ・茶トラ・キジトラ・三毛・サビ・グレー など</p>
-        <p class="narabi-tanoshimi">あなたの子が どんな姿になるかは、届いてからの お楽しみです。</p>
+        <p class="narabi-tanoshimi">あなたの子が どんな姿になるかは、絵ができた時の お楽しみです。先にお見せします。ちがうと思ったら、0円でやめられます。</p>
       </div>
       <div class="douga-oshi kasu-douga">
         <button class="oshi oshi--shiro" type="button" data-douga="inu_hanasu">うちの子が 話す所を 動画で見る</button>
-        <a class="oshi panda-uke" data-mise="libecity" data-aru="うちの子を たのむ" href="#uriba">うちの子を たのむ</a>
+        <a class="oshi panda-uke" data-mise="libecity" data-aru="リベシティで 注文する" href="#uriba">リベシティで 注文する</a>
         <button class="oshi oshi--shiro" type="button" data-douga="uchi_inu">歩く所を 動画で見る</button>
       </div>
       <p class="kasu-ne"><span class="nefuda"><b>3,500</b>円<small>1匹・スマホ用もパソコン用も、絵と動画も入っています</small></span></p>
-      <p class="chui">写真そっくりの絵ではなく、ぬいぐるみふうの子になります。見本は、店主の犬です。ご注文できるのは、リベシティの会員の方です。</p>
+      <p class="chui">写真そっくりの絵ではなく、ぬいぐるみふうの子になります。見本は、店主の犬です。お預かりした写真は、絵を作るために AI に見せます。ご注文できるのは、リベシティの会員の方です。</p>
     </div>
   </div>
 </section>
@@ -1270,16 +1273,16 @@ body.tomatta .sumikko img{ animation:none; }
     </header>
     <div class="hyo-waku">
       <table>
-        <caption>○は「使えます」、「なし」は「その機械で動く物が無い」という意味です。Mac と iPhone で動くソフトはありません。無料のゲームと、うちの子の絵と動画は、どの機械でも使えます。</caption>
+        <caption>○は「使えます」、「なし」は「その機械で動く物が無い」、「準備中」は「まだ売っていません」という意味です。Mac と iPhone で動くソフトはありません。無料のゲームと、うちの子の絵と動画は、どの機械でも使えます。</caption>
         <thead><tr><th scope="col">品</th><th scope="col">Windows</th><th scope="col">Android</th><th scope="col">Mac・<wbr>iPhone</th></tr></thead>
         <tbody>
           <tr><th scope="row">無料のゲーム<small>ねこだまり・こたつまんいん</small></th><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">使えます</span></span></td><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">使えます</span></span></td><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">使えます</span></span></td></tr>
           <tr><th scope="row">うちの子とくらす</th><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">使えます</span></span></td><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">使えます</span></span></td><td><span class="nashi">なし</span></td></tr>
-          <tr><th scope="row">パンダとくらす<small>話せる版</small></th><td><span class="maru">販売中</span></td><td><span class="maru">販売中</span></td><td><span class="nashi">なし</span></td></tr>
-          <tr><th scope="row">パンダとくらす<small>お試し版・わんこと ねこも選べます</small></th><td><span class="nashi">なし</span></td><td><span class="maru">無料</span></td><td><span class="nashi">なし</span></td></tr>
+          <tr><th scope="row">パンダとくらす<small>話せる版</small></th><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">使えます</span></span></td><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">使えます</span></span></td><td><span class="nashi">なし</span></td></tr>
+          <tr><th scope="row">パンダとくらす<small>お試し版・わんこと ねこも選べます</small></th><td><span class="nashi">なし</span></td><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">使えます</span></span></td><td><span class="nashi">なし</span></td></tr>
           <tr><th scope="row">歩く うちの子</th><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">使えます</span></span></td><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">使えます</span></span></td><td><span class="nashi">なし</span></td></tr>
           <tr><th scope="row">うちの子の絵と動画</th><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">使えます</span></span></td><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">使えます</span></span></td><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">使えます</span></span></td></tr>
-          <tr><th scope="row">ねこまわり<small>87種類の姿</small></th><td><span class="maru">販売中</span></td><td><span class="mada">準備中</span></td><td><span class="nashi">なし</span></td></tr>
+          <tr><th scope="row">ねこまわり<small>87種類の姿</small></th><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">使えます</span></span></td><td><span class="mada">準備中</span></td><td><span class="nashi">なし</span></td></tr>
         </tbody>
       </table>
     </div>

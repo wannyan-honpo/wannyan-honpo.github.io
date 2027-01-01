@@ -412,6 +412,7 @@ tbody th small{ display:block; font-weight:500; font-size:.8rem; color:var(--usu
 .asobu.ko2 .go{ background:var(--ai); }
 .asobu:hover img{ animation:pyon .5s; }
 @keyframes pyon{ 40%{ translate:0 -12%; scale:1.06; } }
+.yobi-shirase{ margin:4px 0 0; font-size:.8rem; line-height:1.5; }
 .yobi .qr-hako{ display:none; }
 .asobu,.asobu-gyo,.asobu-narabi,.denwa{ min-width:0; }
 @media (max-width:359px){ .asobu .na{ font-size:.86rem; } }
@@ -629,6 +630,7 @@ body.tomatta .sumikko img{ animation:none; }
 .uchi-obi-oshi{ display:flex; flex-wrap:wrap; gap:8px; }
 @media (max-width:640px){ .uchi-obi{ grid-template-columns:auto 1fr; padding:8px; } .uchi-obi img{ grid-row:1 / span 2; } .uchi-obi-oshi{ grid-column:2; } }
 .uchi-obi-b{ display:inline-flex; align-items:center; min-height:40px; padding:6px 14px; font:700 .92rem/1.2 var(--ji-honbun); color:var(--kami); background:var(--shu-koi); border:3px solid var(--sumi); border-radius:99px; cursor:pointer; text-decoration:none; }
+.uchi-obi-jouken{ display:block; margin-top:4px; font-size:.82rem; line-height:1.55; color:var(--sumi); }
 .uchi-obi-a{ color:var(--sumi); background:var(--kami); }
 .uchi-obi-b:focus-visible{ outline:3px solid var(--ai); outline-offset:2px; }
 .narabi{ margin:26px 0 8px; } .narabi h4{ margin:0 0 12px; text-align:center; font:700 clamp(1.3rem,3.6vw,1.9rem)/1.4 var(--ji-midashi); }
@@ -720,8 +722,8 @@ body.tomatta .sumikko img{ animation:none; }
 
   <div class="uchi-obi">
     <img src="pet_fuda.webp" alt="From one dog photo, a plush-style dog that says “Welcome home!”" width="900" height="563">
-    <p class="uchi-obi-na"><span class="kumi">Just send a photo.</span> <b><span class="kumi">Your own pet</span> <span class="kumi">talks to you on your phone.</span></b></p>
-    <div class="uchi-obi-oshi"><button type="button" class="uchi-obi-b" data-douga="inu_hanasu">Watch video</button><a class="uchi-obi-b uchi-obi-a" href="#uchinoko-kurasu">Details ↓</a></div>
+    <p class="uchi-obi-na"><span class="kumi">Just send a photo.</span> <b><span class="kumi">Your own pet</span> <span class="kumi">talks to you on your phone.</span></b><small class="uchi-obi-jouken"><span class="kumi">3,500 yen per pet.</span> <span class="kumi">The apps run on Android and Windows.</span> <span class="kumi">Orders are for Libecity members only.</span></small></p>
+    <div class="uchi-obi-oshi"><button type="button" class="uchi-obi-b" data-douga="inu_hanasu">Watch video</button><a class="uchi-obi-b uchi-obi-a" href="#uchinoko-kurasu">Price, details ↓</a></div>
   </div>
 
   
@@ -731,6 +733,7 @@ body.tomatta .sumikko img{ animation:none; }
       <p class="yobi-fuda">Free cat games</p>
       <h1 id="kanban-h"><b>Drop a cat. Plop!</b><span class="kumi">Match two and</span> <em class="kumi">they grow!</em></h1>
       <p class="yobi-mae"><span class="kumi">No app needed.</span> <span class="kumi">Just open and play.</span></p>
+      <p class="yobi-shirase">Once a day, after a game, you will see a short notice about “My Pet”.</p>
     </div>
     <div class="yobi-ko">
       <div class="denwa">
@@ -961,7 +964,7 @@ body.tomatta .sumikko img{ animation:none; }
         </ul>
         <div class="botan">
           <span class="nefuda"><b>3,500</b><span class="en"> yen</span> <small>1 pet</small></span>
-          <a class="oshi" data-mise="libecity" data-aru="See the order page" href="#uriba">See the order page</a>
+          <a class="oshi" data-mise="libecity" data-aru="Order on Libecity" href="#uriba">Order on Libecity</a>
         </div>
         <div class="douga-oshi">
           <button class="oshi oshi--shiro" type="button" data-douga="uchi_inu">Dog video</button>
@@ -1047,7 +1050,7 @@ body.tomatta .sumikko img{ animation:none; }
     </div>
     <p class="chui">The cat photos are free-to-use photos. The dog is the shop owner's dog. None of them are photos from customers. The result is not a realistic copy of the photo but a cute drawing with clear lines.</p>
 
-    <div class="tochu"><a class="oshi" data-mise="libecity" data-aru="Order my pet" href="#uriba">Order my pet</a></div>
+    <div class="tochu"><a class="oshi" data-mise="libecity" data-aru="Order on Libecity" href="#uriba">Order on Libecity</a></div>
 
     <h3 class="komidashi">What you get</h3>
     <p class="chui">Pictures and a walking video. Android and Windows users also get the apps.</p>
@@ -1102,9 +1105,9 @@ body.tomatta .sumikko img{ animation:none; }
           <span class="nefuda"><b>3,500</b><span class="en"> yen</span> <small>1 pet</small></span>
           <span class="nefuda"><b>+2,000</b><span class="en"> yen</span> <small>One more pet</small></span>
         </div>
-        <p>Orders are taken on the Libecity Skill Market in Japan. For now, only Libecity members can order.</p>
+        <p>Orders are taken on the Libecity Skill Market in Japan. For now, only Libecity members can order. We show your photos to an AI tool to make the artwork. If you are not a member, try the <a href="../panda/">free trial</a> and live with a panda, a dog or a cat.</p>
       </div>
-      <a class="oshi" data-mise="libecity" data-aru="See the order page" href="#uriba">See the order page</a>
+      <a class="oshi" data-mise="libecity" data-aru="Order on Libecity" href="#uriba">Order on Libecity</a>
     </div>
   </div>
 </section>
@@ -1133,7 +1136,7 @@ body.tomatta .sumikko img{ animation:none; }
         <p class="nakama" aria-label="Animals included"><span>Walking cat</span><span>Walking dog</span><span>Cat in a box</span><span>Safari</span><span>Sea</span><span>Dinosaurs</span><span>Birds</span><span>Caterpillars</span></p>
         <div class="neko-botan">
           <span class="nefuda"><b>500</b><span class="en"> yen</span> <small>One-time purchase</small></span>
-          <a class="oshi" data-mise="note" data-aru="See and buy on note" href="https://note.com/ushiwaka_maru123/n/nf12a3b33a6bd" target="_blank" rel="noopener">See and buy on note</a>
+          <a class="oshi" data-mise="note" data-aru="Buy on note (500 yen)" href="https://note.com/ushiwaka_maru123/n/nf12a3b33a6bd" target="_blank" rel="noopener">Buy on note (500 yen)</a>
         </div>
         <p class="neko-chui">There is a free trial (a tabby and a Shiba, up to 3 pets). Some antivirus software may show a warning, so please check with the trial first that it runs on your PC. It does not connect to the internet. Within 24 hours of buying, you can request a refund (reviewed by note).</p>
       </div>
@@ -1200,7 +1203,7 @@ body.tomatta .sumikko img{ animation:none; }
         </ul>
         <div class="douga-oshi">
           <button class="oshi oshi--shiro" type="button" data-douga="inu_hanasu">See it talk (video)</button>
-          <a class="oshi panda-uke" data-mise="hanaseru" data-aru="See and buy on note" href="#uriba">See and buy on note</a>
+          <a class="oshi panda-uke" data-mise="hanaseru" data-aru="Buy on note (1,000 yen)" href="#uriba">Buy on note (1,000 yen)</a>
         </div>
         <p class="chui">Not included in the free trial. When you talk with the AI, your words are sent to Google. For ages 18 and over.</p>
       </article>
@@ -1234,15 +1237,15 @@ body.tomatta .sumikko img{ animation:none; }
         <h4><span class="kumi">Dogs and cats.</span> <span class="kumi">Made to match your pet.</span></h4>
         <figure><img src="../e/narabi.webp" alt="Plush-style samples: toy poodle, chihuahua, miniature dachshund, shiba, pug, tuxedo cat, ginger cat and calico" width="2040" height="290" loading="lazy"><figcaption>These are just a few samples</figcaption></figure>
         <p class="narabi-bun"><b>Dogs</b> Toy Poodle, Chihuahua, Dachshund, Pomeranian, Shiba, Yorkshire Terrier, Shih Tzu, Maltese, French Bulldog, Pug, Corgi, Beagle, Golden, Labrador and more<br><b>Cats</b> White, black, tuxedo, ginger, brown tabby, calico, tortoiseshell, gray and more</p>
-        <p class="narabi-tanoshimi">How your own pet will look is a surprise until it arrives.</p>
+        <p class="narabi-tanoshimi">How your own pet will look is a small surprise. You see the artwork first, and if it is not right for you, you can stop and pay nothing.</p>
       </div>
       <div class="douga-oshi kasu-douga">
         <button class="oshi oshi--shiro" type="button" data-douga="inu_hanasu">Watch a pet talk (video)</button>
-        <a class="oshi panda-uke" data-mise="libecity" data-aru="Order my pet" href="#uriba">Order my pet</a>
+        <a class="oshi panda-uke" data-mise="libecity" data-aru="Order on Libecity" href="#uriba">Order on Libecity</a>
         <button class="oshi oshi--shiro" type="button" data-douga="uchi_inu">See it walk (video)</button>
       </div>
       <p class="kasu-ne"><span class="nefuda"><b>3,500</b><span class="en"> yen</span> <small>1 pet. Phone and PC versions, pictures and video all included</small></span></p>
-      <p class="chui">It is not a realistic copy of the photo but a plush-style character. The sample is the shop owner's dog. For now, only Libecity members in Japan can order.</p>
+      <p class="chui">It is not a realistic copy of the photo but a plush-style character. The sample is the shop owner's dog. We show your photos to an AI tool to make the artwork. For now, only Libecity members in Japan can order.</p>
     </div>
   </div>
 </section>
@@ -1257,16 +1260,16 @@ body.tomatta .sumikko img{ animation:none; }
     </header>
     <div class="hyo-waku">
       <table>
-        <caption>○ means it works. “None” means nothing runs on that device. None of our software runs on Mac or iPhone. The free games and the pictures and video of your pet work on any device.</caption>
+        <caption>○ means it works. “None” means nothing runs on that device. “Coming soon” means it is not on sale yet. None of our software runs on Mac or iPhone. The free games and the pictures and video of your pet work on any device.</caption>
         <thead><tr><th scope="col">Item</th><th scope="col">Windows</th><th scope="col">Android</th><th scope="col">Mac・<wbr>iPhone</th></tr></thead>
         <tbody>
           <tr><th scope="row">Free games <small>Neko Damari, Kotatsu Full House</small></th><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">Yes</span></span></td><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">Yes</span></span></td><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">Yes</span></span></td></tr>
           <tr><th scope="row">Life with My Pet</th><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">Yes</span></span></td><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">Yes</span></span></td><td><span class="nashi">None</span></td></tr>
-          <tr><th scope="row">Life with Panda <small>Talking version</small></th><td><span class="maru">On sale</span></td><td><span class="maru">On sale</span></td><td><span class="nashi">None</span></td></tr>
-          <tr><th scope="row">Life with Panda <small>Trial, puppy and cat included</small></th><td><span class="nashi">None</span></td><td><span class="maru">Free</span></td><td><span class="nashi">None</span></td></tr>
+          <tr><th scope="row">Life with Panda <small>Talking version</small></th><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">Yes</span></span></td><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">Yes</span></span></td><td><span class="nashi">None</span></td></tr>
+          <tr><th scope="row">Life with Panda <small>Trial, puppy and cat included</small></th><td><span class="nashi">None</span></td><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">Yes</span></span></td><td><span class="nashi">None</span></td></tr>
           <tr><th scope="row">My Pet, Walking</th><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">Yes</span></span></td><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">Yes</span></span></td><td><span class="nashi">None</span></td></tr>
           <tr><th scope="row">Pictures and video of your pet</th><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">Yes</span></span></td><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">Yes</span></span></td><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">Yes</span></span></td></tr>
-          <tr><th scope="row">Nekomawari <small>87 kinds</small></th><td><span class="maru">On sale</span></td><td><span class="mada">Coming soon</span></td><td><span class="nashi">None</span></td></tr>
+          <tr><th scope="row">Nekomawari <small>87 kinds</small></th><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">Yes</span></span></td><td><span class="mada">Coming soon</span></td><td><span class="nashi">None</span></td></tr>
         </tbody>
       </table>
     </div>

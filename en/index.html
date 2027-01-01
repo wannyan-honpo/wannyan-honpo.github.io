@@ -700,6 +700,7 @@ body.tomatta .sumikko img{ animation:none; }
     <a href="#nekomawari">Nekomawari</a>
     <a href="#kikai">Devices</a>
     <a href="#uriba">Shops</a>
+    <a class="hj-nav" href="#hajimari">Our story</a>
     <a href="#toi">FAQ</a>
   </nav>
   <div class="kotoba-kae" role="group" aria-label="Language / 言葉"><a href="../" lang="ja" hreflang="ja">日本語</a><b aria-current="true">English</b></div>
@@ -754,6 +755,44 @@ body.tomatta .sumikko img{ animation:none; }
     
   </div>
 </section>
+
+
+<style>
+.hajimari{ background:var(--kinari); }
+.hj-hanashi{ display:grid; gap:clamp(20px,4vw,40px); align-items:center; }
+.hj-hanashi blockquote{ margin:0; padding:clamp(18px,3vw,28px); background:var(--kami); border:var(--sen) solid var(--sumi); border-radius:var(--maru); box-shadow:var(--kage); font:700 clamp(1.15rem,3.6vw,1.5rem)/1.75 var(--ji-midashi); }
+.hj-hanashi blockquote small{ display:block; margin-top:8px; font:700 .9rem/1.6 var(--ji-honbun); color:var(--usuzumi); }
+.hj-hanashi .bun{ display:grid; gap:14px; line-height:1.95; font-weight:700; }
+.hj-ayumi{ display:grid; gap:14px; margin-top:clamp(34px,5vw,54px); list-style:none; padding:0; }
+.hj-ayumi li{ display:grid; grid-template-columns:72px 1fr; gap:4px 14px; align-items:center; padding:14px 16px; background:var(--kami); border:var(--sen-hoso) solid var(--sumi); border-radius:18px; }
+.hj-ayumi img{ grid-row:span 2; width:72px; height:64px; object-fit:contain; }
+.hj-ayumi b{ align-self:end; font:700 1.05rem/1.3 var(--ji-midashi); color:var(--shu-koi); } .hj-ayumi span{ align-self:start; line-height:1.7; font-size:.97rem; }
+.hj-sub{ font:700 clamp(1.35rem,4.4vw,1.9rem)/1.4 var(--ji-midashi); margin-top:clamp(38px,6vw,64px); }
+.hj-koe{ display:grid; gap:18px; margin-top:18px; } .hj-koe figure{ margin:0; padding:18px 20px; background:var(--kami); border:var(--sen) solid var(--sumi); border-radius:var(--maru); } .hj-koe figcaption{ margin-top:10px; font-size:.92rem; color:var(--usuzumi); } .hj-koe p{ line-height:1.85; }
+.hj-mada{ display:grid; grid-template-columns:auto 1fr; gap:10px 20px; align-items:center; margin-top:18px; padding:clamp(18px,3vw,28px); background:#FFE9B0; border:var(--sen) dashed var(--sumi); border-radius:var(--maru); } .hj-mada img{ width:clamp(84px,18vw,130px); height:auto; } .hj-mada p{ line-height:1.85; font-weight:700; } .hj-mada .oo{ font:700 clamp(1.1rem,3.6vw,1.45rem)/1.6 var(--ji-midashi); }
+.hj-bot{ display:flex; flex-wrap:wrap; gap:14px 18px; margin-top:22px; } .hj-chuu{ margin-top:16px; font-size:.92rem; line-height:1.8; color:var(--usuzumi); }
+@media (min-width:820px){ .hj-hanashi{ grid-template-columns:1.1fr 1fr; } .hj-ayumi{ grid-template-columns:1fr 1fr; } .hj-koe{ grid-template-columns:1fr 1fr; } }
+@media (max-width:900px){ nav a.hj-nav{ display:none; } }      @media (max-width:600px){ .hj-bot .oshi{ width:100%; } }
+</style>
+<section class="hajimari" id="hajimari" aria-labelledby="hajimari-h">
+  <div class="naka">
+    <header class="midashi">
+      <span class="in" aria-hidden="true">始</span>
+      <h2 id="hajimari-h"><span class="kumi">It started with</span> <span class="kumi">one little question</span></h2>
+      <p>Why this shop exists, and what has happened so far.</p>
+    </header>
+    <div class="hj-hanashi">
+      <blockquote><span class="kumi">“Can’t there be a little one</span> <span class="kumi">that moves around the screen on its own</span> <span class="kumi">and lives with you</span> <span class="kumi">like a</span> <span class="kumi">pet?”</span><small>The shopkeeper, morning of December 29, 2026</small></blockquote>
+      <div class="bun"><p>That same day, a tiny Shiba started walking across the computer screen.</p><p>It wanders around and sometimes gets in the way. But getting in your way is what dogs and cats do, so we left it like that.</p></div>
+    </div>
+    <ol class="hj-ayumi"><li><img src="../e/e_uinu1.webp" alt="" loading="lazy"><b>December 29, 2026</b><span>A tiny Shiba walks the desktop. By night, dogs and cats walk the edges of the screen too.</span></li><li><img src="../e/e_atora.webp" alt="" loading="lazy"><b>December 30</b><span>Nekomawari, the screen-edge walkers, goes on sale.</span></li><li><img src="../e/neko9.webp" alt="" loading="lazy"><b>December 31</b><span>The shop page opens, with free cat games, pets made from your photos, and Life with Panda.</span></li><li><img src="../e/e_uchi2.webp" alt="" loading="lazy"><b>January 1, 2027</b><span>They learn to walk the edges of phone screens. The English page opens. Cats join Life with Panda.</span></li></ol>
+    <h3 class="hj-sub" id="koe">What people say</h3>
+    <div class="hj-mada"><img src="../e/neko_hako.webp" alt="" width="300" height="186"><div><p class="oo">We have only just opened, so there are no comments yet.</p><p>This box is open and waiting for the first one.</p></div></div>
+    <div class="hj-bot"><a class="oshi" href="https://note.com/ushiwaka_maru123/n/nf12a3b33a6bd" target="_blank" rel="noopener">Comment on Nekomawari</a><a class="oshi oshi--ai" href="https://note.com/ushiwaka_maru123/n/nad63e65e1743" target="_blank" rel="noopener">Comment on the talking panda</a></div>
+    <p class="hj-chuu">Please leave comments on our note pages (a note account is needed). We will always ask you before showing a comment here.</p>
+  </div>
+</section>
+
 
 
 <section class="asobi" id="asobi" aria-labelledby="asobi-h">
@@ -834,7 +873,7 @@ body.tomatta .sumikko img{ animation:none; }
         <button class="oshi oshi--shiro fuda-douga" type="button" data-douga="panda">Watch the panda video</button>
         <p class="hito">A little panda that lives on your phone.</p>
         <ol class="dan3">
-          <li><span class="dan-na">Free trial</span><span class="dan-bun">Keep a panda or a puppy</span><span class="dan-ne"><b>0</b> yen</span></li>
+          <li><span class="dan-na">Free trial</span><span class="dan-bun">Keep a panda, a puppy or a cat</span><span class="dan-ne"><b>0</b> yen</span></li>
           <li><span class="dan-na">Talking version</span><span class="dan-bun">Talk with AI, ask about the weather, look things up <small>(Works on both phone and PC)</small></span><span class="dan-ne"><b>1,000</b> yen</span></li>
         </ol>
         <a class="oshi oshi--ai" href="#panda">See details</a>
@@ -1097,10 +1136,11 @@ body.tomatta .sumikko img{ animation:none; }
         <p>It sits small in the corner of your screen. Tap it and it grows, ready to play.</p>
         <ul class="ten">
           <li>Feed it bamboo, pet it, let it sleep</li>
+          <li>Give it meals and water, and watch it play by itself</li>
           <li>Teach it tricks such as “shake hands”</li>
           <li>Talk to it and it answers (with prepared lines)</li>
           <li>Choose a name and one of 4 personalities</li>
-          <li>Pick your friend: 3 pandas or a puppy, 3 colors each</li>
+          <li>Pick your friend: 3 pandas or a puppy in 3 colors each, or a cat with 6 coats</li>
         </ul>
         <div class="douga-oshi">
           <a class="oshi panda-uke" href="../panda/">Get it for free</a>
@@ -1196,7 +1236,7 @@ body.tomatta .sumikko img{ animation:none; }
           <tr><th scope="row">Free games <small>Neko Damari, Kotatsu Full House</small></th><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">Yes</span></span></td><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">Yes</span></span></td><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">Yes</span></span></td></tr>
           <tr><th scope="row">Life with My Pet</th><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">Yes</span></span></td><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">Yes</span></span></td><td><span class="nashi">None</span></td></tr>
           <tr><th scope="row">Life with Panda <small>Talking version</small></th><td><span class="maru">On sale</span></td><td><span class="maru">On sale</span></td><td><span class="nashi">None</span></td></tr>
-          <tr><th scope="row">Life with Panda <small>Trial, puppy included</small></th><td><span class="nashi">None</span></td><td><span class="maru">Free</span></td><td><span class="nashi">None</span></td></tr>
+          <tr><th scope="row">Life with Panda <small>Trial, puppy and cat included</small></th><td><span class="nashi">None</span></td><td><span class="maru">Free</span></td><td><span class="nashi">None</span></td></tr>
           <tr><th scope="row">My Pet, Walking</th><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">Yes</span></span></td><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">Yes</span></span></td><td><span class="nashi">None</span></td></tr>
           <tr><th scope="row">Pictures and video of your pet</th><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">Yes</span></span></td><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">Yes</span></span></td><td><span class="maru"><span aria-hidden="true">○</span><span class="mienai">Yes</span></span></td></tr>
           <tr><th scope="row">Nekomawari <small>87 kinds</small></th><td><span class="maru">On sale</span></td><td><span class="mada">Coming soon</span></td><td><span class="nashi">None</span></td></tr>

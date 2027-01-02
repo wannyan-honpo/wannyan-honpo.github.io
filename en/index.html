@@ -468,6 +468,12 @@ tbody th small{ display:block; font-weight:500; font-size:.8rem; color:var(--usu
 .uchi-bun{ container-type:inline-size; }
 @media (max-width:939px){ .uchi-iri .mihon{ order:-1; margin-bottom:0; } }
 @media (max-width:699px){ .fuda .ten{ display:none; } }
+.fuda--futatsu .futatsu{ display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:8px; } .fuda--futatsu .hitotsu{ display:grid; gap:10px; } .fuda--futatsu .hi-na{ font:700 clamp(1.02rem,4.9cqi,1.35rem)/1.3 var(--ji-midashi); text-align:center; }
+.orazu{ display:inline-block; } @container (max-width:240px){ .fuda .dan3 .dan-ne{ grid-row:1; } .fuda .dan3 .dan-bun{ grid-column:1/-1; } } @container (max-width:200px){ .fuda .dan3 li{ grid-template-columns:minmax(0,1fr); } .fuda .dan3 .dan-ne{ grid-column:1; grid-row:auto; } } .fuda--futatsu .tasu{ display:grid; place-items:center; width:38px; height:38px; font:900 1.5rem/1 var(--ji-honbun); color:var(--kami); background:var(--shu-koi); border:3px solid var(--sumi); border-radius:50%; }
+@media (min-width:700px){ .fuda.fuda--futatsu{ grid-column:1/-1; } .fuda--futatsu .ten{ columns:1; } .fuda--futatsu .shita{ gap:10px 18px; } .fuda.fuda--futatsu .nefuda{ flex-wrap:nowrap; } .fuda.fuda--futatsu .nefuda b{ font-size:2.3rem; } .fuda.fuda--futatsu .nefuda small{ font-size:.95rem; margin-left:8px; } }
+@media (min-width:1180px){ .fuda-narabi{ grid-template-columns:minmax(0,2.12fr) repeat(2,minmax(0,1fr)); } .fuda.fuda--futatsu{ grid-column:auto; padding-inline:20px; } .fuda.fuda--futatsu h3{ font-size:2.7rem; } .fuda.fuda--futatsu::after{ font-size:2.1rem; top:-32px; padding:13px 14px 13px 18px; } }
+@media (max-width:699px){ .fuda--futatsu .futatsu{ grid-template-columns:minmax(0,1fr); gap:6px; } .fuda--futatsu .tasu{ justify-self:center; margin:4px 0 -2px; } }
+
 .uchi-bun h2{ font:700 clamp(2.1rem,12.6cqi,3.9rem)/1.22 var(--ji-midashi); letter-spacing:.02em; }
 .uchi-bun h2 em{ font-style:normal; color:var(--shu-koi); background:linear-gradient(transparent 68%, rgba(242,178,51,.55) 68% 92%, transparent 92%); }
 .uchi-bun .maegaki{ margin-top:16px; font-size:clamp(1rem,2.6vw,1.14rem); }
@@ -847,20 +853,30 @@ html[lang=en] .hj-mini .hj-shashin figcaption{ font-size:clamp(.78rem,3.3vw,1.1r
     </header>
 
     <div class="fuda-narabi">
-      <article class="fuda fuda--kanban">
+      <article class="fuda fuda--kanban fuda--futatsu">
         <span class="ban" aria-hidden="true">1</span>
-        <div class="e-waku yoko"><img src="pet_fuda.webp" alt="From one dog photo, a plush-style dog that says “Welcome home!”, with a panda beside it" width="900" height="563" loading="lazy"></div>
         <h3>Life with My Pet</h3>
-        <button class="oshi oshi--shiro fuda-douga" type="button" data-douga="inu_hanasu">See it talk (video)</button>
-        <p class="hito">From your photo, your dog or cat becomes  <b class="uri">a pet you can talk with.</b></p>
+        <p class="hito">From your photo, your dog or cat becomes  <b class="uri">a pet that talks and walks.</b></p>
+        <div class="futatsu">
+          <div class="hitotsu">
+            <p class="hi-na">Talking</p>
+            <div class="e-waku yoko"><img src="pet_fuda.webp" alt="From one dog photo, a plush-style dog that says “Welcome home!”, with a panda beside it" width="900" height="563" loading="lazy"></div>
+            <button class="oshi oshi--shiro fuda-douga" type="button" data-douga="inu_hanasu">See it talk (video)</button>
+          </div>
+          <span class="tasu" aria-hidden="true">＋</span>
+          <div class="hitotsu">
+            <p class="hi-na">My Pet, Walking</p>
+            <div class="e-waku yoko"><img src="../e/aruku_fuda.webp" alt="The same dog walking along the edge of a screen, and also riding in a box" width="900" height="563" loading="lazy"></div>
+            <button class="oshi oshi--shiro fuda-douga" type="button" data-douga="uchi_inu">See it walk (video)</button>
+          </div>
+        </div>
         <ul class="ten">
-          <li>Talk to your pet and it answers (in Japanese)</li>
           <li>Lives on your phone (Android) and your PC (Windows)</li>
-          <li>Comes with the edge-walking app, pictures and a video</li>
+          <li>Comes with pictures and a walking video you can also view on iPhone</li>
           <li>Made to order</li>
         </ul>
         <div class="shita">
-          <span class="nefuda"><b>3,500</b><span class="en"> yen</span> <small>1 pet</small></span>
+          <span class="nefuda"><b>3,500</b><span class="en"> yen</span> <small>1 pet, both included</small></span>
           <span class="jotai" data-jotai="libecity" data-aru="Orders open"></span>
         </div>
         <a class="oshi" href="#uchinoko-kurasu">See details</a>
@@ -882,30 +898,12 @@ html[lang=en] .hj-mini .hj-shashin figcaption{ font-size:clamp(.78rem,3.3vw,1.1r
 
       <article class="fuda">
         <span class="ban" aria-hidden="true">3</span>
-        <div class="e-waku"><img src="../e/e_uchi4.webp" alt="A ginger cat in a box, wearing a red scarf" width="853" height="724" loading="lazy"></div>
-        <h3>My Pet, Walking</h3>
-        <button class="oshi oshi--shiro fuda-douga" type="button" data-douga="uchi_inu">See it walk (video)</button>
-        <p class="hito">Made from your photo, your pet trots along the edge of your screen.</p>
-        <ul class="ten">
-          <li>Walks on both your phone (Android) and your PC (Windows)</li>
-          <li>Pictures and a walking video you can watch on any phone</li>
-          <li>Same order as No. 1. 3,500 yen for both</li>
-        </ul>
-        <div class="shita">
-          <span class="nefuda"><b>3,500</b><span class="en"> yen</span> <small>set with No. 1</small></span>
-          <span class="jotai" data-jotai="libecity" data-aru="Orders open"></span>
-        </div>
-        <a class="oshi" href="#aruku-uchinoko">See details</a>
-      </article>
-
-      <article class="fuda">
-        <span class="ban" aria-hidden="true">4</span>
-        <div class="e-waku yoko"><img src="../e/nekomawari_fuda.webp" alt="A dog, a dinosaur and a cat walking along the edge of a computer screen" width="900" height="563" loading="lazy"></div>
+        <div class="e-waku yoko"><img src="../e/nekomawari_neko4.webp" alt="Four cats walking along the edge of a computer screen. One hangs upside down in a box" width="900" height="563" loading="lazy"></div>
         <h3>Nekomawari</h3>
         <button class="oshi oshi--shiro fuda-douga" type="button" data-douga="nekomawari">See them go round (video)</button>
-        <p class="hito">Animals walk round and round the edge of your screen.</p>
+        <p class="hito">Cats walk round and round <span class="orazu">the edge of your screen. </span><span class="orazu">Dogs and dinosaurs too.</span></p>
         <ul class="ten">
-          <li>87 kinds: cats, dogs, dinosaurs and more</li>
+          <li>87 kinds in all</li>
           <li>For Windows 10 and 11</li>
           <li>Free trial available</li>
         </ul>
@@ -1027,7 +1025,7 @@ html[lang=en] .hj-mini .hj-shashin figcaption{ font-size:clamp(.78rem,3.3vw,1.1r
 
     <div class="uchi-iri">
       <div class="uchi-bun">
-        <p class="kasu-fuda uchi-set">No. 3, “My Pet, Walking”, is included</p>
+        <p class="kasu-fuda uchi-set">Included in No. 1, Life with My Pet</p>
         <h3 class="uchi-h" id="aruku-uchinoko"><span class="kumi">Your own pet</span><br><em><span class="kumi">goes out</span></em><br><span class="kumi">for a walk.</span></h3>
         <p class="maegaki">From photos of your dog or cat, we make pictures and a video of them trotting along. If you have an Android phone or a Windows PC, you also get apps where your pet lives on the screen (a desktop pet). The collar, the scarf and the markings stay just like your pet's.</p>
         

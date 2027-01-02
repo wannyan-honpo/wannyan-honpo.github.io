@@ -491,6 +491,13 @@ tbody th small{ display:block; font-weight:500; font-size:.8rem; color:var(--usu
 .uchi-bun{ container-type:inline-size; }
 @media (max-width:939px){ .uchi-iri .mihon{ order:-1; margin-bottom:0; } }
 @media (max-width:699px){ .fuda .ten{ display:none; } }
+/* 1番は、話す子と歩く子のひと組。ほかの品の2つ分の幅にする */
+.fuda--futatsu .futatsu{ display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:8px; } .fuda--futatsu .hitotsu{ display:grid; gap:10px; } .fuda--futatsu .hi-na{ font:700 clamp(1.02rem,4.9cqi,1.35rem)/1.3 var(--ji-midashi); text-align:center; }
+.orazu{ display:inline-block; } @container (max-width:240px){ .fuda .dan3 .dan-ne{ grid-row:1; } .fuda .dan3 .dan-bun{ grid-column:1/-1; } } @container (max-width:200px){ .fuda .dan3 li{ grid-template-columns:minmax(0,1fr); } .fuda .dan3 .dan-ne{ grid-column:1; grid-row:auto; } } .fuda--futatsu .tasu{ display:grid; place-items:center; width:38px; height:38px; font:900 1.5rem/1 var(--ji-honbun); color:var(--kami); background:var(--shu-koi); border:3px solid var(--sumi); border-radius:50%; }
+@media (min-width:700px){ .fuda.fuda--futatsu{ grid-column:1/-1; } .fuda--futatsu .ten{ columns:1; } .fuda--futatsu .shita{ gap:10px 18px; } .fuda.fuda--futatsu .nefuda{ flex-wrap:nowrap; } .fuda.fuda--futatsu .nefuda b{ font-size:2.3rem; } .fuda.fuda--futatsu .nefuda small{ font-size:.95rem; margin-left:8px; } }
+@media (min-width:1180px){ .fuda-narabi{ grid-template-columns:minmax(0,2.12fr) repeat(2,minmax(0,1fr)); } .fuda.fuda--futatsu{ grid-column:auto; padding-inline:20px; } .fuda.fuda--futatsu h3{ font-size:2.7rem; } .fuda.fuda--futatsu::after{ font-size:2.1rem; top:-32px; padding:13px 14px 13px 18px; } }
+@media (max-width:699px){ .fuda--futatsu .futatsu{ grid-template-columns:minmax(0,1fr); gap:6px; } .fuda--futatsu .tasu{ justify-self:center; margin:4px 0 -2px; } }
+
 .uchi-bun h2{ font:700 clamp(2.1rem,12.6cqi,3.9rem)/1.22 var(--ji-midashi); letter-spacing:.02em; }
 .uchi-bun h2 em{ font-style:normal; color:var(--shu-koi); background:linear-gradient(transparent 68%, rgba(242,178,51,.55) 68% 92%, transparent 92%); }
 .uchi-bun .maegaki{ margin-top:16px; font-size:clamp(1rem,2.6vw,1.14rem); }
@@ -860,20 +867,30 @@ html[lang=en] .hj-mini .hj-shashin figcaption{ font-size:clamp(.78rem,3.3vw,1.1r
     </header>
 
     <div class="fuda-narabi">
-      <article class="fuda fuda--kanban">
+      <article class="fuda fuda--kanban fuda--futatsu">
         <span class="ban" aria-hidden="true">1</span>
-        <div class="e-waku yoko"><img src="e/pet_fuda.webp" alt="犬の写真1枚から、ぬいぐるみふうの犬になって「おかえり！」と話している絵。となりにパンダもいます" width="900" height="563" loading="lazy"></div>
         <h3>うちの子とくらす</h3>
-        <button class="oshi oshi--shiro fuda-douga" type="button" data-douga="inu_hanasu">話す所を 動画で見る</button>
-        <p class="hito">写真から、あなたのワンちゃん・猫ちゃんが、<b class="uri">話せるペットになります。</b></p>
+        <p class="hito">写真から、あなたのワンちゃん・猫ちゃんが、<b class="uri">お話しして、画面を歩く ペットになります。</b></p>
+        <div class="futatsu">
+          <div class="hitotsu">
+            <p class="hi-na">話す うちの子</p>
+            <div class="e-waku yoko"><img src="e/pet_fuda.webp" alt="犬の写真1枚から、ぬいぐるみふうの犬になって「おかえり！」と話している絵。となりにパンダもいます" width="900" height="563" loading="lazy"></div>
+            <button class="oshi oshi--shiro fuda-douga" type="button" data-douga="inu_hanasu">話す所を 動画で見る</button>
+          </div>
+          <span class="tasu" aria-hidden="true">＋</span>
+          <div class="hitotsu">
+            <p class="hi-na">歩く うちの子</p>
+            <div class="e-waku yoko"><img src="e/aruku_fuda.webp" alt="同じ犬が、画面のふちを歩いている絵。箱に入った姿もあります" width="900" height="563" loading="lazy"></div>
+            <button class="oshi oshi--shiro fuda-douga" type="button" data-douga="uchi_inu">歩く所を 動画で見る</button>
+          </div>
+        </div>
         <ul class="ten">
-          <li>話しかけると、返事をします</li>
           <li>スマホ（Android）でも パソコン（Windows）でも くらせます</li>
-          <li>画面のふちを歩くアプリと、絵と動画も付きます</li>
+          <li>その子の絵と、歩く動画も付きます。iPhone でも見られます</li>
           <li>ご注文をいただいてから作ります</li>
         </ul>
         <div class="shita">
-          <span class="nefuda"><b>3,500</b>円<small>1匹</small></span>
+          <span class="nefuda"><b>3,500</b>円<small>1匹・両方つき</small></span>
           <span class="jotai" data-jotai="libecity" data-aru="ご注文 受付中"></span>
         </div>
         <a class="oshi" href="#uchinoko-kurasu">くわしく見る</a>
@@ -895,30 +912,12 @@ html[lang=en] .hj-mini .hj-shashin figcaption{ font-size:clamp(.78rem,3.3vw,1.1r
 
       <article class="fuda">
         <span class="ban" aria-hidden="true">3</span>
-        <div class="e-waku"><img src="e/e_uchi4.webp" alt="箱に入った茶トラの絵。赤いマフラーをしています" width="853" height="724" loading="lazy"></div>
-        <h3>歩く うちの子</h3>
-        <button class="oshi oshi--shiro fuda-douga" type="button" data-douga="uchi_inu">歩く所を 動画で見る</button>
-        <p class="hito">写真から作った子が、画面のふちを とことこ歩きます。</p>
-        <ul class="ten">
-          <li>スマホ（Android）と パソコン（Windows）の両方で歩きます</li>
-          <li>絵の画像と、歩く動画。スマホでも見られます</li>
-          <li>1番と同じご注文です。両方で 3,500円です</li>
-        </ul>
-        <div class="shita">
-          <span class="nefuda"><b>3,500</b>円<small>1番とセット</small></span>
-          <span class="jotai" data-jotai="libecity" data-aru="ご注文 受付中"></span>
-        </div>
-        <a class="oshi" href="#aruku-uchinoko">くわしく見る</a>
-      </article>
-
-      <article class="fuda">
-        <span class="ban" aria-hidden="true">4</span>
-        <div class="e-waku yoko"><img src="e/nekomawari_fuda.webp" alt="パソコンの画面のふちを、犬と恐竜と猫が歩いている絵" width="900" height="563" loading="lazy"></div>
+        <div class="e-waku yoko"><img src="e/nekomawari_neko4.webp" alt="パソコンの画面のふちを、4匹の猫が歩いている絵。1匹は、箱に入ってさかさまです" width="900" height="563" loading="lazy"></div>
         <h3>ねこまわり</h3>
         <button class="oshi oshi--shiro fuda-douga" type="button" data-douga="nekomawari">回る所を 動画で見る</button>
-        <p class="hito">画面のふちを、動物たちがぐるぐる回ります。</p>
+        <p class="hito">画面のふちを、猫たちが<span class="orazu">ぐるぐる回ります。</span><span class="orazu">犬や恐竜もいます。</span></p>
         <ul class="ten">
-          <li>猫・犬・恐竜など 87種類</li>
+          <li>ぜんぶで 87種類</li>
           <li>Windows 10・11 のソフト</li>
           <li>無料のお試し版があります</li>
         </ul>
@@ -1040,7 +1039,7 @@ html[lang=en] .hj-mini .hj-shashin figcaption{ font-size:clamp(.78rem,3.3vw,1.1r
 
     <div class="uchi-iri">
       <div class="uchi-bun">
-        <p class="kasu-fuda uchi-set">3番の「歩く うちの子」も、セットです</p>
+        <p class="kasu-fuda uchi-set">1番「うちの子とくらす」に 入っています</p>
         <h3 class="uchi-h" id="aruku-uchinoko"><span class="kumi">うちの子が、</span><br><em><span class="kumi">とことこ</span></em><br><span class="kumi">歩きだす。</span></h3>
         <p class="maegaki">犬と猫の写真から、その子の絵と、とことこ歩く動画をお作りします。Android のスマホと Windows のパソコンの方には、その子がすみつくアプリ（デスクトップペット）も付きます。首輪も、マフラーも、もようも、その子のまま。</p>
         

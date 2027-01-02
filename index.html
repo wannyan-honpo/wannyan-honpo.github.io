@@ -483,6 +483,8 @@ tbody th small{ display:block; font-weight:500; font-size:.8rem; color:var(--usu
 .asobi-fuda2 ol li{ counter-increment:a; position:relative; padding-left:30px; }
 .asobi-fuda2 ol li::before{ content:counter(a); position:absolute; left:0; top:.15em; width:22px; height:22px; display:grid; place-items:center; font:700 .82rem/1 var(--ji-honbun); color:var(--kami); background:var(--ai); border-radius:50%; }
 .asobi-fuda2 .oshi{ grid-column:1/-1; width:100%; font-size:1.15rem; }
+.asobi-qr{ display:none; }
+@media (min-width:700px){ .asobi-fuda2 .asobi-qr{ grid-column:1/-1; display:flex; align-items:center; gap:16px; padding:10px 14px; background:#fff; border:3px solid var(--sumi); border-radius:14px; } .asobi-qr .qr-e{ width:132px; flex:none; } .asobi-qr span{ font-size:.92rem; line-height:1.6; } .asobi-qr b{ display:block; font-size:1.1rem; } }
 .tsunagi{ margin-top:clamp(36px,5vw,56px); text-align:center; font:400 clamp(1.1rem,3vw,1.4rem)/1.7 var(--ji-tegaki); }
 
 /* ---------- うちの子の入口 ---------- */
@@ -992,6 +994,7 @@ html[lang=en] .hj-mini .hj-shashin figcaption{ font-size:clamp(.78rem,3.3vw,1.1r
           <ol><li>落とす場所をきめて、ぽとん</li><li>同じ猫どうしで、大きくなる</li><li>箱から あふれたら、おしまい</li></ol>
         </div>
         <a class="oshi" href="asobi/index.html?mode=dango">無料で遊ぶ <span class="ya" aria-hidden="true">→</span></a>
+        <div class="asobi-qr" data-qr="dango" data-na="ねこだまり"><div class="qr-e"></div><span><b>スマホで遊ぶ</b>カメラで読むと、すぐ遊べます。<br>iPhone でも Android でも</span></div>
       </article>
       <article class="asobi-fuda2">
         <img src="e/asobi_kotatsu.webp" alt="こたつまんいんの画面。まん中のこたつに猫が3匹そろって、まんいんになりました" width="540" height="960" loading="lazy">
@@ -1001,6 +1004,7 @@ html[lang=en] .hj-mini .hj-shashin figcaption{ font-size:clamp(.78rem,3.3vw,1.1r
           <ol><li>こたつに、入りたい猫が3匹</li><li>くっつけて、その猫をつくる</li><li>3匹そろうと、まんいん！</li></ol>
         </div>
         <a class="oshi oshi--ai" href="asobi/index.html?mode=kotatsu">無料で遊ぶ <span class="ya" aria-hidden="true">→</span></a>
+        <div class="asobi-qr" data-qr="kotatsu" data-na="こたつまんいん"><div class="qr-e"></div><span><b>スマホで遊ぶ</b>カメラで読むと、すぐ遊べます。<br>iPhone でも Android でも</span></div>
       </article>
     </div>
   </div>

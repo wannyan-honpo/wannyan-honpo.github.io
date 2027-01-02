@@ -461,6 +461,8 @@ tbody th small{ display:block; font-weight:500; font-size:.8rem; color:var(--usu
 .asobi-fuda2 ol li{ counter-increment:a; position:relative; padding-left:30px; }
 .asobi-fuda2 ol li::before{ content:counter(a); position:absolute; left:0; top:.15em; width:22px; height:22px; display:grid; place-items:center; font:700 .82rem/1 var(--ji-honbun); color:var(--kami); background:var(--ai); border-radius:50%; }
 .asobi-fuda2 .oshi{ grid-column:1/-1; width:100%; font-size:1.15rem; }
+.asobi-qr{ display:none; }
+@media (min-width:700px){ .asobi-fuda2 .asobi-qr{ grid-column:1/-1; display:flex; align-items:center; gap:16px; padding:10px 14px; background:#fff; border:3px solid var(--sumi); border-radius:14px; } .asobi-qr .qr-e{ width:132px; flex:none; } .asobi-qr span{ font-size:.92rem; line-height:1.6; } .asobi-qr b{ display:block; font-size:1.1rem; } }
 .tsunagi{ margin-top:clamp(36px,5vw,56px); text-align:center; font:400 clamp(1.1rem,3vw,1.4rem)/1.7 var(--ji-tegaki); }
 
 .uchi-iri{ display:grid; gap:clamp(28px,4vw,52px); align-items:center; margin-bottom:clamp(52px,8vw,88px); }
@@ -978,6 +980,7 @@ html[lang=en] .hj-mini .hj-shashin figcaption{ font-size:clamp(.78rem,3.3vw,1.1r
           <ol><li>Pick a spot and drop</li><li>Two of the same grow bigger</li><li>If the box overflows, it's over</li></ol>
         </div>
         <a class="oshi" href="../asobi/index.html?mode=dango">Play for free<span class="ya" aria-hidden="true">→</span></a>
+        <div class="asobi-qr" data-qr="dango" data-na="Neko Damari"><div class="qr-e"></div><span><b>On your phone</b> Scan it with your camera and play right away.<br>iPhone or Android</span></div>
       </article>
       <article class="asobi-fuda2">
         <img src="../e/asobi_kotatsu.webp" alt="Kotatsu Full House screen. Three cats fill the kotatsu in the middle" width="540" height="960" loading="lazy">
@@ -987,6 +990,7 @@ html[lang=en] .hj-mini .hj-shashin figcaption{ font-size:clamp(.78rem,3.3vw,1.1r
           <ol><li>Three cats want to get into the kotatsu (a heated table)</li><li>Match cats to make the ones they ask for</li><li>Get all three for a full house!</li></ol>
         </div>
         <a class="oshi oshi--ai" href="../asobi/index.html?mode=kotatsu">Play for free<span class="ya" aria-hidden="true">→</span></a>
+        <div class="asobi-qr" data-qr="kotatsu" data-na="Kotatsu Full House"><div class="qr-e"></div><span><b>On your phone</b> Scan it with your camera and play right away.<br>iPhone or Android</span></div>
       </article>
     </div>
   </div>
